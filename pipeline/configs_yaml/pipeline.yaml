@@ -1,0 +1,32 @@
+# Pipeline parameters
+pipeline:
+  source_data_dir: ./source_data
+  domains:
+    - Law_md
+    - Business_md
+    - Math_md
+    - Medicine_md
+    - Science_md
+    - text_md
+  sample_sizes:
+    - 5
+    - 10
+    - 15
+
+  openhands:
+    base_url: http://localhost:3000
+    session_api_key: ""  # set via OPENHANDS_SESSION_API_KEY env var
+
+  output:
+    trajectories_dir: ./trajectories
+    checkpoint_dir: ./checkpoints
+    staging_dir: ./workspace_staging
+
+  timing:
+    poll_interval_start_task: 5.0   # seconds
+    poll_interval_completion: 10.0  # seconds
+    start_task_timeout: 300.0       # 5 min
+    completion_timeout: 1800.0      # 30 min
+
+  random_seed: 42
+  max_concurrent: 4

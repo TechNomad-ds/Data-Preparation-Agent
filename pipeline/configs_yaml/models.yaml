@@ -1,0 +1,13 @@
+# Model definitions for vLLM inference
+models:
+  Qwen3.5-9B:
+    model_path: Qwen/Qwen3.5-9B
+    tensor_parallel_size: 1
+    gpu_memory_utilization: 0.90
+    max_model_len: 32768
+
+  Qwen3.5-27B:
+    model_path: Qwen/Qwen3.5-27B
+    tensor_parallel_size: 1
+    gpu_memory_utilization: 0.90
+    max_model_len: 32768
