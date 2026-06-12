@@ -10,7 +10,7 @@ Example:
   pipeline/scripts/start_openhands_sandbox.sh \
     --staging-dir /data/agentic/workspace_staging \
     --max-sandboxes 4 \
-    -- uv run openhands serve --port 3000
+    -- bash -c 'cd OpenHands && exec python -m uvicorn openhands.app_server.app:app --host 0.0.0.0 --port 3000'
 
 This wrapper enables OpenHands Docker sandbox mode for the batch pipeline.
 It rejects global SANDBOX_VOLUMES and only allows per-conversation workspace

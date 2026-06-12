@@ -312,8 +312,12 @@ source .venv/bin/activate
 pipeline/scripts/start_openhands_sandbox.sh \
   --staging-dir /data/agentic/workspace_staging \
   --max-sandboxes 4 \
-  -- uv run --directory OpenHands openhands serve --port 3000
+  -- bash -c 'cd OpenHands && exec python -m uvicorn openhands.app_server.app:app --host 0.0.0.0 --port 3000'
 ```
+
+`python -m openhands.server` is a deprecated compatibility entrypoint that
+ignores CLI-style arguments such as `serve --port 3000`; use `uvicorn`
+directly for explicit host and port control.
 
 The wrapper sets:
 
@@ -369,7 +373,7 @@ source .venv/bin/activate
 pipeline/scripts/start_openhands_sandbox.sh \
   --staging-dir /data/agentic/workspace_staging \
   --max-sandboxes 4 \
-  -- uv run --directory OpenHands openhands serve --port 3000
+  -- bash -c 'cd OpenHands && exec python -m uvicorn openhands.app_server.app:app --host 0.0.0.0 --port 3000'
 ```
 
 Terminal 2: pipeline:
