@@ -8,7 +8,9 @@ from __future__ import annotations
 
 import logging
 import os
+import shutil
 import subprocess
+import sys
 import time
 from pathlib import Path
 
@@ -22,10 +24,16 @@ logger = logging.getLogger(__name__)
 class VLLMManager:
     """Manage vLLM inference server processes on local GPUs."""
 
-    def __init__(self, instances: list[VLLMInstanceConfig], log_dir: Path | None = None):
+    def __init__(
+        self,
+        instances: list[VLLMInstanceConfig],
+        log_dir: Path | None = None,
+        vllm_executable: str | None = None,
+    ):
         self._instances = instances
         self._processes: dict[int, subprocess.Popen] = {}  # gpu_index → Popen
         self._log_dir = log_dir
+        self._vllm_executable = self._resolve_vllm_executable(vllm_executable)
 
     # ------------------------------------------------------------------
     # Lifecycle
@@ -90,7 +98,7 @@ class VLLMManager:
         env["CUDA_VISIBLE_DEVICES"] = str(inst.gpu_index)
 
         cmd = [
-            "vllm", "serve", inst.model.model_path,
+            self._vllm_executable, "serve", inst.model.model_path,
             "--host", "0.0.0.0",
             "--port", str(inst.port),
             "--tensor-parallel-size", str(inst.model.tensor_parallel_size),
@@ -178,4 +186,33 @@ class VLLMManager:
         raise TimeoutError(
             f"vLLM instance on GPU {inst.gpu_index} (port {inst.port}) "
             f"did not become healthy within {timeout}s"
+        )
+
+    @staticmethod
+    def _resolve_vllm_executable(configured: str | None = None) -> str:
+        """Resolve the vLLM CLI, preferring the active virtual environment."""
+        candidates = [
+            configured,
+            os.environ.get("VLLM_EXECUTABLE"),
+            str(Path(sys.executable).with_name("vllm")),
+            shutil.which("vllm"),
+        ]
+
+        for candidate in candidates:
+            if not candidate:
+                continue
+            path = Path(candidate).expanduser()
+            if path.is_file() and os.access(path, os.X_OK):
+                resolved = str(path.resolve())
+                logger.info(f"Using vLLM executable: {resolved}")
+                return resolved
+            if os.sep not in candidate:
+                found = shutil.which(candidate)
+                if found:
+                    logger.info(f"Using vLLM executable: {found}")
+                    return found
+
+        raise FileNotFoundError(
+            "Could not find a vLLM executable. Set VLLM_EXECUTABLE to the "
+            "absolute path, for example /path/to/AgenticData/.venv/bin/vllm."
         )

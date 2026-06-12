@@ -171,6 +171,20 @@ Expected:
 - `torch.version.cuda` is CUDA 12.x, normally `12.9` for this install path
 - `torch.cuda.device_count()` matches the GPUs you plan to use
 
+The pipeline resolves the vLLM CLI in this order:
+
+1. `VLLM_EXECUTABLE`, when set
+2. the `vllm` executable next to the active Python interpreter, for example
+   `/path/to/AgenticData/.venv/bin/vllm`
+3. `vllm` found on `PATH`
+
+On shared GPU machines, set the absolute executable path before starting the
+pipeline so conda/system vLLM versions cannot be selected accidentally:
+
+```bash
+export VLLM_EXECUTABLE=/path/to/AgenticData/.venv/bin/vllm
+```
+
 ## Hugging Face Model Access
 
 If the Qwen models are pulled from Hugging Face, configure cache and token on
@@ -328,10 +342,15 @@ OH_ENFORCE_WORKSPACE_MOUNTS_ONLY=true
 OH_SANDBOX_MAX_NUM=4
 SANDBOX_KVM_ENABLED=false
 AGENT_SERVER_USE_HOST_NETWORK=false
+OH_SANDBOX_SECURITY_OPT=no-new-privileges:true
+OH_SANDBOX_CAP_DROP=NET_RAW
+OH_SANDBOX_PIDS_LIMIT=512
+OH_SANDBOX_MEM_LIMIT=16g
 ```
 
 Do not set `SANDBOX_VOLUMES` in this mode. The patched OpenHands server rejects
-global sandbox volumes when `OH_ENFORCE_WORKSPACE_MOUNTS_ONLY=true`.
+global sandbox volumes when `OH_ENFORCE_WORKSPACE_MOUNTS_ONLY=true`. It also
+rejects host networking and KVM passthrough in this mode.
 
 Security model:
 
@@ -341,6 +360,8 @@ Security model:
 - OpenHands mounts that directory as `/workspace`
 - the sandbox cannot see the source-data root unless sampled files were copied
   into that task workspace
+- sandbox containers start with `no-new-privileges`, dropped raw-socket
+  capability, and default PID/memory limits
 
 ## Run a Dry Run
 
@@ -381,6 +402,7 @@ Terminal 2: pipeline:
 ```bash
 cd /path/to/AgenticData
 source .venv/bin/activate
+export VLLM_EXECUTABLE=/path/to/AgenticData/.venv/bin/vllm
 python -m pipeline.cli --config-dir pipeline/configs_yaml
 ```
 
@@ -498,7 +520,13 @@ is saved under the trajectory output directory.
 - Do not run with process or remote sandbox if using `workspace_mount_path`; the
   patched server rejects it.
 - Do not set `SANDBOX_VOLUMES` with secure mode enabled.
+- Do not enable `AGENT_SERVER_USE_HOST_NETWORK` or `SANDBOX_KVM_ENABLED` with
+  secure mode enabled.
 - Keep `OH_WORKSPACE_MOUNT_ROOT` equal to `pipeline.output.staging_dir`.
+- Keep `OH_SANDBOX_SECURITY_OPT=no-new-privileges:true`,
+  `OH_SANDBOX_CAP_DROP=NET_RAW`, and conservative `OH_SANDBOX_PIDS_LIMIT` /
+  `OH_SANDBOX_MEM_LIMIT` values unless a failed run proves a larger limit is
+  required.
 - Keep `max_concurrent` no larger than the number of vLLM URLs unless you
   intentionally accept idle worker threads.
 - Keep one vLLM URL lock per endpoint; the code already enforces one active

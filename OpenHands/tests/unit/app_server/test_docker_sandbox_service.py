@@ -439,6 +439,90 @@ class TestDockerSandboxService:
         assert call_args[1]['ports'] == {8000: 12345, 8001: 12346}
         assert call_args[1]['working_dir'] == '/workspace'
         assert call_args[1]['detach'] is True
+        assert call_args[1]['security_opt'] == ['no-new-privileges:true']
+        assert call_args[1]['cap_drop'] == ['NET_RAW']
+        assert call_args[1]['pids_limit'] == 512
+        assert call_args[1]['mem_limit'] == '16g'
+
+    async def test_secure_mode_rejects_global_mounts(
+        self, mock_sandbox_spec_service, mock_httpx_client, mock_docker_client
+    ):
+        """Secure pipeline mode only allows per-conversation workspace mounts."""
+        with (
+            patch.dict(
+                'os.environ',
+                {'OH_ENFORCE_WORKSPACE_MOUNTS_ONLY': 'true'},
+            ),
+            pytest.raises(ValueError, match='Global sandbox mounts are not allowed'),
+        ):
+            DockerSandboxService(
+                sandbox_spec_service=mock_sandbox_spec_service,
+                container_name_prefix='oh-test-',
+                host_port=3000,
+                container_url_pattern='http://localhost:{port}',
+                mounts=[
+                    VolumeMount(
+                        host_path='/tmp/test',
+                        container_path='/workspace',
+                        mode='rw',
+                    )
+                ],
+                exposed_ports=[],
+                health_check_path='/health',
+                httpx_client=mock_httpx_client,
+                max_num_sandboxes=3,
+                docker_client=mock_docker_client,
+            )
+
+    async def test_secure_mode_rejects_host_network(
+        self, mock_sandbox_spec_service, mock_httpx_client, mock_docker_client
+    ):
+        """Host networking is too broad for secure pipeline sandboxes."""
+        with (
+            patch.dict(
+                'os.environ',
+                {'OH_ENFORCE_WORKSPACE_MOUNTS_ONLY': 'true'},
+            ),
+            pytest.raises(ValueError, match='Host network mode is not allowed'),
+        ):
+            DockerSandboxService(
+                sandbox_spec_service=mock_sandbox_spec_service,
+                container_name_prefix='oh-test-',
+                host_port=3000,
+                container_url_pattern='http://localhost:{port}',
+                mounts=[],
+                exposed_ports=[],
+                health_check_path='/health',
+                httpx_client=mock_httpx_client,
+                max_num_sandboxes=3,
+                docker_client=mock_docker_client,
+                use_host_network=True,
+            )
+
+    async def test_secure_mode_rejects_kvm_passthrough(
+        self, mock_sandbox_spec_service, mock_httpx_client, mock_docker_client
+    ):
+        """Device passthrough is not allowed for untrusted pipeline tasks."""
+        with (
+            patch.dict(
+                'os.environ',
+                {'OH_ENFORCE_WORKSPACE_MOUNTS_ONLY': 'true'},
+            ),
+            pytest.raises(ValueError, match='KVM passthrough is not allowed'),
+        ):
+            DockerSandboxService(
+                sandbox_spec_service=mock_sandbox_spec_service,
+                container_name_prefix='oh-test-',
+                host_port=3000,
+                container_url_pattern='http://localhost:{port}',
+                mounts=[],
+                exposed_ports=[],
+                health_check_path='/health',
+                httpx_client=mock_httpx_client,
+                max_num_sandboxes=3,
+                docker_client=mock_docker_client,
+                kvm_enabled=True,
+            )
 
     async def test_start_sandbox_with_spec_id(self, service, mock_sandbox_spec_service):
         """Test starting sandbox with specific spec ID."""

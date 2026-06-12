@@ -59,6 +59,35 @@ def _get_kvm_enabled_default() -> bool:
     return value.lower() in ('true', '1', 'yes')
 
 
+def _secure_workspace_mounts_only_enabled() -> bool:
+    value = os.getenv('OH_ENFORCE_WORKSPACE_MOUNTS_ONLY', '')
+    return value.lower() in ('true', '1', 'yes')
+
+
+def _get_cap_drop_default() -> list[str]:
+    """Get Linux capabilities to drop from sandbox containers."""
+    value = os.getenv('OH_SANDBOX_CAP_DROP', 'NET_RAW')
+    return [item.strip() for item in value.split(',') if item.strip()]
+
+
+def _get_security_opt_default() -> list[str]:
+    """Get Docker security options for sandbox containers."""
+    value = os.getenv('OH_SANDBOX_SECURITY_OPT', 'no-new-privileges:true')
+    return [item.strip() for item in value.split(',') if item.strip()]
+
+
+def _get_pids_limit_default() -> int | None:
+    value = os.getenv('OH_SANDBOX_PIDS_LIMIT', '512').strip()
+    if not value:
+        return None
+    return int(value)
+
+
+def _get_mem_limit_default() -> str | None:
+    value = os.getenv('OH_SANDBOX_MEM_LIMIT', '16g').strip()
+    return value or None
+
+
 class VolumeMount(BaseModel):
     """Mounted volume within the container."""
 
@@ -103,6 +132,30 @@ class DockerSandboxService(SandboxService):
     startup_grace_seconds: int = STARTUP_GRACE_SECONDS
     use_host_network: bool = False
     kvm_enabled: bool = False
+    cap_drop: list[str] = field(default_factory=_get_cap_drop_default)
+    security_opt: list[str] = field(default_factory=_get_security_opt_default)
+    pids_limit: int | None = field(default_factory=_get_pids_limit_default)
+    mem_limit: str | None = field(default_factory=_get_mem_limit_default)
+
+    def __post_init__(self):
+        if not _secure_workspace_mounts_only_enabled():
+            return
+
+        if self.mounts:
+            raise ValueError(
+                'Global sandbox mounts are not allowed when '
+                'OH_ENFORCE_WORKSPACE_MOUNTS_ONLY is enabled'
+            )
+        if self.use_host_network:
+            raise ValueError(
+                'Host network mode is not allowed when '
+                'OH_ENFORCE_WORKSPACE_MOUNTS_ONLY is enabled'
+            )
+        if self.kvm_enabled:
+            raise ValueError(
+                'KVM passthrough is not allowed when '
+                'OH_ENFORCE_WORKSPACE_MOUNTS_ONLY is enabled'
+            )
 
     def _validated_workspace_mount(
         self,
@@ -552,6 +605,11 @@ class DockerSandboxService(SandboxService):
                 network_mode=network_mode,
                 # Device passthrough for KVM hardware virtualization
                 devices=devices,
+                # Security hardening for untrusted agent workloads.
+                security_opt=self.security_opt or None,
+                cap_drop=self.cap_drop or None,
+                pids_limit=self.pids_limit,
+                mem_limit=self.mem_limit,
             )
 
             sandbox_info = await self._container_to_sandbox_info(container)
@@ -723,6 +781,34 @@ class DockerSandboxServiceInjector(SandboxServiceInjector):
             'Configure via SANDBOX_KVM_ENABLED environment variable.'
         ),
     )
+    cap_drop: list[str] = Field(
+        default_factory=_get_cap_drop_default,
+        description=(
+            'Linux capabilities to drop from agent-server containers. '
+            'Configure via OH_SANDBOX_CAP_DROP as a comma-separated list.'
+        ),
+    )
+    security_opt: list[str] = Field(
+        default_factory=_get_security_opt_default,
+        description=(
+            'Docker security options for agent-server containers. '
+            'Configure via OH_SANDBOX_SECURITY_OPT as a comma-separated list.'
+        ),
+    )
+    pids_limit: int | None = Field(
+        default_factory=_get_pids_limit_default,
+        description=(
+            'Maximum process count for each agent-server container. '
+            'Configure via OH_SANDBOX_PIDS_LIMIT; empty disables the limit.'
+        ),
+    )
+    mem_limit: str | None = Field(
+        default_factory=_get_mem_limit_default,
+        description=(
+            'Memory limit for each agent-server container, e.g. 16g. '
+            'Configure via OH_SANDBOX_MEM_LIMIT; empty disables the limit.'
+        ),
+    )
 
     async def inject(
         self, state: InjectorState, request: Request | None = None
@@ -758,4 +844,8 @@ class DockerSandboxServiceInjector(SandboxServiceInjector):
                 startup_grace_seconds=self.startup_grace_seconds,
                 use_host_network=self.use_host_network,
                 kvm_enabled=self.kvm_enabled,
+                cap_drop=self.cap_drop,
+                security_opt=self.security_opt,
+                pids_limit=self.pids_limit,
+                mem_limit=self.mem_limit,
             )
