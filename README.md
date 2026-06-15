@@ -289,6 +289,12 @@ pipeline:
   max_concurrent: 4
 ```
 
+Use a local POSIX filesystem for `staging_dir` whenever possible, for example
+local NVMe, `/tmp`, or another host-local path. Avoid FUSE/distributed
+filesystems for `staging_dir`; Docker bind mounts from FUSE can deny writes
+from the non-root user inside the OpenHands agent-server container even when
+the host path appears writable.
+
 Source data directory must eventually look like this:
 
 ```text
@@ -523,6 +529,9 @@ is saved under the trajectory output directory.
 - Do not enable `AGENT_SERVER_USE_HOST_NETWORK` or `SANDBOX_KVM_ENABLED` with
   secure mode enabled.
 - Keep `OH_WORKSPACE_MOUNT_ROOT` equal to `pipeline.output.staging_dir`.
+- Put `pipeline.output.staging_dir` on a local POSIX filesystem. The pipeline
+  makes each task workspace container-writable, but FUSE filesystems can still
+  reject writes from Docker containers.
 - Keep `OH_SANDBOX_SECURITY_OPT=no-new-privileges:true`,
   `OH_SANDBOX_CAP_DROP=NET_RAW`, and conservative `OH_SANDBOX_PIDS_LIMIT` /
   `OH_SANDBOX_MEM_LIMIT` values unless a failed run proves a larger limit is
@@ -583,6 +592,7 @@ Symptoms:
 - error mentions `workspace_mount_path`
 - error mentions `OH_WORKSPACE_MOUNT_ROOT`
 - error says path is outside allowed root
+- error mentions `Permission denied: '/workspace/conversations'`
 
 Actions:
 
@@ -593,6 +603,9 @@ ls -ld "$OH_WORKSPACE_MOUNT_ROOT"
 ```
 
 `OH_WORKSPACE_MOUNT_ROOT` must exist and must match the configured staging root.
+If the path is on a FUSE or distributed filesystem, move both
+`pipeline.output.staging_dir` and `--staging-dir` to a local path such as
+`/tmp/workspace_staging` and restart OpenHands.
 
 ### vLLM never becomes idle
 

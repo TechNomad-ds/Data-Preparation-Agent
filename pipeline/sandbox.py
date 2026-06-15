@@ -14,6 +14,7 @@ through the OpenHands API as workspace_mount_path.
 from __future__ import annotations
 
 import logging
+import os
 import shutil
 from pathlib import Path
 
@@ -67,7 +68,13 @@ class SandboxManager:
         for rel_name in task.sampled_files:
             src = all_source_files.get(rel_name)
             if src and src.exists():
-                dst = staging_source / rel_name
+                dst = (staging_source / rel_name).resolve()
+                try:
+                    dst.relative_to(staging_source.resolve())
+                except ValueError as exc:
+                    raise ValueError(
+                        f"Sampled file path escapes staging source: {rel_name}"
+                    ) from exc
                 dst.parent.mkdir(parents=True, exist_ok=True)
                 shutil.copy2(src, dst)
                 copied += 1
@@ -88,6 +95,8 @@ class SandboxManager:
             f"Staged {copied}/{len(task.sampled_files)} files for {task.task_id}"
         )
 
+        self._make_container_writable(staging_root)
+
         # Container path when staging_root is mounted at /workspace.
         return staging_root, "/workspace/source"
 
@@ -103,3 +112,29 @@ class SandboxManager:
         if self.staging_dir.exists():
             shutil.rmtree(self.staging_dir, ignore_errors=True)
             logger.info(f"Cleaned up all staging: {self.staging_dir}")
+
+    @staticmethod
+    def _make_container_writable(path: Path) -> None:
+        """Make a task workspace writable by arbitrary container UIDs.
+
+        Agent-server images commonly run as a non-root user whose UID does not
+        match the host user that created the staging directory. The mounted
+        workspace must therefore be writable independent of UID.
+        """
+        if os.name != "posix":
+            return
+
+        try:
+            for root, dirs, files in os.walk(path):
+                root_path = Path(root)
+                root_path.chmod(0o777)
+                for dirname in dirs:
+                    (root_path / dirname).chmod(0o777)
+                for filename in files:
+                    (root_path / filename).chmod(0o666)
+        except OSError as exc:
+            raise PermissionError(
+                f"Failed to make staging workspace container-writable: {path}. "
+                "Use a local POSIX filesystem for pipeline.output.staging_dir "
+                "if the current filesystem does not support chmod from Docker."
+            ) from exc
