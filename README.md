@@ -356,6 +356,8 @@ OH_SANDBOX_SECURITY_OPT=no-new-privileges:true
 OH_SANDBOX_CAP_DROP=NET_RAW
 OH_SANDBOX_PIDS_LIMIT=512
 OH_SANDBOX_MEM_LIMIT=16g
+AGENT_SERVER_IMAGE_REPOSITORY=ghcr.io/openhands/agent-server
+AGENT_SERVER_IMAGE_TAG=1.28.1-python
 ```
 
 Do not set `SANDBOX_VOLUMES` in this mode. The patched OpenHands server rejects
@@ -618,6 +620,26 @@ ls -ld "$OH_WORKSPACE_MOUNT_ROOT"
 If the path is on a FUSE or distributed filesystem, move both
 `pipeline.output.staging_dir` and `--staging-dir` to a local path such as
 `/tmp/workspace_staging` and restart OpenHands.
+
+### OpenHands agent-server image crashes on LiteLLM import
+
+Symptoms:
+
+- sandbox container logs end with `litellm/proxy/proxy_cli.py`
+- error includes `FileNotFoundError: [Errno 2] No such file or directory`
+- error includes `[PYI-...:ERROR] Failed to execute script '__main__'`
+
+Actions:
+
+```bash
+CID=$(docker ps -a --filter 'name=oh-agent-server-' -q | head -1)
+docker inspect "$CID" --format '{{.Config.Image}}'
+echo "$AGENT_SERVER_IMAGE_REPOSITORY:$AGENT_SERVER_IMAGE_TAG"
+```
+
+The image should be `ghcr.io/openhands/agent-server:1.28.1-python` or newer.
+After changing the image variables, restart the OpenHands server; already
+created containers keep their original image.
 
 ### vLLM never becomes idle
 
