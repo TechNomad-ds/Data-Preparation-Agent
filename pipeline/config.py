@@ -24,7 +24,8 @@ class ModelConfig:
     tensor_parallel_size: int = 1
     gpu_memory_utilization: float = 0.90
     max_model_len: int = 32768
-    vllm_startup_timeout: float = 1800.0
+    vllm_startup_timeout: float = 3600.0
+    vllm_extra_args: list[str] = field(default_factory=list)
 
 
 @dataclass(frozen=True)

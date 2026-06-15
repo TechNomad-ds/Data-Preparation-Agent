@@ -210,14 +210,16 @@ models:
     tensor_parallel_size: 1
     gpu_memory_utilization: 0.90
     max_model_len: 32768
-    vllm_startup_timeout: 1800.0
+    vllm_startup_timeout: 3600.0
+    vllm_extra_args: []
 
   Qwen3.5-27B:
     model_path: /data/models/Qwen3.5-27B
     tensor_parallel_size: 1
     gpu_memory_utilization: 0.90
     max_model_len: 32768
-    vllm_startup_timeout: 1800.0
+    vllm_startup_timeout: 3600.0
+    vllm_extra_args: []
 ```
 
 Notes:
@@ -227,6 +229,9 @@ Notes:
 - The served model name is the YAML key, for example `Qwen3.5-27B`.
 - `vllm_startup_timeout` is the maximum seconds to wait for each vLLM
   endpoint's `/health` after launch. Increase it on shared or slow filesystems.
+- `vllm_extra_args` is appended to `vllm serve`. For a first smoke test on slow
+  startup paths, use `["--enforce-eager"]` to skip CUDA graph capture; remove
+  it later if you want CUDA graph performance.
 - If the 27B model does not fit one GPU at your chosen `max_model_len`, lower
   `max_model_len` or `gpu_memory_utilization`, or switch to a larger-memory GPU.
 
@@ -583,6 +588,11 @@ If stderr shows the server is still loading or compiling, increase
 lengths such as `max_model_len: 65536` and simultaneous startup across many
 GPUs can take longer than 300 seconds, especially when model weights are loaded
 from a distributed filesystem.
+
+If stderr reaches `Application startup complete` only at the end of the
+startup timeout and then immediately logs `Shutting down`, the pipeline killed
+vLLM just as it became ready. Increase `vllm_startup_timeout`, lower
+`max_model_len`, or temporarily set `vllm_extra_args: ["--enforce-eager"]`.
 
 ### Docker cannot see GPUs
 

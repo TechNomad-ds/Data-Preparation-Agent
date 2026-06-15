@@ -107,6 +107,7 @@ class VLLMManager:
             "--served-model-name", inst.model.name,
             "--api-key", "pipeline",  # simple auth for internal use
         ]
+        cmd.extend(inst.model.vllm_extra_args)
 
         logger.info(
             f"Starting vLLM on GPU {inst.gpu_index}, port {inst.port}: "

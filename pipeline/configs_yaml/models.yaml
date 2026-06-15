@@ -5,11 +5,13 @@ models:
     tensor_parallel_size: 1
     gpu_memory_utilization: 0.90
     max_model_len: 32768
-    vllm_startup_timeout: 1800.0
+    vllm_startup_timeout: 3600.0
+    vllm_extra_args: []
 
   Qwen3.5-27B:
     model_path: Qwen/Qwen3.5-27B
     tensor_parallel_size: 1
     gpu_memory_utilization: 0.90
     max_model_len: 32768
-    vllm_startup_timeout: 1800.0
+    vllm_startup_timeout: 3600.0
+    vllm_extra_args: []
