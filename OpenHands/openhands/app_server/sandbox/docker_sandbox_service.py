@@ -238,6 +238,20 @@ class DockerSandboxService(SandboxService):
                 result[env_var] = None
         return result
 
+    def _get_container_log_tail(self, container, tail: int = 80) -> str:
+        """Return a bounded docker-log tail for sandbox startup diagnostics."""
+        try:
+            raw_logs = container.logs(stdout=True, stderr=True, tail=tail)
+        except Exception as exc:
+            return f'<failed to read container logs: {exc}>'
+
+        if isinstance(raw_logs, bytes):
+            logs = raw_logs.decode(errors='replace')
+        else:
+            logs = str(raw_logs)
+        logs = logs.strip()
+        return logs or '<empty container logs>'
+
     async def _container_to_sandbox_info(self, container) -> SandboxInfo | None:
         """Convert Docker container to SandboxInfo."""
         # Convert Docker status to runtime status
@@ -366,8 +380,10 @@ class DockerSandboxService(SandboxService):
                 if started_at < utc_now() - timedelta(
                     seconds=self.startup_grace_seconds
                 ):
+                    log_tail = self._get_container_log_tail(container)
                     _logger.info(
-                        f'Sandbox server not running: {app_server_url} : {exc}'
+                        f'Sandbox server not running: {app_server_url} : {exc}. '
+                        f'Container={container.name}. Last logs:\n{log_tail}'
                     )
                     sandbox_info.status = SandboxStatus.ERROR
                 else:

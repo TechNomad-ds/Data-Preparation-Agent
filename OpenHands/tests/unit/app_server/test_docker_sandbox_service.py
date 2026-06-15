@@ -1188,6 +1188,7 @@ class TestDockerSandboxService:
         """Test health check failure."""
         # Setup
         service.httpx_client.get.side_effect = httpx.HTTPError('Health check failed')
+        mock_running_container.logs.return_value = b'agent-server traceback'
 
         # Execute
         result = await service._container_to_checked_sandbox_info(
@@ -1199,6 +1200,19 @@ class TestDockerSandboxService:
         assert result.status == SandboxStatus.ERROR
         assert result.exposed_urls is None
         assert result.session_api_key is None
+        mock_running_container.logs.assert_called_once_with(
+            stdout=True, stderr=True, tail=80
+        )
+
+    def test_get_container_log_tail_handles_docker_errors(
+        self, service, mock_running_container
+    ):
+        """Log-tail extraction should not mask the health-check failure."""
+        mock_running_container.logs.side_effect = RuntimeError('logs unavailable')
+
+        result = service._get_container_log_tail(mock_running_container)
+
+        assert 'failed to read container logs' in result
 
     async def test_container_to_checked_sandbox_info_no_health_check(
         self, service, mock_running_container
