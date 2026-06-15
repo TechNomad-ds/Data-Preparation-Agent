@@ -54,7 +54,7 @@ class VLLMManager:
 
             # Wait for all instances to become healthy
             for inst in matching:
-                self._wait_healthy(inst, timeout=300.0)
+                self._wait_healthy(inst, timeout=model.vllm_startup_timeout)
         except Exception:
             self.stop_all()
             raise
@@ -170,22 +170,58 @@ class VLLMManager:
     def _wait_healthy(self, inst: VLLMInstanceConfig, timeout: float = 300.0) -> None:
         """Block until the instance at inst.base_url passes health check."""
         deadline = time.monotonic() + timeout
+        next_log = time.monotonic() + 60.0
         while time.monotonic() < deadline:
             # Check if process has exited unexpectedly
             proc = self._processes.get(inst.gpu_index)
             if proc and proc.poll() is not None:
+                stderr_tail = self._stderr_tail(inst.gpu_index)
                 raise RuntimeError(
-                    f"vLLM process on GPU {inst.gpu_index} exited with code {proc.returncode}"
+                    f"vLLM process on GPU {inst.gpu_index} exited with "
+                    f"code {proc.returncode}{stderr_tail}"
                 )
 
             if self.health_check(inst.base_url):
+                logger.info(
+                    f"vLLM on GPU {inst.gpu_index} is healthy at {inst.base_url}"
+                )
                 return
+
+            now = time.monotonic()
+            if now >= next_log:
+                remaining = max(0.0, deadline - now)
+                logger.info(
+                    f"Waiting for vLLM on GPU {inst.gpu_index} "
+                    f"({inst.base_url}) to become healthy; "
+                    f"{remaining:.0f}s before startup timeout"
+                )
+                next_log = now + 60.0
 
             time.sleep(5)
 
+        stderr_tail = self._stderr_tail(inst.gpu_index)
         raise TimeoutError(
             f"vLLM instance on GPU {inst.gpu_index} (port {inst.port}) "
-            f"did not become healthy within {timeout}s"
+            f"did not become healthy within {timeout}s{stderr_tail}"
+        )
+
+    def _stderr_tail(self, gpu_index: int, max_lines: int = 40) -> str:
+        """Return a short stderr tail for startup failures."""
+        if not self._log_dir:
+            return ""
+
+        log_path = self._log_dir / f"vllm_gpu{gpu_index}.stderr.log"
+        try:
+            lines = log_path.read_text(errors="replace").splitlines()[-max_lines:]
+        except OSError:
+            return f". No stderr log available at {log_path}"
+
+        if not lines:
+            return f". Stderr log is empty: {log_path}"
+
+        return (
+            f". Last {len(lines)} stderr lines from {log_path}:\n"
+            + "\n".join(lines)
         )
 
     @staticmethod

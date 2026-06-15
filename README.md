@@ -210,12 +210,14 @@ models:
     tensor_parallel_size: 1
     gpu_memory_utilization: 0.90
     max_model_len: 32768
+    vllm_startup_timeout: 1800.0
 
   Qwen3.5-27B:
     model_path: /data/models/Qwen3.5-27B
     tensor_parallel_size: 1
     gpu_memory_utilization: 0.90
     max_model_len: 32768
+    vllm_startup_timeout: 1800.0
 ```
 
 Notes:
@@ -223,6 +225,8 @@ Notes:
 - `tensor_parallel_size: 1` means one vLLM process per GPU.
 - The pipeline starts one API endpoint per GPU for the active model.
 - The served model name is the YAML key, for example `Qwen3.5-27B`.
+- `vllm_startup_timeout` is the maximum seconds to wait for each vLLM
+  endpoint's `/health` after launch. Increase it on shared or slow filesystems.
 - If the 27B model does not fit one GPU at your chosen `max_model_len`, lower
   `max_model_len` or `gpu_memory_utilization`, or switch to a larger-memory GPU.
 
@@ -551,6 +555,7 @@ Symptoms:
 - `torch.cuda.is_available()` is `False`
 - vLLM fails importing CUDA kernels
 - vLLM exits immediately during startup
+- pipeline raises `vLLM instance ... did not become healthy within ...`
 
 Actions:
 
@@ -561,6 +566,7 @@ import torch
 print(torch.__version__, torch.version.cuda, torch.cuda.is_available())
 PY
 pip show vllm torch
+tail -n 120 /data/agentic/checkpoints/vllm_logs/vllm_gpu0.stderr.log
 ```
 
 Reinstall with the CUDA 12.9 wheel path:
@@ -569,6 +575,12 @@ Reinstall with the CUDA 12.9 wheel path:
 pip uninstall -y vllm torch torchvision torchaudio
 pip install vllm --extra-index-url https://download.pytorch.org/whl/cu129
 ```
+
+If stderr shows the server is still loading or compiling, increase
+`vllm_startup_timeout` in `pipeline/configs_yaml/models.yaml`. Large context
+lengths such as `max_model_len: 65536` and simultaneous startup across many
+GPUs can take longer than 300 seconds, especially when model weights are loaded
+from a distributed filesystem.
 
 ### Docker cannot see GPUs
 
