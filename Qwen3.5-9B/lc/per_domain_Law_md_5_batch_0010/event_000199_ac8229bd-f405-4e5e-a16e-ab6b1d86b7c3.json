@@ -1,0 +1,36 @@
+{
+  "id": "ac8229bd-f405-4e5e-a16e-ab6b1d86b7c3",
+  "timestamp": "2026-06-18T08:49:37.463565",
+  "source": "agent",
+  "thought": [
+    {
+      "cache_prompt": false,
+      "type": "text",
+      "text": "Let me try more endpoint variations and authentication to understand the API structure.\n</think>\n\n"
+    }
+  ],
+  "reasoning_content": null,
+  "thinking_blocks": [],
+  "responses_reasoning_item": null,
+  "action": {
+    "command": "curl -v -X POST http://host.docker.internal:3000/process/text -H \"Content-Type: application/json\" -H \"Authorization: Bearer test\" -d '{\"test\": \"hello\"}' 2>&1 | head -35",
+    "is_input": false,
+    "timeout": null,
+    "reset": false,
+    "kind": "TerminalAction"
+  },
+  "tool_name": "terminal",
+  "tool_call_id": "chatcmpl-tool-a320384f72be666a",
+  "tool_call": {
+    "id": "chatcmpl-tool-a320384f72be666a",
+    "responses_item_id": null,
+    "name": "terminal",
+    "arguments": "{\"command\": \"curl -v -X POST http://host.docker.internal:3000/process/text -H \\\"Content-Type: application/json\\\" -H \\\"Authorization: Bearer test\\\" -d '{\\\"test\\\": \\\"hello\\\"}' 2>&1 | head -35\", \"summary\": \"Try /process/text endpoint with auth\"}",
+    "origin": "completion"
+  },
+  "llm_response_id": "chatcmpl-b4f77e60ef9937c5",
+  "security_risk": "UNKNOWN",
+  "critic_result": null,
+  "summary": "Try /process/text endpoint with auth",
+  "kind": "ActionEvent"
+}

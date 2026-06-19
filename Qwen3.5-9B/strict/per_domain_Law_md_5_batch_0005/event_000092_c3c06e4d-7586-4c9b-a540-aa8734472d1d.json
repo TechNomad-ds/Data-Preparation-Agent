@@ -1,0 +1,25 @@
+{
+  "id": "c3c06e4d-7586-4c9b-a540-aa8734472d1d",
+  "timestamp": "2026-06-18T00:27:41.941230",
+  "source": "environment",
+  "tool_name": "file_editor",
+  "tool_call_id": "chatcmpl-tool-a43b1aaac30e8abf",
+  "observation": {
+    "content": [
+      {
+        "cache_prompt": false,
+        "type": "text",
+        "text": "File created successfully at: /workspace/pipeline/run.sh"
+      }
+    ],
+    "is_error": false,
+    "command": "create",
+    "path": "/workspace/pipeline/run.sh",
+    "prev_exist": false,
+    "old_content": null,
+    "new_content": "#!/bin/bash\n# Training Data Pipeline Runner\n# Usage: ./run.sh [--formats FORMAT1 ...] [--mock | --no-mock] [OPTIONS]\n\nset -e\n\n# Default values\nFORMATS=(\"qa_pairs\" \"multiple_choice\")\nUSE_MOCK=true\n\n# Parse arguments\nwhile [[ $# -gt 0 ]]; do\n    case $1 in\n        --formats)\n            FORMATS=(\"${@:2}\")\n            shift 2\n            ;;\n        --mock)\n            USE_MOCK=true\n            shift\n            ;;\n        --no-mock)\n            USE_MOCK=false\n            shift\n            ;;\n        --help)\n            echo \"Training Data Pipeline Runner\"\n            echo \"\"\n            echo \"Usage: $0 [OPTIONS]\"\n            echo \"\"\n            echo \"Options:\"\n            echo \"  --formats FORMAT1 FORMAT2...  Output formats (default: qa_pairs, multiple_choice)\"\n            echo \"  --mock                        Use mock LLM (default)\"\n            echo \"  --no-mock                     Use real LLM API\"\n            echo \"  --help                        Show this help message\"\n            exit 0\n            ;;\n        *)\n            echo \"Unknown option: $1\"\n            exit 1\n            ;;\n    esac\ndone\n\n# Check environment variables\nif [ -z \"$PIPELINE_API_KEY\" ]; then\n    echo \"Warning: PIPELINE_API_KEY environment variable not set. Using mock LLM.\"\n    USE_MOCK=true\nfi\n\nif [ -z \"$PIPELINE_API_BASE\" ]; then\n    echo \"Warning: PIPELINE_API_BASE environment variable not set. Using mock LLM.\"\n    USE_MOCK=true\nfi\n\nif [ -z \"$PIPELINE_MODEL_NAME\" ]; then\n    echo \"Warning: PIPELINE_MODEL_NAME environment variable not set. Setting default: llama3\"\n    PIPELINE_MODEL_NAME=\"llama3\"\nfi\n\nexport PIPELINE_MODEL_NAME\n\n# Run the pipeline\nif [ \"$USE_MOCK\" = \"true\" ]; then\n    echo \"Running training data pipeline with MOCK LLM...\"\n    python -m pipeline.main --mock --formats \"${FORMATS[@]}\"\nelse\n    echo \"Running training data pipeline with REAL LLM...\"\n    python -m pipeline.main --no-mock --formats \"${FORMATS[@]}\"\nfi\n\necho \"\"\necho \"Pipeline completed successfully!\"\necho \"Output files are in: $OUTPUT_DIR\"\n",
+    "kind": "FileEditorObservation"
+  },
+  "action_id": "c8c5ff3e-4428-4eca-8464-b522e18f9576",
+  "kind": "ObservationEvent"
+}

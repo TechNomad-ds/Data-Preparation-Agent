@@ -1,0 +1,34 @@
+{
+  "id": "b970ce3a-7a54-4ad4-a299-a0347fbbabec",
+  "timestamp": "2026-06-18T09:17:16.872945",
+  "source": "environment",
+  "tool_name": "terminal",
+  "tool_call_id": "chatcmpl-tool-a20680fa1903d7cd",
+  "observation": {
+    "content": [
+      {
+        "cache_prompt": false,
+        "type": "text",
+        "text": "======================================================================\n           DATA GENERATION PIPELINE - SMOKE TEST\n======================================================================\n\nTimestamp: 2026-06-18T09:17:16.327515\nPython Version: 3.13.13\n======================================================================\n\n[Test 1] Testing Individual Components...\n  1.1 Testing MarkdownChunker...\n     OK: Extracted 1 chunks\n  1.2 Testing LLMClient (mock mode)...\n     OK: Generated mock QA pair\n  1.3 Testing QAValidator...\n     OK: Validation result - Valid: False, Issues: 2\n  1.4 Testing Deduplicator...\n     OK: Duplicate detection works\n\u2713 All component tests passed!\n\n[Test 2] Testing Chunk Processing...\n\u2713 Chunk processing test passed!\n\n[Test 3] Running Full Pipeline (Mock Mode)...\n  Processing source files...\n\n\u2717 TEST FAILED: 'map' object is not subscriptable\nTraceback (most recent call last):\n  File \"/workspace/pipeline/src/smoke_test.py\", line 206, in main\n    full_smoke_test()\n    ~~~~~~~~~~~~~~~^^\n  File \"/workspace/pipeline/src/smoke_test.py\", line 161, in full_smoke_test\n    for file_path in source_dir.glob(\"*.md\")[:5]:  # Process first 5 files\n                     ~~~~~~~~~~~~~~~~~~~~~~~^^^^\nTypeError: 'map' object is not subscriptable"
+      }
+    ],
+    "is_error": false,
+    "command": "python3 -m py_compile /workspace/pipeline/src/data_pipeline.py && python3 src/smoke_test.py 2>&1",
+    "exit_code": 1,
+    "timeout": false,
+    "metadata": {
+      "exit_code": 1,
+      "pid": -1,
+      "username": "openhands",
+      "hostname": "e13e7de67e58",
+      "working_dir": "/workspace/pipeline",
+      "py_interpreter_path": "/usr/local/bin/python",
+      "prefix": "",
+      "suffix": "\n[The command completed with exit code 1.]"
+    },
+    "full_output_save_dir": "/workspace/conversations/d8c0fe2717574df2bcd224a044adceb4/observations",
+    "kind": "TerminalObservation"
+  },
+  "action_id": "62c7c43f-ad38-4a38-b3bc-2655c6ee98e7",
+  "kind": "ObservationEvent"
+}

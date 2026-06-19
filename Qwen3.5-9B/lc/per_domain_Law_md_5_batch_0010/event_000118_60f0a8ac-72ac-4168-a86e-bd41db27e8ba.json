@@ -1,0 +1,36 @@
+{
+  "id": "60f0a8ac-72ac-4168-a86e-bd41db27e8ba",
+  "timestamp": "2026-06-18T08:45:01.546948",
+  "source": "agent",
+  "thought": [
+    {
+      "cache_prompt": false,
+      "type": "text",
+      "text": "Since the file approach keeps getting corrupted, I'll simplify by creating a minimal inline script that directly uses the environment variables and makes the API call to test if it works.\n</think>\n\nLet me upgrade the code in our run file to properly handle environment variables:\n\n"
+    }
+  ],
+  "reasoning_content": null,
+  "thinking_blocks": [],
+  "responses_reasoning_item": null,
+  "action": {
+    "command": "python3 -c \"\nimport json\nimport os\n\n# Read the base code\nwith open('/workspace/genlegal.py') as f:\n    base = f.read()\n\n# Full replacement - just run main() directly\ncode = '''\nimport os, json, sys\nfrom pathlib import Path\nimport urllib.request\n\ndef instr(p):\n    return {'QA':'Generate 10 Q&A pairs','MCQ':'Generate 6 MCQs','SUM':'Generate summary','EXER':'Generate 6 exercises'}.get(p,'Train data')\n\nb = os.getenv('PIPELINE_API_BASE')\nk = os.getenv('PIPELINE_API_KEY')\nif not b or not k:\n    print('Missing API keys')\n    sys.exit(1)\n\nprint('Legal Vector Pipeline')\n\nh = {'Authorization': 'Bearer ' + k, 'Content-Type': 'application/json'}\ns = Path('/workspace/source')\no = Path('/workspace/output')\n\ndocs = {}\nfor f in s.glob('Law_md/*.md'):\n    docs[str(f)] = open(str(f), 'r', encoding='utf-8').read()\n\nprint(f'Loaded {len(docs)} docs')\nd = {'qa':[], 'mcq':[], 'sums':[], 'exer':[]}\n\nfor df, content in docs.items():\n    name = Path(df).stem\n    for kind in ['QA','MCQ','SUM','EXER']:\n        p = {'type':'text','input_text':content,'purpose':kind,'generation':{'instruction':instr(kind),'params':{'tokens':{'min':200,'max':5000}}}}\n        r = urllib.request.Request(f'{b}/api/v1/process/text',data=json.dumps(p).encode(),headers=h,method='POST')\n        try:\n            with urllib.request.urlopen(r, timeout=180) as resp:\n                rdata = json.loads(resp.read().decode())\n                if kind=='SUM': d['sums'].append({'doc':name,**rdata.get('summary',{})})\n                elif kind=='QA': d['qa'].extend(rdata.get('qa_pairs',[]))\n                elif kind=='MCQ': d['mcq'].extend(rdata.get('mcq',[]))\n                else: d['exer'].extend(rdata.get('exercises',[]))\n        except Exception as e:\n            print(f'Error: {df} {kind}: {e}')\n\no.mkdir(parents=True, exist_ok=True)\nfor nm,dat in d.items():\n    with open(o/(nm+'.json'),'w') as f:\n        json.dump(dat,f,indent=2,ensure_ascii=False)\n\nwith open(o/'report.txt','w') as f:\n    f.write('Training Data Report'+'\\n'+'='*50+'\\n\\\\n')\n    for nm,cnt in d.items():\n        f.write(f'{nm}: {len(cnt)}\\\\n')\n\nprint('Done')\nfor nm,cnt in d.items():\n    print(f'  {nm}: {len(cnt)}')\n'''\n\nwith open('/workspace/runthis.json', 'w') as f:\n    f.write(json.dumps({'code': code}))\nprint('Updated runthis.json')\n\"",
+    "is_input": false,
+    "timeout": null,
+    "reset": false,
+    "kind": "TerminalAction"
+  },
+  "tool_name": "terminal",
+  "tool_call_id": "chatcmpl-tool-acae2e07f9c04bf5",
+  "tool_call": {
+    "id": "chatcmpl-tool-acae2e07f9c04bf5",
+    "responses_item_id": null,
+    "name": "terminal",
+    "arguments": "{\"command\": \"python3 -c \\\"\\nimport json\\nimport os\\n\\n# Read the base code\\nwith open('/workspace/genlegal.py') as f:\\n    base = f.read()\\n\\n# Full replacement - just run main() directly\\ncode = '''\\nimport os, json, sys\\nfrom pathlib import Path\\nimport urllib.request\\n\\ndef instr(p):\\n    return {'QA':'Generate 10 Q&A pairs','MCQ':'Generate 6 MCQs','SUM':'Generate summary','EXER':'Generate 6 exercises'}.get(p,'Train data')\\n\\nb = os.getenv('PIPELINE_API_BASE')\\nk = os.getenv('PIPELINE_API_KEY')\\nif not b or not k:\\n    print('Missing API keys')\\n    sys.exit(1)\\n\\nprint('Legal Vector Pipeline')\\n\\nh = {'Authorization': 'Bearer ' + k, 'Content-Type': 'application/json'}\\ns = Path('/workspace/source')\\no = Path('/workspace/output')\\n\\ndocs = {}\\nfor f in s.glob('Law_md/*.md'):\\n    docs[str(f)] = open(str(f), 'r', encoding='utf-8').read()\\n\\nprint(f'Loaded {len(docs)} docs')\\nd = {'qa':[], 'mcq':[], 'sums':[], 'exer':[]}\\n\\nfor df, content in docs.items():\\n    name = Path(df).stem\\n    for kind in ['QA','MCQ','SUM','EXER']:\\n        p = {'type':'text','input_text':content,'purpose':kind,'generation':{'instruction':instr(kind),'params':{'tokens':{'min':200,'max':5000}}}}\\n        r = urllib.request.Request(f'{b}/api/v1/process/text',data=json.dumps(p).encode(),headers=h,method='POST')\\n        try:\\n            with urllib.request.urlopen(r, timeout=180) as resp:\\n                rdata = json.loads(resp.read().decode())\\n                if kind=='SUM': d['sums'].append({'doc':name,**rdata.get('summary',{})})\\n                elif kind=='QA': d['qa'].extend(rdata.get('qa_pairs',[]))\\n                elif kind=='MCQ': d['mcq'].extend(rdata.get('mcq',[]))\\n                else: d['exer'].extend(rdata.get('exercises',[]))\\n        except Exception as e:\\n            print(f'Error: {df} {kind}: {e}')\\n\\no.mkdir(parents=True, exist_ok=True)\\nfor nm,dat in d.items():\\n    with open(o/(nm+'.json'),'w') as f:\\n        json.dump(dat,f,indent=2,ensure_ascii=False)\\n\\nwith open(o/'report.txt','w') as f:\\n    f.write('Training Data Report'+'\\\\n'+'='*50+'\\\\n\\\\\\\\n')\\n    for nm,cnt in d.items():\\n        f.write(f'{nm}: {len(cnt)}\\\\\\\\n')\\n\\nprint('Done')\\nfor nm,cnt in d.items():\\n    print(f'  {nm}: {len(cnt)}')\\n'''\\n\\nwith open('/workspace/runthis.json', 'w') as f:\\n    f.write(json.dumps({'code': code}))\\nprint('Updated runthis.json')\\n\\\"\", \"summary\": \"Update runthis.json with fixed code\"}",
+    "origin": "completion"
+  },
+  "llm_response_id": "chatcmpl-bea7aebb811b01c3",
+  "security_risk": "UNKNOWN",
+  "critic_result": null,
+  "summary": "Update runthis.json with fixed code",
+  "kind": "ActionEvent"
+}

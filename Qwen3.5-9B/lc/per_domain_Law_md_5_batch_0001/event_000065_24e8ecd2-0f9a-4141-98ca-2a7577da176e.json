@@ -1,0 +1,34 @@
+{
+  "id": "24e8ecd2-0f9a-4141-98ca-2a7577da176e",
+  "timestamp": "2026-06-17T17:47:51.694333",
+  "source": "environment",
+  "tool_name": "terminal",
+  "tool_call_id": "chatcmpl-tool-a1b4a7c8ed1329de",
+  "observation": {
+    "content": [
+      {
+        "cache_prompt": false,
+        "type": "text",
+        "text": "{\"error\":\"Unauthorized\"}"
+      }
+    ],
+    "is_error": false,
+    "command": "curl -s -H \"Content-Type: application/json\" -H \"X-API-Key: $(echo $PIPELINE_API_KEY)\" -d '{\"model\":\"llama-3.3-70b\",\"messages\":[{\"role\":\"user\",\"content\":\"Hello, test\"}]}' \"$PIPELINE_API_BASE/v1/chat/completions\" 2>&1 | head -50",
+    "exit_code": 0,
+    "timeout": false,
+    "metadata": {
+      "exit_code": 0,
+      "pid": -1,
+      "username": "openhands",
+      "hostname": "871e6de47290",
+      "working_dir": "/workspace/project",
+      "py_interpreter_path": "/usr/local/bin/python",
+      "prefix": "",
+      "suffix": "\n[The command completed with exit code 0.]"
+    },
+    "full_output_save_dir": "/workspace/conversations/c74af0d094f748caa746d01aa1bf1d1a/observations",
+    "kind": "TerminalObservation"
+  },
+  "action_id": "7a9f6080-ff4d-41d8-886d-5eb8f9b623c0",
+  "kind": "ObservationEvent"
+}

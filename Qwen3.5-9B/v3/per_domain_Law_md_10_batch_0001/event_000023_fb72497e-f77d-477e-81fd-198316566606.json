@@ -1,0 +1,34 @@
+{
+  "id": "fb72497e-f77d-477e-81fd-198316566606",
+  "timestamp": "2026-06-18T10:29:14.474797",
+  "source": "environment",
+  "tool_name": "terminal",
+  "tool_call_id": "chatcmpl-tool-b7c57168394c6012",
+  "observation": {
+    "content": [
+      {
+        "cache_prompt": false,
+        "type": "text",
+        "text": "API_BASE: <secret-hidden>\nAPI_KEY: <secret-hidden>\n404"
+      }
+    ],
+    "is_error": false,
+    "command": "echo \"API_BASE: $PIPELINE_API_BASE\" && echo \"API_KEY: $PIPELINE_API_KEY\" && curl -s -o /dev/null -w \"%{http_code}\" -H \"Authorization: Bearer $PIPELINE_API_KEY\" \"$PIPELINE_API_BASE/api\"",
+    "exit_code": 0,
+    "timeout": false,
+    "metadata": {
+      "exit_code": 0,
+      "pid": -1,
+      "username": "openhands",
+      "hostname": "721da2679cd8",
+      "working_dir": "/workspace/project",
+      "py_interpreter_path": "/usr/local/bin/python",
+      "prefix": "",
+      "suffix": "\n[The command completed with exit code 0.]"
+    },
+    "full_output_save_dir": "/workspace/conversations/01fe580a5dfc4f2bb41f825d121f9be6/observations",
+    "kind": "TerminalObservation"
+  },
+  "action_id": "ad379fcd-595c-42d0-8b80-688fc2d0882a",
+  "kind": "ObservationEvent"
+}

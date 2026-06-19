@@ -1,0 +1,25 @@
+{
+  "id": "a791c35a-3afd-44ee-813f-347b57fac50c",
+  "timestamp": "2026-06-17T18:28:49.649642",
+  "source": "environment",
+  "tool_name": "file_editor",
+  "tool_call_id": "chatcmpl-tool-9f871c57d2c907b0",
+  "observation": {
+    "content": [
+      {
+        "cache_prompt": false,
+        "type": "text",
+        "text": "Here's the result of running `cat -n` on /workspace/pipeline/legal_training_data_pipeline/smoke_test.py:\n   165\t    \n   166\t    assert progress.source_files_processed == 1\n   167\t    assert progress.samples_generated > 0\n   168\t    \n   169\t    exit_file = output_dir / \"generated_samples.jsonl\"\n   170\t    assert exit_file.exists(), \"generated_samples.jsonl should exist\"\n   171\t    print(f\"  - Output file: {exit_file.stat().st_size} bytes\")\n   172\t    \n   173\t    print(\"  \u2713 End-to-End test passed\")\n   174\t    \n   175\t    # Clean up\n   176\t    import shutil\n   177\t    shutil.rmtree(output_dir)\n   178\t\n   179\t\n   180\tdef config_validation_config_dict():\n   181\t    \"\"\"Returns validation config dictionary.\"\"\"\n   182\t    return {\n   183\t        'min_qa_length': 30,\n   184\t        'min_mcq_length': 60,\n   185\t        'min_flashcard_q_a_length': 15,\n   186\t        'min_scenario_fqa_length': 60,\n   187\t        'content_relevance_threshold': 0.1,\n   188\t        'forbidden_patterns': ['based on provided text'],\n   189\t        'legal_keywords': ['law', 'court', 'rights', 'procedure', 'obligation']\n   190\t    }\n   191\t\n   192\t\n   193\tdef main():\n   194\t    \"\"\"Run all smoke tests.\"\"\"\n   195\t    print(\"=\" * 60)\n   196\t    print(\"LEGAL TRAINING DATA PIPELINE - SMOKE TESTS\")\n   197\t    print(\"=\" * 60)\n   198\t    \n   199\t    tests = [\n   200\t        (\"Mock LLM Client\", test_mock_llm_client),\n   201\t        (\"Legal Chunker\", test_legal_chunker),\n   202\t        (\"Quality Validator\", test_quality_validator),\n   203\t        (\"Sample Deduplicator\", test_sample_deduplicator),\n   204\t        (\"Data Generator\", test_data_generator),\n   205\t        (\"End-to-End Pipeline\", test_end_to_end),\n   206\t    ]\n   207\t    \n   208\t    passed = 0\n   209\t    failed = 0\n   210\t    \n"
+      }
+    ],
+    "is_error": false,
+    "command": "view",
+    "path": "/workspace/pipeline/legal_training_data_pipeline/smoke_test.py",
+    "prev_exist": true,
+    "old_content": null,
+    "new_content": null,
+    "kind": "FileEditorObservation"
+  },
+  "action_id": "90929f87-f6d5-4815-9166-1e3759958705",
+  "kind": "ObservationEvent"
+}

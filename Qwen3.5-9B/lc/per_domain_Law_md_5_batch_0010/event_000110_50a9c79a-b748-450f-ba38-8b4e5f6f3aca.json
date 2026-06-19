@@ -1,0 +1,34 @@
+{
+  "id": "50a9c79a-b748-450f-ba38-8b4e5f6f3aca",
+  "timestamp": "2026-06-18T08:44:33.453775",
+  "source": "environment",
+  "tool_name": "terminal",
+  "tool_call_id": "chatcmpl-tool-a66778646bf2a210",
+  "observation": {
+    "content": [
+      {
+        "cache_prompt": false,
+        "type": "text",
+        "text": "PIPELINE_API_BASE: set\nPIPELINE_API_KEY: set"
+      }
+    ],
+    "is_error": false,
+    "command": "python3 -c \"print('PIPELINE_API_BASE:', 'set' if 'PIPELINE_API_BASE' in __import__('os').environ else 'NOT set'); print('PIPELINE_API_KEY:', 'set' if 'PIPELINE_API_KEY' in __import__('os').environ else 'NOT set')\"",
+    "exit_code": 0,
+    "timeout": false,
+    "metadata": {
+      "exit_code": 0,
+      "pid": -1,
+      "username": "openhands",
+      "hostname": "985d547c61e0",
+      "working_dir": "/workspace",
+      "py_interpreter_path": "/usr/local/bin/python",
+      "prefix": "",
+      "suffix": "\n[The command completed with exit code 0.]"
+    },
+    "full_output_save_dir": "/workspace/conversations/510b5aac757342d79a8440f37f70e0d0/observations",
+    "kind": "TerminalObservation"
+  },
+  "action_id": "58cc813f-9a15-4900-b882-f99ed29b0b37",
+  "kind": "ObservationEvent"
+}

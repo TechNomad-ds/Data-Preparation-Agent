@@ -1,0 +1,34 @@
+{
+  "id": "a73288f7-6804-4265-98fd-adc87ac95838",
+  "timestamp": "2026-06-18T09:19:04.038674",
+  "source": "environment",
+  "tool_name": "terminal",
+  "tool_call_id": "chatcmpl-tool-80d18ff1fd731124",
+  "observation": {
+    "content": [
+      {
+        "cache_prompt": false,
+        "type": "text",
+        "text": "#!/usr/bin/env python3\n\"\"\"\nData Generation Pipeline - Main Entry Point\n\nThis script runs the data generation <secret-hidden> for creating QA training data.\n\nConfiguration:\n    - PIPELINE_API_KEY: API key for LLM service (not used in mock mode)\n    - PIPELINE_API_BASE: Base URL for LLM API (not used in mock mode)         PIPELINE_MODEL_NAME: Model name to use (default: gpt-4)\n\nUsage:\n    python run_<secret-hidden>.py --source /path/to/source --output /path/to/output --checkpoint /path/to/checkpoints --use-mock\n\nOr use environment variables:\n    export SOURCE_DIR=/workspace/source\n    export OUTPUT_DIR=/workspace/<secret-hidden>/output\n    export CHECKPOINT_DIR=/workspace/<secret-hidden>/checkpoints\n    export PIPELINE_API_KEY=your_api_key\n    export PIPELINE_API_BASE=http://localhost:11434/api\n\n    python run_<secret-hidden>.py\n\"\"\"\n\nimport os\nimport sys\nimport argparse\nfrom pathlib import Path\n\n# Add <secret-hidden> src to path\nsys.path.insert(0, str(Path(__file__).parent / \"src\"))\n\nfrom data_<secret-hidden> import DataPipeline, create_<secret-hidden>\nfrom data_<secret-hidden> import PipelineProgressReport, MarkdownChunker, LLMClient, QAValidator\n\n\ndef parse_args():\n    \"\"\"Parse command line arguments.\"\"\"\n    parser = argparse.ArgumentParser(\n        description=\"Data Generation Pipeline for QA Training Data\",\n        formatter_class=argparse.RawDescriptionHelpFormatter,\n        epilog=\"\"\"\nExamples:\n  # Run with mock mode (no real API calls)\n  python run_<secret-hidden>.py --use-mock --source /workspace/source --output /workspace/<secret-hidden>/output\n\n  # Run with real API\n  python run_<secret-hidden>.py --api-key your-api-key --api-base http://localhost:11434/api\n\nEnvironment Variables:\n  PIPELINE_API_KEY: Your LLM API key\n  PIPELINE_API_BASE: Base URL for API (e.g., http://localhost:11434/api)\n  PIPELINE_MODEL_NAME: Model name (default: gpt-4)\n  USE_MOCK: Set to 1 to use mock responses\n        \"\"\"\n    )\n\n    parser.add_argument('-s', '--source', default=os.environ.get('SOURCE_DIR', '/workspace/source'),\n                        help='Source directory containing input files (default: %(default)s)')\n    parser.add_argument('-o', '--output', default=os.environ.get('OUTPUT_DIR', '/workspace/<secret-hidden>/output'),\n                        help='Output directory for generated data (default: %(default)s)')"
+      }
+    ],
+    "is_error": false,
+    "command": "cat /workspace/pipeline/src/run_pipeline.py | head -60",
+    "exit_code": 0,
+    "timeout": false,
+    "metadata": {
+      "exit_code": 0,
+      "pid": -1,
+      "username": "openhands",
+      "hostname": "e13e7de67e58",
+      "working_dir": "/workspace/pipeline",
+      "py_interpreter_path": "/usr/local/bin/python",
+      "prefix": "",
+      "suffix": "\n[The command completed with exit code 0.]"
+    },
+    "full_output_save_dir": "/workspace/conversations/d8c0fe2717574df2bcd224a044adceb4/observations",
+    "kind": "TerminalObservation"
+  },
+  "action_id": "fb4f65b1-dfe5-4379-9006-45a631269878",
+  "kind": "ObservationEvent"
+}

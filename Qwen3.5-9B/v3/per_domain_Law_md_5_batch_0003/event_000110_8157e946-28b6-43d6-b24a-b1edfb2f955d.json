@@ -1,0 +1,34 @@
+{
+  "id": "8157e946-28b6-43d6-b24a-b1edfb2f955d",
+  "timestamp": "2026-06-17T20:42:37.649248",
+  "source": "environment",
+  "tool_name": "terminal",
+  "tool_call_id": "chatcmpl-tool-9dd76227c4b14359",
+  "observation": {
+    "content": [
+      {
+        "cache_prompt": false,
+        "type": "text",
+        "text": "echo '# Legal Training Data Generation Pipeline\nThis <secret-hidden> converts legal domain documents (Commercial Act, Islamic Law, Property Law, etc.) into high-quality training data for SFT (Supervised Fine-Tuning) of language models.\n## Features\n- **Multiple Question Types**: Generates MCQ, Open QA, Cloze, and SFT (Supervised Fine-Tuning) samples\n- **High Quality**: Questions require understanding and reasoning\n- **Faithful to Source**: All content is derived directly from legal documents\n- **Deduplication**: Removes duplicate questions\n## Setup\n### Prerequisites\n- Python 3.7+\n- No external dependencies (uses standard library only)\n## Usage\n### Environment Variables\n- PIPELINE_API_BASE: Base URL of API endpoint\n- PIPELINE_API_KEY: API authentication key\n### Command-Line Arguments\n```bash\npython3 <secret-hidden>.py --api-base <API_URL> --api-key <API_KEY> --source-dir <DIR> --max-samples <NUM>\n```\nExample:\n```bash\npython3 <secret-hidden>.py \\\n  --api-base http://host.docker.internal:3000 \\\n  --api-key sk-your-key \\\n  --source-dir /workspace/source/Law_md \\\n  --max-samples 500\n```\n## Output\nGenerates files in ./output/:\n- all.json: All training samples\n- mcq.json: Multiple Choice Questions\n- open_qa.json: Open QA pairs\n- cloze.json: Cloze-style questions\n- sft.json: SFT data\n## API Format\nPOST /tools/invoke\nContent-Type: application/json\nAuthorization: Bearer <key>\n{\n  \"name\": \"text-generation\",\n  \"arguments\": {\n    \"input\": {\"prompt\": \"...\", \"stream\": false},\n    \"stream\": false\n  }\n}\n## License\nInternal use for legal domain training data generation.' > /workspace/project/law_training_data_<secret-hidden>/README.md && head -20 /workspace/project/law_training_data_<secret-hidden>/README.md\n# Legal Training Data Generation Pipeline\n\nThis <secret-hidden> converts legal domain documents (Commercial Act, Islamic Law, Property Law, etc.) into high-quality training data for SFT (Supervised Fine-Tuning) of language models.\n\n## Features\n\n- **Multiple Question Types**: Generates MCQ, Open QA, Cloze, and SFT (Supervised Fine-Tuning) samples\n- **High Quality**: Questions require understanding and reasoning\n- **Faithful to Source**: All content is derived directly from legal documents\n- **Deduplication**: Removes duplicate questions\n\n## Setup\n\n### Prerequisites\n\n- Python 3.7+\n- No external dependencies (uses standard library only)\n\n## Usage"
+      }
+    ],
+    "is_error": false,
+    "command": "echo '# Legal Training Data Generation Pipeline\n\nThis pipeline converts legal domain documents (Commercial Act, Islamic Law, Property Law, etc.) into high-quality training data for SFT (Supervised Fine-Tuning) of language models.\n\n## Features\n\n- **Multiple Question Types**: Generates MCQ, Open QA, Cloze, and SFT (Supervised Fine-Tuning) samples\n- **High Quality**: Questions require understanding and reasoning\n- **Faithful to Source**: All content is derived directly from legal documents\n- **Deduplication**: Removes duplicate questions\n\n## Setup\n\n### Prerequisites\n\n- Python 3.7+\n- No external dependencies (uses standard library only)\n\n## Usage\n\n### Environment Variables\n\n- PIPELINE_API_BASE: Base URL of API endpoint\n- PIPELINE_API_KEY: API authentication key\n\n### Command-Line Arguments\n\n```bash\npython3 pipeline.py --api-base <API_URL> --api-key <API_KEY> --source-dir <DIR> --max-samples <NUM>\n```\n\nExample:\n```bash\npython3 pipeline.py \\\n  --api-base http://host.docker.internal:3000 \\\n  --api-key sk-your-key \\\n  --source-dir /workspace/source/Law_md \\\n  --max-samples 500\n```\n\n## Output\n\nGenerates files in ./output/:\n- all.json: All training samples\n- mcq.json: Multiple Choice Questions  \n- open_qa.json: Open QA pairs\n- cloze.json: Cloze-style questions\n- sft.json: SFT data\n\n## API Format\n\nPOST /tools/invoke\nContent-Type: application/json\nAuthorization: Bearer <key>\n\n{\n  \"name\": \"text-generation\",\n  \"arguments\": {\n    \"input\": {\"prompt\": \"...\", \"stream\": false},\n    \"stream\": false\n  }\n}\n\n## License\n\nInternal use for legal domain training data generation.' > /workspace/project/law_training_data_pipeline/README.md && head -20 /workspace/project/law_training_data_pipeline/README.md",
+    "exit_code": 0,
+    "timeout": false,
+    "metadata": {
+      "exit_code": 0,
+      "pid": -1,
+      "username": "openhands",
+      "hostname": "a942a009d2be",
+      "working_dir": "/workspace/project/law_training_data_pipeline",
+      "py_interpreter_path": "/usr/local/bin/python",
+      "prefix": "",
+      "suffix": "\n[The command completed with exit code 0.]"
+    },
+    "full_output_save_dir": "/workspace/conversations/2c6eb299001945b6a9ddd8e73acbcc8c/observations",
+    "kind": "TerminalObservation"
+  },
+  "action_id": "7a6fef85-3e74-4518-be74-f9fed47bb562",
+  "kind": "ObservationEvent"
+}

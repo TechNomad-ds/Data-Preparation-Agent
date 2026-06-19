@@ -1,0 +1,34 @@
+{
+  "id": "37774a84-6fc4-4245-9136-d3ef1fb03be8",
+  "timestamp": "2026-06-18T03:05:45.884034",
+  "source": "environment",
+  "tool_name": "terminal",
+  "tool_call_id": "chatcmpl-tool-aaf7f14fb8f50d36",
+  "observation": {
+    "content": [
+      {
+        "cache_prompt": false,
+        "type": "text",
+        "text": "python3 -c \"\nimport urllib.request\nimport json\nimport os\napi_base = os.environ.get('PIPELINE_API_BASE', '')\napi_key = os.environ.get('PIPELINE_API_KEY', '')\nheaders = {\n    'Content-Type': 'application/json',\n    'Authorization': f'Bearer {api_key}'\n}\n# Test various endpoints\ntest_endpoints = [\n    '{\\\"model\\\": \\\"test\\\", \\\"messages\\\": [{\\\"role\\\":\\\"system\\\",\\\"content\\\":\\\"Hello\\\",\\\"role\\\":\\\"user\\\",\\\"content\\\":\\\"Hi\\\"}]}'\n]\nfor i, data in enumerate(test_endpoints):\n    try:\n        req = urllib.request.Request(api_base, data=data.encode(), headers=headers, method='POST')\n        with urllib.request.urlopen(req, timeout=10) as response:\n            print(f'Endpoint {i}: OK - {response.status}')\n    except Exception as e:\n        print(f'Endpoint {i}: {type(e).__name__}')\n\"\nEndpoint 0: HTTPError"
+      }
+    ],
+    "is_error": false,
+    "command": "python3 -c \"\nimport urllib.request\nimport json\nimport os\n\napi_base = os.environ.get('PIPELINE_API_BASE', '')\napi_key = os.environ.get('PIPELINE_API_KEY', '')\n\nheaders = {\n    'Content-Type': 'application/json',\n    'Authorization': f'Bearer {api_key}'\n}\n\n# Test various endpoints\ntest_endpoints = [\n    '{\\\"model\\\": \\\"test\\\", \\\"messages\\\": [{\\\"role\\\":\\\"system\\\",\\\"content\\\":\\\"Hello\\\",\\\"role\\\":\\\"user\\\",\\\"content\\\":\\\"Hi\\\"}]}'\n]\n\nfor i, data in enumerate(test_endpoints):\n    try:\n        req = urllib.request.Request(api_base, data=data.encode(), headers=headers, method='POST')\n        with urllib.request.urlopen(req, timeout=10) as response:\n            print(f'Endpoint {i}: OK - {response.status}')\n    except Exception as e:\n        print(f'Endpoint {i}: {type(e).__name__}')\n\"",
+    "exit_code": 0,
+    "timeout": false,
+    "metadata": {
+      "exit_code": 0,
+      "pid": -1,
+      "username": "openhands",
+      "hostname": "99ec583d4b1e",
+      "working_dir": "/workspace/project",
+      "py_interpreter_path": "/usr/local/bin/python",
+      "prefix": "",
+      "suffix": "\n[The command completed with exit code 0.]"
+    },
+    "full_output_save_dir": "/workspace/conversations/416036a50b6a46e9a2a3ffefe5977524/observations",
+    "kind": "TerminalObservation"
+  },
+  "action_id": "1499cb2d-4f68-4629-b10d-ed8db5de1f33",
+  "kind": "ObservationEvent"
+}

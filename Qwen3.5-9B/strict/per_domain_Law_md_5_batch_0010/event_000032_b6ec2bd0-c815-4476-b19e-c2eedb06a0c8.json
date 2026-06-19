@@ -1,0 +1,34 @@
+{
+  "id": "b6ec2bd0-c815-4476-b19e-c2eedb06a0c8",
+  "timestamp": "2026-06-18T07:39:53.800113",
+  "source": "environment",
+  "tool_name": "terminal",
+  "tool_call_id": "chatcmpl-tool-864c54af56572af4",
+  "observation": {
+    "content": [
+      {
+        "cache_prompt": false,
+        "type": "text",
+        "text": "#!/usr/bin/env python3\n\"\"\"\nLegal Q&A Training Data Generation Pipeline\n\nThis pipeline generates high-quality legal question-answer pairs from source law documents.\nIt processes documents in chunks, generates QA pairs via batch API calls, validates output,\nand tracks coverage for resumption capability.\n\nAuthor: OpenHands Agent\n\"\"\"\n\nimport os\nimport json\nimport hashlib\nimport logging\nimport time\nfrom datetime import datetime\nfrom pathlib import Path\nfrom typing import Dict, List, Tuple, Optional, Set, Any\nfrom dataclasses import dataclass, asdict, field\nimport re\nimport random\n\n# Configure logging\nlogging.basicConfig(\n    level=logging.INFO,\n    format='%(asctime)s [%(levelname)s] %(name)s: %(message)s',\n    handlers=[\n        logging.StreamHandler(),\n        logging.FileHandler('pipeline.log', mode='w')\n    ]\n)\nlogger = logging.getLogger(__name__)\n\n\n@dataclass\nclass PipelineConfig:\n    \"\"\"Configuration for the pipeline\"\"\"\n    source_dir: str\n    output_dir: str\n    checkpoint_dir: str\n\n    # Chunking parameters\n    chunk_size: int = 1500  # Characters per chunk\n    chunk_overlap: int = 200  # Overlap between chunks (characters)\n\n    # Generation parameters\n    num_qa_per_chunk: int = 2  # Number of QA pairs per chunk\n    num_alternatives: int = 1  # Generate alternative questions for each answer\n\n    # Validation parameters\n    min_content_words: int = 20  # Minimum words in answer for valid QA\n    min_content_chars: int = 50  # Minimum characters in question for valid QA\n    min_answer_length: int = 100  # Minimum answer length in characters\n    max_question_length: int = 200  # Maximum question length in characters\n\n    # Retry parameters\n    max_retries: int = 3\n    initial_delay: float = 1.0\n    max_delay: float = 30.0\n\n    # API configuration (from environment)\n    api_base: str = \"\"\n    api_key: str = \"\"\n    model_name: str = \"gpt-4o-mini\"\n\n    @classmethod\n    def from_env(cls) -> \"PipelineConfig\":\n        \"\"\"Load configuration from environment variables\"\"\"\n        return cls(\n            source_dir=os.environ.get(\"SOURCE_DIR\", \"/workspace/source\"),\n            output_dir=os.environ.get(\"OUTPUT_DIR\", \"/workspace/output\"),\n            checkpoint_dir=os.environ.get(\"CHECKPOINT_DIR\", \"/workspace/checkpoints\"),\n            chunk_size=int(os.environ.get(\"CHUNK_SIZE\", \"1500\")),\n            chunk_overlap=int(os.environ.get(\"CHUNK_OVERLAP\", \"200\")),\n            num_qa_per_chunk=int(os.environ.get(\"NUM_QA_PER_CHUNK\", \"2\")),\n            model_name=os.environ.get(\"MODEL_NAME\", \"gpt-4o-mini\"),\n        )"
+      }
+    ],
+    "is_error": false,
+    "command": "head -80 /workspace/project/legal_qa_pipeline.py",
+    "exit_code": 0,
+    "timeout": false,
+    "metadata": {
+      "exit_code": 0,
+      "pid": -1,
+      "username": "openhands",
+      "hostname": "b64280cb4463",
+      "working_dir": "/workspace/project",
+      "py_interpreter_path": "/usr/local/bin/python",
+      "prefix": "",
+      "suffix": "\n[The command completed with exit code 0.]"
+    },
+    "full_output_save_dir": "/workspace/conversations/509c1528e4bb4c01b04752fcbca2eca4/observations",
+    "kind": "TerminalObservation"
+  },
+  "action_id": "0830403a-758d-436a-b92b-dbacf4f52667",
+  "kind": "ObservationEvent"
+}

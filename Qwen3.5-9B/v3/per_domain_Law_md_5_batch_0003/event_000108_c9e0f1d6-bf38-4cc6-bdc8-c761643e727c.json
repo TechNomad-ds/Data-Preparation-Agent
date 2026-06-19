@@ -1,0 +1,34 @@
+{
+  "id": "c9e0f1d6-bf38-4cc6-bdc8-c761643e727c",
+  "timestamp": "2026-06-17T20:42:23.955806",
+  "source": "environment",
+  "tool_name": "terminal",
+  "tool_call_id": "chatcmpl-tool-932ea9c2139ee694",
+  "observation": {
+    "content": [
+      {
+        "cache_prompt": false,
+        "type": "text",
+        "text": "# Legal Domain Training Data Generation Pipeline\n\nA <secret-hidden> for generating high-quality post-training data from legal domain documents.\n\n## Features\n\n- **Multiple Question Types**: Generates MCQ, Open QA, Cloze, and SFT (Supervised Fine-Tuning) samples\n- **High Quality**: Questions require understanding and reasoning, not just recall\n- **Faithful to Source**: All content is derived directly from source legal documents\n- **Deduplication**: Removes duplicate or near-duplicate questions\n- **Configurable**: API endpoint, key, and parameters via command-line or environment variables\n\n## Setup\n\n### Prerequisites\n\n- Python 3.7+\n- `requests` library\n- API access configured via environment variables or command-line arguments\n\n### Environment Variables\n\n- `PIPELINE_API_BASE`: The base URL of your API endpoint\n- `PIPELINE_API_KEY`: Your API authentication key\n\n## Usage\n\n```bash\n# Using environment variables\nexport PIPELINE_API_BASE=\"http://host.docker.internal:3000\"\nexport PIPELINE_API_KEY=\"your-api-key\"\npython api_<secret-hidden>.py\n\n# Using command-line arguments\npython api_<secret-hidden>.py --api-base http://host.docker.internal:3000 \\\n                       --api-key your-api-key \\\n                       --source-dir /workspace/source \\\n                       --output-dir ./output\n```\n\n## Output\n\nThe <secret-hidden> generates the following files:\n\n- `output/all.json`: All generated training samples in a single file\n- `output/mcq.json`: Multiple Choice Question samples\n- `output/open_qa.json`: Open-ended Question and Answer samples\n- `output/cloze.json`: Fill-in-the-blank (cloze) samples\n- `output/sft.json`: Supervised Fine-Tuning pair samples"
+      }
+    ],
+    "is_error": false,
+    "command": "cat /workspace/project/law_training_data_pipeline/README.md | head -50",
+    "exit_code": 0,
+    "timeout": false,
+    "metadata": {
+      "exit_code": 0,
+      "pid": -1,
+      "username": "openhands",
+      "hostname": "a942a009d2be",
+      "working_dir": "/workspace/project/law_training_data_pipeline",
+      "py_interpreter_path": "/usr/local/bin/python",
+      "prefix": "",
+      "suffix": "\n[The command completed with exit code 0.]"
+    },
+    "full_output_save_dir": "/workspace/conversations/2c6eb299001945b6a9ddd8e73acbcc8c/observations",
+    "kind": "TerminalObservation"
+  },
+  "action_id": "b49e2c2b-abb4-4346-bb92-b33ecb54b787",
+  "kind": "ObservationEvent"
+}

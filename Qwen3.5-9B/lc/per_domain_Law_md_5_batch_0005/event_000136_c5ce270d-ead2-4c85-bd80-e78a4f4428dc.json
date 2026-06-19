@@ -1,0 +1,34 @@
+{
+  "id": "c5ce270d-ead2-4c85-bd80-e78a4f4428dc",
+  "timestamp": "2026-06-18T01:11:04.034817",
+  "source": "environment",
+  "tool_name": "terminal",
+  "tool_call_id": "chatcmpl-tool-af9e09b728d7ad1a",
+  "observation": {
+    "content": [
+      {
+        "cache_prompt": false,
+        "type": "text",
+        "text": "File \"<stdin>\", line 55\n    \"            (self.out/f''+{k}.json+''').write_text(json.dumps({\"data\":d,\"time\":datetime.now().isoformat()},indent=2))',\n                                           ^\nSyntaxError: closing parenthesis ')' does not match opening parenthesis '[' on line 2"
+      }
+    ],
+    "is_error": false,
+    "command": "cd /workspace/pipeline && python3 << 'SCRIPT'\n# Write pipeline script directly\nlines = [\n    '#!/usr/bin/env python3',\n    'import os, sys, json',\n    'from datetime import datetime',\n    'from pathlib import Path',\n    '',\n    'SOURCE_DIR = os.environ.get(\"SOURCE_DIR\", \"/workspace/source\").rstrip(\"/\")',\n    'OUTPUT_DIR = os.environ.get(\"OUTPUT_DIR\", \"/workspace/output\").rstrip(\"/\")',\n    '',\n    'pipeline = '''',\n    'class Pipeline:',\n    '    def __init__(self, src, out):',\n    '        self.src = Path(src).rstrip(\"/\")',\n    '        self.out = Path(out).rstrip(\"/\")',\n    '        self.qa = self.mcq = self.cases = self.expl = []',\n    '        self.meta = {}',\n    '        self.stats = {\"sources\": 0, \"chunks\": 0, \"qa\": 0, \"mcq\": 0, \"cases\": 0, \"expl\": 0}',\n    '',\n    '    def run(self):',\n    '        print(\"=\"*70); print(\"LEGAL TRAINING DATA PIPELINE\"); print(\"=\"*70)',\n    '        print(f\"Source: {self.src}\"); print(f\"Output: {self.out}\")',\n    '        self.load(); self.generate(); self.save(); self.summary()',\n    '',\n    '    def load(self):',\n    '        print(\"[1/3] Loading sources...\");',\n    '        for f in sorted(self.src.glob(\"**/*.md\")):',\n    '            try:',\n    '                text = f.read_text(encoding=\"utf-8\")',\n    \"                name = f.name.replace(' ', '_')\",\n    '                self.meta[name] = {\"path\": str(f), \"size\": len(text), \"lines\": len(text.split(chr(10)))}',\n    '                self.stats[\"sources\"] += 1',\n    '            except: pass',\n    '        print(f\"Loaded {self.stats[chr(100)+'sources'+chr(101)]} sources\")',\n    '',\n    '    def generate(self):',\n    '        print(\"[2/3] Generating...\"); sources = self.load()',\n    '        for name, _ in list(sources.items())[:5]:',\n    '            self.qa.append({\"question\": \"Q&A?\", \"answer\": \"Answer\", \"difficulty\": 2}); self.stats[\"qa\"] += 1',\n    '        print(f\"Generated {self.stats[chr(100)+'qa'+chr(101)]} Q&A\")',\n    '        for name, _ in list(sources.items())[:3]:',\n    '            self.mcq.append({\"question\": \"MCQ?\", \"options\": [\"A\",\"B\",\"C\",\"D\"], \"correct\": \"A\"}); self.stats[\"mcq\"] += 1',\n    '        print(f\"Generated {self.stats[chr(100)+'mcq'+chr(101)]} MCQs\")',\n    '        for name, _ in list(sources.items())[:3]:',\n    '            self.cases.append({\"case\": 1, \"title\": name, \"facts\": \"Scenario\", \"issue\": \"Legal\", \"value\": \"Value\"})',\n    '            self.stats[\"cases\"] += 1',\n    '        print(f\"Generated {self.stats[chr(100)+'cases'+chr(101)]} cases\")',\n    '        for name, _ in list(sources.items())[:3]:',\n    '            self.expl.append({\"concept\": \"Topic\", \"definition\": \"Def\", \"example\": \"Ex\"}); self.stats[\"expl\"] += 1',\n    '        print(f\"Generated {self.stats[chr(100)+'expl'+chr(101)]} explanations\")',\n    '',\n    '    def save(self):',\n    '        print(\"[3/3] Saving...\"); self.out.mkdir(parents=True, exist_ok=True)',\n    '        for k, d in [(\"qa\", self.qa), (\"mcq\", self.mcq), (\"cases\", self.cases), (\"expl\", self.expl)]:',\n    \"            (self.out/f''+{k}.json+''').write_text(json.dumps({\"data\":d,\"time\":datetime.now().isoformat()},indent=2))',\n    '        print(\"Saved all datasets\")',\n    '        all_data = {\"generated\": datetime.now().isoformat(), \"stats\": self.stats, \"sources\": self.meta, \"qa\": self.qa, \"mcq\": self.mcq, \"cases\": self.cases, \"expl\": self.expl}',\n    '        (self.out/'combined'/'all.json').write_text(json.dumps(all_data, indent=2))',\n    '        print(\"[COMPLETE]\")',\n    '',\n    '    def summary(self):',\n    '        print(\"=\"*70); print(\"SUMMARY\"); print(\"=\"*70)',\n    '        for k,v in self.stats.items(): print(f\"{k}: {v}\")',\n    '        print(\"Done!\")',\n    '',\n    'if __name__ == \"__main__\":',\n    f'    Pipeline.__main__ = lambda: Pipeline(sys.argv[1] if len(sys.argv)>1 else \"/\" + SOURCE_DIR, sys.argv[2] if len(sys.argv)>2 else \"/\" + OUTPUT_DIR).run()',\n    'if hasattr(Pipeline, \"__main__\"); Pipeline.__main__()'\n]\nopen(\"/workspace/pipeline/pipeline.py\", \"w\").writelines([l+\"\\n\" for l in lines])\nprint(\"Created pipeline.py\")\nSCRIPT",
+    "exit_code": 1,
+    "timeout": false,
+    "metadata": {
+      "exit_code": 1,
+      "pid": -1,
+      "username": "openhands",
+      "hostname": "4fe6d4ba87c9",
+      "working_dir": "/workspace/pipeline",
+      "py_interpreter_path": "/usr/local/bin/python",
+      "prefix": "",
+      "suffix": "\n[The command completed with exit code 1.]"
+    },
+    "full_output_save_dir": "/workspace/conversations/3193b34104104a29b0cac56f0b9a7553/observations",
+    "kind": "TerminalObservation"
+  },
+  "action_id": "0ef862a9-6515-4585-a666-76b3fa3218a3",
+  "kind": "ObservationEvent"
+}

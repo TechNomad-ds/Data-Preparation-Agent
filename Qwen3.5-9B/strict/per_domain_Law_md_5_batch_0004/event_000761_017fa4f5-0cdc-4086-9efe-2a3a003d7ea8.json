@@ -1,0 +1,34 @@
+{
+  "id": "017fa4f5-0cdc-4086-9efe-2a3a003d7ea8",
+  "timestamp": "2026-06-17T22:36:47.649215",
+  "source": "environment",
+  "tool_name": "terminal",
+  "tool_call_id": "chatcmpl-tool-a61ada7493593029",
+  "observation": {
+    "content": [
+      {
+        "cache_prompt": false,
+        "type": "text",
+        "text": "[Step 6] Writing validated samples to output...\n  Unique validated samples: 20\n  Written to: /tmp/tmp8hve3reb/output/training_data.jsonl\n\n[Step 7] Saving checkpoint...\n\n============================================================\nPIPELINE COMPLETED\n============================================================\nTotal chunks processed: 3\nTotal samples generated: 30\nSamples validated: 30\nSamples passed: 0\nInvalid samples: 30\nDuplicate samples: 18\nFinal unique samples: 20\nCoverage: 3/3 chunks (100.0%)\n============================================================\nok\ntest_sample_format_correct (__main__.TestPipeline.test_sample_format_correct)\nTest that generated samples have correct format. ... ============================================================\nTRAINING DATA GENERATION PIPELINE\n============================================================\nSource directory: /tmp/tmpmva7k1xt/source\nOutput directory: /tmp/tmpmva7k1xt/output\nModel: gpt-4-turbo\nDry run: True\n\n[Step 1] Loading checkpoint...\n  No checkpoint found, starting fresh\n\n[Step 2] Loading source documents...\nLoaded 1 source documents\n  Loaded 1 documents\n\n[Step 3] Chunking source documents...\n  Generated 3 total chunks\n  Remaining to process: 0\n\n[Step 4] Generating training data...\n  Generated 30 samples\n\n[Step 5a] Validating samples...\n  Valid samples: 0\n  Invalid samples: 30\n  Validity rate: 0.0%\n  Most common issues:\n    - Answer appears incomplete (only 12 words): 9\n    - Low content relevance to source chunks (0.0%): 6\n    - Answer appears incomplete (only 11 words): 3\n    - Answer appears incomplete (only 10 words): 3\n    - Section/structure references found: ['section']: 3\n\n[Step 5b] Checking for duplicates...\n  Duplicate samples found: 19\n\n[Step 6] Writing validated samples to output...\n  Unique validated samples: 19\n  Written to: /tmp/tmpmva7k1xt/output/training_data.jsonl\n\n[Step 7] Saving checkpoint...\n\n============================================================\nPIPELINE COMPLETED\n============================================================\nTotal chunks processed: 3\nTotal samples generated: 30\nSamples validated: 30\nSamples passed: 0\nInvalid samples: 30\nDuplicate samples: 19\nFinal unique samples: 19\nCoverage: 3/3 chunks (100.0%)\n============================================================\nok\n\n----------------------------------------------------------------------\nRan 18 tests in 0.625s\n\nOK"
+      }
+    ],
+    "is_error": false,
+    "command": "cd /workspace/project && python3 tests/smoke_test.py 2>&1 | tail -80",
+    "exit_code": 0,
+    "timeout": false,
+    "metadata": {
+      "exit_code": 0,
+      "pid": -1,
+      "username": "openhands",
+      "hostname": "e58902ca1ea5",
+      "working_dir": "/workspace/project",
+      "py_interpreter_path": "/usr/local/bin/python",
+      "prefix": "",
+      "suffix": "\n[The command completed with exit code 0.]"
+    },
+    "full_output_save_dir": "/workspace/conversations/97212cf060ca45d48ea757c2c725c003/observations",
+    "kind": "TerminalObservation"
+  },
+  "action_id": "b3db2d42-f8fc-4343-ba4f-24c12d39e848",
+  "kind": "ObservationEvent"
+}

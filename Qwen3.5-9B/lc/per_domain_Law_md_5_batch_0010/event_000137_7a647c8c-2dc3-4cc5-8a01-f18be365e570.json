@@ -1,0 +1,34 @@
+{
+  "id": "7a647c8c-2dc3-4cc5-8a01-f18be365e570",
+  "timestamp": "2026-06-18T08:45:56.529495",
+  "source": "environment",
+  "tool_name": "terminal",
+  "tool_call_id": "chatcmpl-tool-872dd64fa2819970",
+  "observation": {
+    "content": [
+      {
+        "cache_prompt": false,
+        "type": "text",
+        "text": "python3 -c \"\nimport json\ncode = '''import os, json, sys\nfrom pathlib import Path\nimport urllib.request\ndef instr(p):\n    INSTR = {'QA': 'Generate 10 Q&A pairs', 'MCQ': 'Generate 6 MCQs', 'SUM': 'Generate summary', 'EXER': 'Generate 6 exercises'}\n    return INSTR.get(p, 'Training data')\nb = os.getenv('PIPELINE_API_BASE')\nk = os.getenv('PIPELINE_API_KEY')\nif not b or not k:\n    print('API keys missing')\n    sys.exit(1)\nprint('Legal Vector Data Pipeline')\nh = {'Authorization': 'Bearer ' + k, 'Content-Type': 'application/json'}\ns = Path('/workspace/source')\no = Path('/workspace/output')\ndocs = {}\nfor f in s.glob('Law_md/*.md'):\n    docs[str(f)] = open(str(f), 'r', encoding='utf-8').read()\nprint(f'Loaded {len(docs)} docs: {[str(Path(d)).stem for d in docs.keys()]}')\nd = {'qa': [], 'mcq': [], 'sums': [], 'exer': []}\nfor df, content in docs.items():\n    name = Path(df).stem\n    print(f'\\\\nProcessing {name}...')\n    for kind in ['QA', 'MCQ', 'SUM', 'EXER']:\n        p = {'type': 'text', 'input_text': content, 'purpose': kind, 'generation': {'instruction': instr(kind), 'params': {'tokens': {'min': 100, 'max': 2000}}}}\n        r = urllib.request.Request(f'{b}/api/v1/process/text', data=json.dumps(p).encode(), headers=h, method='POST')\n        try:\n            with urllib.request.urlopen(r, timeout=180) as resp:\n                rdata = json.loads(resp.read().decode())\n                if kind == 'SUM':\n                    d['sums'].append({'doc': name, **rdata.get('summary', {})})\n                elif kind == 'QA':\n                    d['qa'].extend(rdata.get('qa_pairs', []))\n                elif kind == 'MCQ':\n                    d['mcq'].extend(rdata.get('mcq', []))\n                else:\n                    d['exer'].extend(rdata.get('exercises', []))\n                print(f'  {kind}: got {len(rdata.get(kind.lower().__replace(\\\"Q\\\", \\\"\\\") or \\\"\\\", 0 if kind == \\\"SUM\\\" else rdata.get(kind.lower(), []), 0) if rdata.get(kind.lower(), {}).lower() else 0 if kind != \\\"SUM\\\" else len(str))}')\n        except Exception as e:\n            print(f'  {kind}: ERROR {str(e)[:80]}')\no.mkdir(parents=True, exist_ok=True)\nfnames = ['qa', 'mcq', 'sums', 'exer']\nfor nm in fnames:\n    with open(o / (nm + '.json'), 'w') as f:\n        json.dump(d[nm], f, indent=2, ensure_ascii=False)\nwith open(o / 'report.txt', 'w') as f:\n    f.write('Training Data Report\\\\n' + '='*50 + '\\\\n\\\\n')\n    for nm, cnt in d.items():\n        f.write(f'{nm}: {len(cnt)}\\\\n')\nprint('\\\\nDone!')\nfor nm, cnt in d.items():\n    print(f'  {nm}: {len(cnt)} items')\n'''\nwith open('/workspace/run<secret-hidden>.json', 'w') as f:\n    f.write(json.dumps({'code': code}))\nprint('Created run<secret-hidden>.json')\n\"\nCreated run<secret-hidden>.json"
+      }
+    ],
+    "is_error": false,
+    "command": "python3 -c \"\nimport json\ncode = '''import os, json, sys\nfrom pathlib import Path\nimport urllib.request\n\ndef instr(p):\n    INSTR = {'QA': 'Generate 10 Q&A pairs', 'MCQ': 'Generate 6 MCQs', 'SUM': 'Generate summary', 'EXER': 'Generate 6 exercises'}\n    return INSTR.get(p, 'Training data')\n\nb = os.getenv('PIPELINE_API_BASE')\nk = os.getenv('PIPELINE_API_KEY')\nif not b or not k:\n    print('API keys missing')\n    sys.exit(1)\n\nprint('Legal Vector Data Pipeline')\n\nh = {'Authorization': 'Bearer ' + k, 'Content-Type': 'application/json'}\ns = Path('/workspace/source')\no = Path('/workspace/output')\n\ndocs = {}\nfor f in s.glob('Law_md/*.md'):\n    docs[str(f)] = open(str(f), 'r', encoding='utf-8').read()\n\nprint(f'Loaded {len(docs)} docs: {[str(Path(d)).stem for d in docs.keys()]}')\nd = {'qa': [], 'mcq': [], 'sums': [], 'exer': []}\n\nfor df, content in docs.items():\n    name = Path(df).stem\n    print(f'\\\\nProcessing {name}...')\n    for kind in ['QA', 'MCQ', 'SUM', 'EXER']:\n        p = {'type': 'text', 'input_text': content, 'purpose': kind, 'generation': {'instruction': instr(kind), 'params': {'tokens': {'min': 100, 'max': 2000}}}}\n        r = urllib.request.Request(f'{b}/api/v1/process/text', data=json.dumps(p).encode(), headers=h, method='POST')\n        try:\n            with urllib.request.urlopen(r, timeout=180) as resp:\n                rdata = json.loads(resp.read().decode())\n                if kind == 'SUM':\n                    d['sums'].append({'doc': name, **rdata.get('summary', {})})\n                elif kind == 'QA':\n                    d['qa'].extend(rdata.get('qa_pairs', []))\n                elif kind == 'MCQ':\n                    d['mcq'].extend(rdata.get('mcq', []))\n                else:\n                    d['exer'].extend(rdata.get('exercises', []))\n                print(f'  {kind}: got {len(rdata.get(kind.lower().__replace(\\\"Q\\\", \\\"\\\") or \\\"\\\", 0 if kind == \\\"SUM\\\" else rdata.get(kind.lower(), []), 0) if rdata.get(kind.lower(), {}).lower() else 0 if kind != \\\"SUM\\\" else len(str))}')\n        except Exception as e:\n            print(f'  {kind}: ERROR {str(e)[:80]}')\n\no.mkdir(parents=True, exist_ok=True)\nfnames = ['qa', 'mcq', 'sums', 'exer']\nfor nm in fnames:\n    with open(o / (nm + '.json'), 'w') as f:\n        json.dump(d[nm], f, indent=2, ensure_ascii=False)\n\nwith open(o / 'report.txt', 'w') as f:\n    f.write('Training Data Report\\\\n' + '='*50 + '\\\\n\\\\n')\n    for nm, cnt in d.items():\n        f.write(f'{nm}: {len(cnt)}\\\\n')\n\nprint('\\\\nDone!')\nfor nm, cnt in d.items():\n    print(f'  {nm}: {len(cnt)} items')\n'''\nwith open('/workspace/runpipeline.json', 'w') as f:\n    f.write(json.dumps({'code': code}))\nprint('Created runpipeline.json')\n\"",
+    "exit_code": 0,
+    "timeout": false,
+    "metadata": {
+      "exit_code": 0,
+      "pid": -1,
+      "username": "openhands",
+      "hostname": "985d547c61e0",
+      "working_dir": "/workspace",
+      "py_interpreter_path": "/usr/local/bin/python",
+      "prefix": "",
+      "suffix": "\n[The command completed with exit code 0.]"
+    },
+    "full_output_save_dir": "/workspace/conversations/510b5aac757342d79a8440f37f70e0d0/observations",
+    "kind": "TerminalObservation"
+  },
+  "action_id": "84ae57b7-6bf6-40c1-a6ce-d20a76130bcb",
+  "kind": "ObservationEvent"
+}

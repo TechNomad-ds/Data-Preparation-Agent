@@ -1,0 +1,34 @@
+{
+  "id": "d45617ac-ba96-4db1-a383-726c43ea1f97",
+  "timestamp": "2026-06-18T03:08:35.547358",
+  "source": "environment",
+  "tool_name": "terminal",
+  "tool_call_id": "chatcmpl-tool-b9b43abab88824c3",
+  "observation": {
+    "content": [
+      {
+        "cache_prompt": false,
+        "type": "text",
+        "text": "python3 -c \"\nimport urllib.request\nimport json\nimport os\nAPI_BASE = os.environ.get('PIPELINE_API_BASE', '')\nAPI_KEY = os.environ.get('PIPELINE_API_KEY', '')\n# Test full API flow\nprint(f'API_Base: {API_BASE}')\nprint(f'API_Key length: {len(API_KEY) if API_KEY else 0}')\ntest_prompt = 'Hello, how can you help me with legal concepts?'\npayload = {\n    'model': 'generate',\n    'prompt': test_prompt,\n    'stream': False\n}\nurl = API_BASE.rstrip('/') + '/completions'\nprint(f'URL being tested: {url}')\nheaders = {\n    'Content-Type': 'application/json',\n    'Authorization': f'Bearer {API_KEY}'\n}\ntry:\n    req = urllib.request.Request(url, data=json.dumps(payload).encode(), headers=headers, method='POST')\n    with urllib.request.urlopen(req, timeout=10) as resp:\n        print(f'Success: {resp.status}')\n        print(resp.read().decode()[:500])\nexcept urllib.error.HTTPError as e:\n    print(f'HTTP Error {e.code}: {e.read().decode()[:300] if e.fp else \\\"No body\\\"}')\nexcept Exception as e:\n    print(f'Error: {type(e).__name__}')\n\"\nAPI_Base: <secret-hidden>\nAPI_Key length: 8\nURL being tested: <secret-hidden>/completions\nHTTP Error 404: {\"error\":{\"message\":\"The model `generate` does not exist.\",\"type\":\"NotFoundError\",\"param\":\"model\",\"code\":404}}"
+      }
+    ],
+    "is_error": false,
+    "command": "python3 -c \"\nimport urllib.request\nimport json\nimport os\n\nAPI_BASE = os.environ.get('PIPELINE_API_BASE', '')\nAPI_KEY = os.environ.get('PIPELINE_API_KEY', '')\n\n# Test full API flow\nprint(f'API_Base: {API_BASE}')\nprint(f'API_Key length: {len(API_KEY) if API_KEY else 0}')\n\ntest_prompt = 'Hello, how can you help me with legal concepts?'\n\npayload = {\n    'model': 'generate',\n    'prompt': test_prompt,\n    'stream': False\n}\n\nurl = API_BASE.rstrip('/') + '/completions'\nprint(f'URL being tested: {url}')\n\nheaders = {\n    'Content-Type': 'application/json',\n    'Authorization': f'Bearer {API_KEY}'\n}\n\ntry:\n    req = urllib.request.Request(url, data=json.dumps(payload).encode(), headers=headers, method='POST')\n    with urllib.request.urlopen(req, timeout=10) as resp:\n        print(f'Success: {resp.status}')\n        print(resp.read().decode()[:500])\nexcept urllib.error.HTTPError as e:\n    print(f'HTTP Error {e.code}: {e.read().decode()[:300] if e.fp else \\\"No body\\\"}')\nexcept Exception as e:\n    print(f'Error: {type(e).__name__}')\n\"",
+    "exit_code": 0,
+    "timeout": false,
+    "metadata": {
+      "exit_code": 0,
+      "pid": -1,
+      "username": "openhands",
+      "hostname": "99ec583d4b1e",
+      "working_dir": "/workspace/project",
+      "py_interpreter_path": "/usr/local/bin/python",
+      "prefix": "",
+      "suffix": "\n[The command completed with exit code 0.]"
+    },
+    "full_output_save_dir": "/workspace/conversations/416036a50b6a46e9a2a3ffefe5977524/observations",
+    "kind": "TerminalObservation"
+  },
+  "action_id": "d3a08036-7182-4bf4-aa62-5c50b275c188",
+  "kind": "ObservationEvent"
+}

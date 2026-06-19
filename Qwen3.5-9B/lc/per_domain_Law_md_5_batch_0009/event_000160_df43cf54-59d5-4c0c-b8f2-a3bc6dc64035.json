@@ -1,0 +1,36 @@
+{
+  "id": "df43cf54-59d5-4c0c-b8f2-a3bc6dc64035",
+  "timestamp": "2026-06-18T07:29:08.653858",
+  "source": "agent",
+  "thought": [
+    {
+      "cache_prompt": false,
+      "type": "text",
+      "text": "Good progress. Now I need to add the helper functions and the rest of the pipeline. Let me continue editing the file.\n</think>\n\n"
+    }
+  ],
+  "reasoning_content": null,
+  "thinking_blocks": [],
+  "responses_reasoning_item": null,
+  "action": {
+    "command": "cat >> /workspace/project/train_pipeline.py << 'MODEOFN'\n\ndef extract_doc_name(content: str) -> str:\n    \"\"\"Extract document name from content\"\"\"\n    for line in content.split('\\n')[:20]:\n        if 'COMPREHENSIVE' in line.upper() or 'WOMEN\\'S' in line.upper() or 'Guide' in line.upper():\n            return 'Women\\'s Legal Rights'\n        elif 'CONTRACT LAW' in line.upper() or 'FINCH' in line.upper() or 'Keshishi' in line.upper():\n            return 'UK Contract Law'\n        elif 'COMMERCIAL LAW' in line.upper() or 'CONCEPT' in line.upper():\n            return 'Commercial Law'\n        elif 'INTERNATIONAL' in line.upper() and 'BUSINESS' in line.upper():\n            return 'International Business Law'\n        elif 'EQUITY' in line.upper() or 'TRUSTS' in line.upper():\n            return 'Equity & Trusts'\n    return 'Legal Document'\n\ndef _generate_mock_qa_response(doc_name: str) -> List[Dict]:\n    \"\"\"Generate mock QA pairs based on document type\"\"\"\n    return json.loads(json.dumps([{\n        'question': f'What is the primary principle of {doc_name.lower().replace(chr(39), chr(39)):50}?',\n        'answer': f'The primary principle of {doc_name[:30]} is to protect and uphold...',\n        'difficulty': 'medium'\n    }]))\n\ndef _generate_mock_mcq_response(doc_name: str) -> List[Dict]:\n    \"\"\"Generate mock MCQs\"\"\"\n    return json.loads(json.dumps([\n        {\n            'question': f'Which act governs {doc_name[:30]}?',\n            'options': ['Act A', 'Act B', 'Act C', 'Act D'],\n            'correct': 'C',\n            'explanation': f'The correct answer is Act C which states that...'\n        }\n    ]))\n\ndef _generate_mock_summary_response(doc_name: str) -> Dict:\n    \"\"\"Generate mock summary\"\"\"\n    return json.loads(json.dumps({\n        'summary': f'This document covers {doc_name[:50]} and provides...',\n        'key_points': ['Point 1', 'Point 2', 'Point 3']\n    }))\n\ndef _generate_mock_flashcard_response(doc_name: str) -> List[Dict]:\n    \"\"\"Generate mock flashcards\"\"\"\n    return json.loads(json.dumps([\n        {'front': f'What is {doc_name[:20]}?', 'back': 'The definition is...'},\n        {'front': 'What does section 1 cover?', 'back': 'Section 1 covers...'}\n    ]))\nMODEOFN",
+    "is_input": false,
+    "timeout": null,
+    "reset": false,
+    "kind": "TerminalAction"
+  },
+  "tool_name": "terminal",
+  "tool_call_id": "chatcmpl-tool-9faa06fc3f67f3d7",
+  "tool_call": {
+    "id": "chatcmpl-tool-9faa06fc3f67f3d7",
+    "responses_item_id": null,
+    "name": "terminal",
+    "arguments": "{\"command\": \"cat >> /workspace/project/train_pipeline.py << 'MODEOFN'\\n\\ndef extract_doc_name(content: str) -> str:\\n    \\\"\\\"\\\"Extract document name from content\\\"\\\"\\\"\\n    for line in content.split('\\\\n')[:20]:\\n        if 'COMPREHENSIVE' in line.upper() or 'WOMEN\\\\'S' in line.upper() or 'Guide' in line.upper():\\n            return 'Women\\\\'s Legal Rights'\\n        elif 'CONTRACT LAW' in line.upper() or 'FINCH' in line.upper() or 'Keshishi' in line.upper():\\n            return 'UK Contract Law'\\n        elif 'COMMERCIAL LAW' in line.upper() or 'CONCEPT' in line.upper():\\n            return 'Commercial Law'\\n        elif 'INTERNATIONAL' in line.upper() and 'BUSINESS' in line.upper():\\n            return 'International Business Law'\\n        elif 'EQUITY' in line.upper() or 'TRUSTS' in line.upper():\\n            return 'Equity & Trusts'\\n    return 'Legal Document'\\n\\ndef _generate_mock_qa_response(doc_name: str) -> List[Dict]:\\n    \\\"\\\"\\\"Generate mock QA pairs based on document type\\\"\\\"\\\"\\n    return json.loads(json.dumps([{\\n        'question': f'What is the primary principle of {doc_name.lower().replace(chr(39), chr(39)):50}?',\\n        'answer': f'The primary principle of {doc_name[:30]} is to protect and uphold...',\\n        'difficulty': 'medium'\\n    }]))\\n\\ndef _generate_mock_mcq_response(doc_name: str) -> List[Dict]:\\n    \\\"\\\"\\\"Generate mock MCQs\\\"\\\"\\\"\\n    return json.loads(json.dumps([\\n        {\\n            'question': f'Which act governs {doc_name[:30]}?',\\n            'options': ['Act A', 'Act B', 'Act C', 'Act D'],\\n            'correct': 'C',\\n            'explanation': f'The correct answer is Act C which states that...'\\n        }\\n    ]))\\n\\ndef _generate_mock_summary_response(doc_name: str) -> Dict:\\n    \\\"\\\"\\\"Generate mock summary\\\"\\\"\\\"\\n    return json.loads(json.dumps({\\n        'summary': f'This document covers {doc_name[:50]} and provides...',\\n        'key_points': ['Point 1', 'Point 2', 'Point 3']\\n    }))\\n\\ndef _generate_mock_flashcard_response(doc_name: str) -> List[Dict]:\\n    \\\"\\\"\\\"Generate mock flashcards\\\"\\\"\\\"\\n    return json.loads(json.dumps([\\n        {'front': f'What is {doc_name[:20]}?', 'back': 'The definition is...'},\\n        {'front': 'What does section 1 cover?', 'back': 'Section 1 covers...'}\\n    ]))\\nMODEOFN\", \"summary\": \"Add helper functions to pipeline\"}",
+    "origin": "completion"
+  },
+  "llm_response_id": "chatcmpl-9de588cfd3dd5a33",
+  "security_risk": "UNKNOWN",
+  "critic_result": null,
+  "summary": "Add helper functions to pipeline",
+  "kind": "ActionEvent"
+}

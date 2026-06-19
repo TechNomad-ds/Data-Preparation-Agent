@@ -1,0 +1,34 @@
+{
+  "id": "d252d8ad-b282-4829-8725-9622dc0580ac",
+  "timestamp": "2026-06-17T16:48:54.426566",
+  "source": "environment",
+  "tool_name": "terminal",
+  "tool_call_id": "chatcmpl-tool-82a9db90a7d0a2bb",
+  "observation": {
+    "content": [
+      {
+        "cache_prompt": false,
+        "type": "text",
+        "text": "PIPELINE_API_BASE: <secret-hidden>\nPIPELINE_API_KEY: <secret-hidden>"
+      }
+    ],
+    "is_error": false,
+    "command": "source /home/openhands/.local/share/virtualenvs/project-hC5YAltx/bin/activate && python3 -c \"import os; print('PIPELINE_API_BASE:', os.environ.get('PIPELINE_API_BASE', 'NOT SET')); print('PIPELINE_API_KEY:', os.environ.get('PIPELINE_API_KEY', 'NOT SET'))\"",
+    "exit_code": 0,
+    "timeout": false,
+    "metadata": {
+      "exit_code": 0,
+      "pid": 1771,
+      "username": "openhands",
+      "hostname": "0cf355e250db",
+      "working_dir": "/workspace/project",
+      "py_interpreter_path": "/home/openhands/.local/share/virtualenvs/project-hC5YAltx/bin/python",
+      "prefix": "",
+      "suffix": "\n[The command completed with exit code 0.]"
+    },
+    "full_output_save_dir": "/workspace/conversations/865fa3e9aa15435282116c07f9cf40db/observations",
+    "kind": "TerminalObservation"
+  },
+  "action_id": "8721dfbe-6a08-4db8-a722-3f80942b25fd",
+  "kind": "ObservationEvent"
+}

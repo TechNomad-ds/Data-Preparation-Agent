@@ -1,0 +1,34 @@
+{
+  "id": "1a43ac67-40f6-41a1-9de3-ae1ff92892bd",
+  "timestamp": "2026-06-18T09:53:52.993587",
+  "source": "environment",
+  "tool_name": "terminal",
+  "tool_call_id": "chatcmpl-tool-96eb09685ac9d739",
+  "observation": {
+    "content": [
+      {
+        "cache_prompt": false,
+        "type": "text",
+        "text": "help=\"LLM model name (uses MODEL_NAME env var if not provided)\")\n    parser.add_argument(\"-t\", \"--type\", dest=\"generate_type\",\n                       help=\"Type of generation (qa, summarize, qa_with_reasoning, extract_concepts, all)\")\n    parser.add_argument(\"-c\", \"--chunk-size\", dest=\"chunk_size\", type=int, default=5000,\n                       help=\"Maximum characters per chunk for processing\")\n\n    args = parser.parse_args()\n\n    # Get configuration from environment variables with defaults from CLI\n    source_path = args.source_path or os.environ.get(\"SOURCE_PATH\", \"/workspace/source/Law_md\")\n    output_path = args.output_path or os.environ.get(\"OUTPUT_PATH\", \"/workspace/<secret-hidden>/output\")\n    model_name = args.model_name or os.environ.get(\"MODEL_NAME\", \"gpt-4.5\")\n    generate_type = args.generate_type or os.environ.get(\"GENERATE_TYPE\", \"all\")\n    chunk_size = args.chunk_size\n\n    # API credentials from environment\n    api_base = os.environ.get(\"PIPELINE_API_BASE\", \"\")\n    api_key = os.environ.get(\"PIPELINE_API_KEY\", \"\")\n\n    if not api_base or not api_key:\n        print(\"Error: PIPELINE_API_BASE and PIPELINE_API_KEY environment variables must be set\")\n        sys.exit(1)\n\n    if not model_name:\n        print(\"Error: MODEL_NAME environment variable must be set\")\n        sys.exit(1)\n\n    # Create output directory\n    os.makedirs(output_path, exist_ok=True)\n\n    # Initialize generator and process documents\n    generator = LegalDataGenerator(\n        api_base=api_base,\n        api_key=api_key,\n        model=model_name,\n        generate_type=generate_type\n    )\n\n    print(f\"Processing legal documents from: {source_path}\")\n    print(f\"Output directory: {output_path}\")\n    print(f\"Model: {model_name}\")\n    print(f\"Generation type: {generate_type}\")\n    print(\"-\" * 60)\n\n    try:\n        # Main generation loop\n        generation_results = asyncio.run(generator.generate_documents())\n\n        # Save results\n        output_dir = Path(output_path)\n        os.makedirs(output_dir, exist_ok=True)\n\n        # Save main results\n        main_results_path = output_dir / \"training_data.json\"\n        with open(main_results_path, \"w\", encoding=\"utf-8\") as f:\n            json.dump({\n                \"data\": generation_results,\n                \"generated_at\": asyncio.get_event_loop().time()\n            }, f, indent=2, ensure_ascii=False)\n\n        print(\"-\" * 60)\n        print(\"Generation complete!\")\n        print(f\"Main results: {main_results_path}\")\n        print(f\"Metadata - Documents: {generation_results['metadata']['documents_processed']}\")\n        print(f\"         - Total words processed: {generation_results['metadata']['total_words']:,}\")\n        print(f\"         - QA pairs generated: {len(generation_results['qa_pairs'])}\")\n        print(f\"         - Summaries generated: {len(generation_results['summaries'])}\")\n        print(f\"         - Complex reasoning prompts: {len(generation_results['complex_reasoning'])}\")\n        print(f\"         - Concept extractions: {len(generation_results['concept_extractions'])}\")\n\n        # Return successful\n        return 0\n\n    except Exception as e:\n        print(f\"Error during generation: {e}\", file=sys.stderr)\n        return -1\n\n\nif __name__ == \"__main__\":\n    sys.exit(main())"
+      }
+    ],
+    "is_error": false,
+    "command": "tail -80 data_pipeline_main.py",
+    "exit_code": 0,
+    "timeout": false,
+    "metadata": {
+      "exit_code": 0,
+      "pid": -1,
+      "username": "openhands",
+      "hostname": "9b069af80e62",
+      "working_dir": "/workspace/pipeline",
+      "py_interpreter_path": "/usr/local/bin/python",
+      "prefix": "",
+      "suffix": "\n[The command completed with exit code 0.]"
+    },
+    "full_output_save_dir": "/workspace/conversations/97342abc37cf47c6a8ca3c4ce4d5c22a/observations",
+    "kind": "TerminalObservation"
+  },
+  "action_id": "a8acd453-c97a-4107-841c-be81814d438d",
+  "kind": "ObservationEvent"
+}

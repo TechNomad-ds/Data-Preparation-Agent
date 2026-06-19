@@ -1,0 +1,36 @@
+{
+  "id": "a5c49e63-0772-408a-b28a-3981376e2132",
+  "timestamp": "2026-06-18T02:48:20.561572",
+  "source": "agent",
+  "thought": [
+    {
+      "cache_prompt": false,
+      "type": "text",
+      "text": "Let me test the chunker logic with a sample from the source document to verify it works correctly before running the full pipeline.\n</think>\n\nLet me test the chunker logic:\n\n"
+    }
+  ],
+  "reasoning_content": null,
+  "thinking_blocks": [],
+  "responses_reasoning_item": null,
+  "action": {
+    "command": "cd /workspace && python3 -c \"\nfrom generate_training_data import MarkdownChunker\n\n# Test with a small sample\nsample = '''# COMMERCIAL LAW AND COMPANY LAW\n\nBharathiar University School of Distance Education Coimbatore - 641 046\n\nContent of the course on commercial law including contract definitions, company formation, shares, and debentures.\n\n# LESSON-1 NATURE AND KINDS OF CONTRACTS\n\n## 1.0 AIMS AND OBJECTIVES\n\n## 1.1 INTRODUCTION\n\nThe word law is a general term and has different connotations for different people.\n'''\n\nchunker = MarkdownChunker(min_chunk_size=500)\nchunks = chunker.split_document(sample)\n\nprint(f'Number of chunks: {len(chunks)}')\nfor i, chunk in enumerate(chunks):\n    print(f'\\\\n=== Chunk {i+1} ===')\n    print(f'Heading: {chunk[\\\"heading\\\"]}')\n    print(f'Length: {len(chunk[\\\"text\\\"])} chars')\n    print(f'Sample text: {chunk[\\\"text\\\"][:100]}...')\n\"\n",
+    "is_input": false,
+    "timeout": null,
+    "reset": false,
+    "kind": "TerminalAction"
+  },
+  "tool_name": "terminal",
+  "tool_call_id": "chatcmpl-tool-b29bdde4cf98005f",
+  "tool_call": {
+    "id": "chatcmpl-tool-b29bdde4cf98005f",
+    "responses_item_id": null,
+    "name": "terminal",
+    "arguments": "{\"command\": \"cd /workspace && python3 -c \\\"\\nfrom generate_training_data import MarkdownChunker\\n\\n# Test with a small sample\\nsample = '''# COMMERCIAL LAW AND COMPANY LAW\\n\\nBharathiar University School of Distance Education Coimbatore - 641 046\\n\\nContent of the course on commercial law including contract definitions, company formation, shares, and debentures.\\n\\n# LESSON-1 NATURE AND KINDS OF CONTRACTS\\n\\n## 1.0 AIMS AND OBJECTIVES\\n\\n## 1.1 INTRODUCTION\\n\\nThe word law is a general term and has different connotations for different people.\\n'''\\n\\nchunker = MarkdownChunker(min_chunk_size=500)\\nchunks = chunker.split_document(sample)\\n\\nprint(f'Number of chunks: {len(chunks)}')\\nfor i, chunk in enumerate(chunks):\\n    print(f'\\\\\\\\n=== Chunk {i+1} ===')\\n    print(f'Heading: {chunk[\\\\\\\"heading\\\\\\\"]}')\\n    print(f'Length: {len(chunk[\\\\\\\"text\\\\\\\"])} chars')\\n    print(f'Sample text: {chunk[\\\\\\\"text\\\\\\\"][:100]}...')\\n\\\"\\n\", \"summary\": \"Test the markdown chunker logic\"}",
+    "origin": "completion"
+  },
+  "llm_response_id": "chatcmpl-8cec8690960c66cd",
+  "security_risk": "UNKNOWN",
+  "critic_result": null,
+  "summary": "Test the markdown chunker logic",
+  "kind": "ActionEvent"
+}

@@ -1,0 +1,34 @@
+{
+  "id": "7bae536c-beab-480d-bdde-1cffc7d4204b",
+  "timestamp": "2026-06-18T07:25:47.155842",
+  "source": "environment",
+  "tool_name": "terminal",
+  "tool_call_id": "chatcmpl-tool-ba2d40b2802b1ae5",
+  "observation": {
+    "content": [
+      {
+        "cache_prompt": false,
+        "type": "text",
+        "text": "*   Trying 127.0.0.1:53949...\n* connect to 127.0.0.1 port 53949 from 127.0.0.1 port 52056 failed: Connection refused\n* Failed to connect to 127.0.0.1 port 53949 after 0 ms: Could not connect to server\n* closing connection #0"
+      }
+    ],
+    "is_error": false,
+    "command": "PIPELINE_API_BASE=\"http://127.0.0.1:53949\" curl -s http://127.0.0.1:53949/ -v 2>&1 | head -50",
+    "exit_code": 0,
+    "timeout": false,
+    "metadata": {
+      "exit_code": 0,
+      "pid": 1333,
+      "username": "openhands",
+      "hostname": "7f629c6f51bf",
+      "working_dir": "/workspace/project",
+      "py_interpreter_path": "/usr/local/bin/python",
+      "prefix": "",
+      "suffix": "\n[The command completed with exit code 0.]"
+    },
+    "full_output_save_dir": "/workspace/conversations/76b9af8980844f0c9af78074b47d9089/observations",
+    "kind": "TerminalObservation"
+  },
+  "action_id": "836b3605-cad8-432b-aa6c-52a4d3452d0f",
+  "kind": "ObservationEvent"
+}

@@ -1,0 +1,34 @@
+{
+  "id": "fccf1cb2-12d6-4d1f-89c0-b5e389e65b61",
+  "timestamp": "2026-06-17T17:48:12.558823",
+  "source": "environment",
+  "tool_name": "terminal",
+  "tool_call_id": "chatcmpl-tool-b0ca561a115adb68",
+  "observation": {
+    "content": [
+      {
+        "cache_prompt": false,
+        "type": "text",
+        "text": ""
+      }
+    ],
+    "is_error": false,
+    "command": "curl -s -H \"Authorization: Bearer $(echo $PIPELINE_API_KEY)\" -H \"Content-Type: application/json\" -X POST -d '{\"model\":\"llama-3.3-70b\",\"messages\":[{\"role\":\"user\",\"content\":\"Hello test\"}]}' \"https://llama-api.together.xyz/v1/chat/completions\" 2>&1",
+    "exit_code": 6,
+    "timeout": false,
+    "metadata": {
+      "exit_code": 6,
+      "pid": -1,
+      "username": "openhands",
+      "hostname": "871e6de47290",
+      "working_dir": "/workspace/project",
+      "py_interpreter_path": "/usr/local/bin/python",
+      "prefix": "",
+      "suffix": "\n[The command completed with exit code 6.]"
+    },
+    "full_output_save_dir": null,
+    "kind": "TerminalObservation"
+  },
+  "action_id": "5a7e6935-6fb4-49fc-80e3-803cb030241a",
+  "kind": "ObservationEvent"
+}

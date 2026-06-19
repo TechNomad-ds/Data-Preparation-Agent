@@ -1,0 +1,34 @@
+{
+  "id": "18661e4f-4f70-4904-b3c7-4f72af3a5904",
+  "timestamp": "2026-06-18T00:28:36.332399",
+  "source": "environment",
+  "tool_name": "terminal",
+  "tool_call_id": "chatcmpl-tool-b8c78555e192da14",
+  "observation": {
+    "content": [
+      {
+        "cache_prompt": false,
+        "type": "text",
+        "text": ""
+      }
+    ],
+    "is_error": false,
+    "command": "sed -i \"s/parser.add_argument('--no-mock', action='store_true', help='Use real LLM API')/parser.add_argument('--no-mock', action='store_true', help='Use real LLM API')\\n    parser.add_argument('--mock', action='store_true', help='Use mock LLM (default)')/\" /workspace/pipeline/main.py",
+    "exit_code": 0,
+    "timeout": false,
+    "metadata": {
+      "exit_code": 0,
+      "pid": -1,
+      "username": "openhands",
+      "hostname": "d611919f3425",
+      "working_dir": "/workspace/pipeline",
+      "py_interpreter_path": "/usr/local/bin/python",
+      "prefix": "",
+      "suffix": "\n[The command completed with exit code 0.]"
+    },
+    "full_output_save_dir": null,
+    "kind": "TerminalObservation"
+  },
+  "action_id": "3d710cf4-63ce-4cbb-9cb8-8a01680fdad1",
+  "kind": "ObservationEvent"
+}

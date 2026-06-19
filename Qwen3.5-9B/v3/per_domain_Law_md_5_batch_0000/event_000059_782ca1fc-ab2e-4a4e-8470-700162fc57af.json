@@ -1,0 +1,34 @@
+{
+  "id": "782ca1fc-ab2e-4a4e-8470-700162fc57af",
+  "timestamp": "2026-06-17T14:29:00.347731",
+  "source": "environment",
+  "tool_name": "terminal",
+  "tool_call_id": "chatcmpl-tool-b69b02fc1af30c7f",
+  "observation": {
+    "content": [
+      {
+        "cache_prompt": false,
+        "type": "text",
+        "text": "============================================================\nLegal Domain Post-Training Data Pipeline - Test Runner\n============================================================\n\n============================================================\nTesting Pipeline Structure with Mock Data\n============================================================\n\n1. Validating module structure...\n\n============================================================\nValidating Module Structure\n============================================================\n\u2713 PipelineConfig: OK\n\u2713 DocumentLoader: OK\n\u2713 DataValidator: OK\n\u2713 OutputWriter: OK\n\n2. Testing document loading...\n\n============================================================\nTesting Document Loading\n============================================================\n\nFound 5 .md files:\n  - Advanced_Labour_Laws.md: 265,978 bytes\n  - The_Inheritance_of_the_Common_law.md: 162,723 bytes\n  - General_Principles_of_Law.md: 751,621 bytes\n  - Principles_____Of_Tort_Law_And_The_Persistent_Need_For_Common__law_Judgment_In_Ip_____Infringement_Cases.md: 36,151 bytes\n  - Contract_Law,_Fifth_Edition.md: 690,739 bytes\n2026-06-17 14:28:59,785 - INFO - Loading: Advanced_Labour_Laws.md\n2026-06-17 14:28:59,785 - INFO - Loading: The_Inheritance_of_the_Common_law.md\n2026-06-17 14:28:59,786 - INFO - Loading: General_Principles_of_Law.md\n2026-06-17 14:28:59,787 - INFO - Loading: Principles_____Of_Tort_Law_And_The_Persistent_Need_For_Common__law_Judgment_In_Ip_____Infringement_Cases.md\n2026-06-17 14:28:59,787 - INFO - Loading: Contract_Law,_Fifth_Edition.md\n2026-06-17 14:28:59,788 - INFO - Loaded 5 documents\n\nLoaded 5 documents successfully\n\nTesting chunking on: Advanced_Labour_Laws.# SCHOOL OF MANAGEMENT STUDIES DEPARTMENT OF MANAG...\nExtracted 443 chunks\n  Chunk 1: 249 chars, d77f9ecc\n  Chunk 2: 407 chars, f867a574\n  Chunk 3: 829 chars, 9a0dd6f1\n\n3. Testing quality validation...\n\n============================================================\nTesting Data Validation\n============================================================\n\nProcessed 2 entries\nValidated: 2\nQA types: []\n\nEntry: multiple_choice\n  Questions: 2\n  Passed: 2\n  Failed: 0\n\nEntry: open_qa\n  Questions: 1\n  Passed: 1\n  Failed: 0\n\n4. Testing output writing...\n\n============================================================\nTesting Output Writer\n============================================================\n2026-06-17 14:28:59,792 - INFO - Wrote test_output.jsonl: 1 entries\n\u2713 Wrote test_output.jsonl\n\u2713 Output file exists: test_output/test_output.jsonl\n\u2713 Line count: 1\n\u2713 Wrote chunk_info.jsonl\n\n============================================================\nAll tests passed successfully!\n\nTo run the full pipeline:\n  1. Set environment variables:\n     export PIPELINE_API_BASE=\"your-api-endpoint\"\n     export PIPELINE_API_KEY=\"your-api-key\"\n  2. Run the pipeline:\n     python run.py\n============================================================"
+      }
+    ],
+    "is_error": false,
+    "command": "cd /workspace/post_training_data_pipeline && python test_pipeline_structure.py",
+    "exit_code": 0,
+    "timeout": false,
+    "metadata": {
+      "exit_code": 0,
+      "pid": -1,
+      "username": "openhands",
+      "hostname": "7fd1144797e1",
+      "working_dir": "/workspace/post_training_data_pipeline",
+      "py_interpreter_path": "/usr/local/bin/python",
+      "prefix": "",
+      "suffix": "\n[The command completed with exit code 0.]"
+    },
+    "full_output_save_dir": "/workspace/conversations/25660bcd82774a0785ea896e35748d2d/observations",
+    "kind": "TerminalObservation"
+  },
+  "action_id": "e2138ffe-3d14-4302-932e-aa20a7ccf2a0",
+  "kind": "ObservationEvent"
+}

@@ -1,0 +1,34 @@
+{
+  "id": "67ee537e-de43-412e-8392-fc0acb94e2e5",
+  "timestamp": "2026-06-18T11:39:57.515570",
+  "source": "environment",
+  "tool_name": "terminal",
+  "tool_call_id": "chatcmpl-tool-97029ef8d9c76c38",
+  "observation": {
+    "content": [
+      {
+        "cache_prompt": false,
+        "type": "text",
+        "text": "cat >> /workspace/project/generate_training_data.py << 'PYEND'\ndef process_file(filepath):\n    print(f\"  [PROG] {os.path.basename(filepath)}\")\n    with open(filepath, 'r', encoding='utf-8', errors='ignore') as f:\n        content = f.read()\n    sections = get_sections(content)\n    data = {\"qa_comp\": [], \"qa_inf\": [], \"cloze\": [], \"reasoning\": [], \"metadata\": {\"doc\": os.path.basename(filepath)}}\n    limit = min(3, len(sections))\n    for i in range(limit):\n        sec = sections[i]\n        print(f\"    [{i+1}/{limit}] {sec['title'][:40]}\")\n        data[\"qa_comp\"].append(get_questions(sec[\"txt\"], \"comprehension\"))\n        data[\"qa_inf\"].append(get_questions(sec[\"txt\"], \"inference\"))\n        data[\"cloze\"].append(get_cloze(sec[\"txt\"]))\n        data[\"reasoning\"].append(get_reasoning(sec[\"txt\"]))\n        if i < limit - 1: time.sleep(0.5)\n    return data\ndef export_data(data, outdir):\n    outdir.mkdir(parents=True, exist_ok=True)\n    with open(outdir / \"qa_pairs.jsonl\", \"w\") as f:\n        for i, q in enumerate(data[\"qa_comp\"]): f.write(json.dumps({\"id\": f\"c_{i}\", \"type\": \"qa\", \"var\": \"comprehension\", **q}) + '\\n')\n        for i, q in enumerate(data[\"qa_inf\"]): f.write(json.dumps({\"id\": f\"inf_{i}\", \"type\": \"qa\", \"var\": \"inference\", **q}) + '\\n')\n    with open(outdir / \"cloze_deletions.jsonl\", \"w\") as f:\n        for i, c in enumerate(data[\"cloze\"]): f.write(json.dumps({\"id\": f\"cl_{i}\", \"type\": \"cloze\", **c}) + '\\n')\n    with open(outdir / \"reasoning_tasks.jsonl\", \"w\") as f:\n        for i, r in enumerate(data[\"reasoning\"]): f.write(json.dumps({\"id\": f\"rs_{i}\", \"type\": \"reasoning\", **r}) + '\\n')\n    with open(outdir / \"summary.json\", \"w\") as f:\n        json.dump({\"qa_comp\": len(data[\"qa_comp\"]), \"qa_inf\": len(data[\"qa_inf\"]), \"cloze\": len(data[\"cloze\"]), \"reasoning\": len(data[\"reasoning\"])}, f)\ndef main():\n    print(\"Training Data Generator for Legal Documents\")\n    parser = argparse.ArgumentParser()\n    parser.add_argument(\"--source\", default=\"/workspace/source/Law_md\")\n    parser.add_argument(\"--output\", default=\"./output\")\n    args = parser.parse_args()\n    if not API_BASE: print(\"No API configured - using sample output\")\n    src = Path(args.source)\n    if not src.exists(): print(f\"Error: {src}\"); return 1\n    files = sorted(src.glob(\"*.md\"))\n    print(f\"\\nFound {len(files)} files\")\n    for fp in files:\n        print(f\"\\n--- {fp.name} ---\")\n        data = process_file(str(fp))\n        export_data(data, Path(args.output))\n        print(f\"  QA_comp: {len(data['qa_comp'])}, QA_inf: {len(data['qa_inf'])}\")\n        print(f\"  Cloze: {len(data['cloze'])}, Reasoning: {len(data['reasoning'])}\")\n    print(\"\\n=== Complete ===\")\nif __name__ == \"__main__\":\n    main()\nPYEND"
+      }
+    ],
+    "is_error": false,
+    "command": "cat >> /workspace/project/generate_training_data.py << 'PYEND'\n\ndef process_file(filepath):\n    print(f\"  [PROG] {os.path.basename(filepath)}\")\n    with open(filepath, 'r', encoding='utf-8', errors='ignore') as f:\n        content = f.read()\n    sections = get_sections(content)\n    data = {\"qa_comp\": [], \"qa_inf\": [], \"cloze\": [], \"reasoning\": [], \"metadata\": {\"doc\": os.path.basename(filepath)}}\n    limit = min(3, len(sections))\n    for i in range(limit):\n        sec = sections[i]\n        print(f\"    [{i+1}/{limit}] {sec['title'][:40]}\")\n        data[\"qa_comp\"].append(get_questions(sec[\"txt\"], \"comprehension\"))\n        data[\"qa_inf\"].append(get_questions(sec[\"txt\"], \"inference\"))\n        data[\"cloze\"].append(get_cloze(sec[\"txt\"]))\n        data[\"reasoning\"].append(get_reasoning(sec[\"txt\"]))\n        if i < limit - 1: time.sleep(0.5)\n    return data\n\ndef export_data(data, outdir):\n    outdir.mkdir(parents=True, exist_ok=True)\n    with open(outdir / \"qa_pairs.jsonl\", \"w\") as f:\n        for i, q in enumerate(data[\"qa_comp\"]): f.write(json.dumps({\"id\": f\"c_{i}\", \"type\": \"qa\", \"var\": \"comprehension\", **q}) + '\\n')\n        for i, q in enumerate(data[\"qa_inf\"]): f.write(json.dumps({\"id\": f\"inf_{i}\", \"type\": \"qa\", \"var\": \"inference\", **q}) + '\\n')\n    with open(outdir / \"cloze_deletions.jsonl\", \"w\") as f:\n        for i, c in enumerate(data[\"cloze\"]): f.write(json.dumps({\"id\": f\"cl_{i}\", \"type\": \"cloze\", **c}) + '\\n')\n    with open(outdir / \"reasoning_tasks.jsonl\", \"w\") as f:\n        for i, r in enumerate(data[\"reasoning\"]): f.write(json.dumps({\"id\": f\"rs_{i}\", \"type\": \"reasoning\", **r}) + '\\n')\n    with open(outdir / \"summary.json\", \"w\") as f:\n        json.dump({\"qa_comp\": len(data[\"qa_comp\"]), \"qa_inf\": len(data[\"qa_inf\"]), \"cloze\": len(data[\"cloze\"]), \"reasoning\": len(data[\"reasoning\"])}, f)\n\ndef main():\n    print(\"Training Data Generator for Legal Documents\")\n    parser = argparse.ArgumentParser()\n    parser.add_argument(\"--source\", default=\"/workspace/source/Law_md\")\n    parser.add_argument(\"--output\", default=\"./output\")\n    args = parser.parse_args()\n    if not API_BASE: print(\"No API configured - using sample output\")\n    src = Path(args.source)\n    if not src.exists(): print(f\"Error: {src}\"); return 1\n    files = sorted(src.glob(\"*.md\"))\n    print(f\"\\nFound {len(files)} files\")\n    for fp in files:\n        print(f\"\\n--- {fp.name} ---\")\n        data = process_file(str(fp))\n        export_data(data, Path(args.output))\n        print(f\"  QA_comp: {len(data['qa_comp'])}, QA_inf: {len(data['qa_inf'])}\")\n        print(f\"  Cloze: {len(data['cloze'])}, Reasoning: {len(data['reasoning'])}\")\n    print(\"\\n=== Complete ===\")\n\nif __name__ == \"__main__\":\n    main()\nPYEND",
+    "exit_code": 0,
+    "timeout": false,
+    "metadata": {
+      "exit_code": 0,
+      "pid": -1,
+      "username": "openhands",
+      "hostname": "721da2679cd8",
+      "working_dir": "/workspace/project",
+      "py_interpreter_path": "/usr/local/bin/python",
+      "prefix": "",
+      "suffix": "\n[The command completed with exit code 0.]"
+    },
+    "full_output_save_dir": "/workspace/conversations/01fe580a5dfc4f2bb41f825d121f9be6/observations",
+    "kind": "TerminalObservation"
+  },
+  "action_id": "d44a64c9-2e67-4c5a-8ac6-0a2e891bfb35",
+  "kind": "ObservationEvent"
+}

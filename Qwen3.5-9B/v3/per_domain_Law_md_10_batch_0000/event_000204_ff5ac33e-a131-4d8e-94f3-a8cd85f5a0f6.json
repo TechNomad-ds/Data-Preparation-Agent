@@ -1,0 +1,34 @@
+{
+  "id": "ff5ac33e-a131-4d8e-94f3-a8cd85f5a0f6",
+  "timestamp": "2026-06-18T09:42:20.921127",
+  "source": "environment",
+  "tool_name": "terminal",
+  "tool_call_id": "chatcmpl-tool-bd1f17cc032538f9",
+  "observation": {
+    "content": [
+      {
+        "cache_prompt": false,
+        "type": "text",
+        "text": "# ============================================================================\n# Configuration\n# ============================================================================\n\nclass Config:\n    \"\"\"Pipeline configuration.\"\"\"\n    API_HOST = os.getenv('PIPELINE_API_BASE', 'http://localhost:8080')\n    API_KEY = os.getenv('PIPELINE_API_KEY', '')\n    SOURCE_DIR = '/workspace/source'\n    OUTPUT_DIR = '/workspace/project/output'\n    TENANT = os.getenv('TENANT_ID', 'default')\n\n\n# ============================================================================"
+      }
+    ],
+    "is_error": false,
+    "command": "head -60 /workspace/project/pipeline.py | tail -15",
+    "exit_code": 0,
+    "timeout": false,
+    "metadata": {
+      "exit_code": 0,
+      "pid": -1,
+      "username": "openhands",
+      "hostname": "cbd01c8e5505",
+      "working_dir": "/workspace/project",
+      "py_interpreter_path": "/usr/local/bin/python",
+      "prefix": "",
+      "suffix": "\n[The command completed with exit code 0.]"
+    },
+    "full_output_save_dir": "/workspace/conversations/b04ae8d4d5b24e68b96917cb20a09c6f/observations",
+    "kind": "TerminalObservation"
+  },
+  "action_id": "9fb8e461-8421-4e89-b897-887a7dae3c33",
+  "kind": "ObservationEvent"
+}

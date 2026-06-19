@@ -1,0 +1,36 @@
+{
+  "id": "ca0e2c47-e6d4-4f88-bffb-edea08b4de9a",
+  "timestamp": "2026-06-18T03:09:49.517167",
+  "source": "agent",
+  "thought": [
+    {
+      "cache_prompt": false,
+      "type": "text",
+      "text": "Let me fix the import.\n</think>\n\n"
+    }
+  ],
+  "reasoning_content": null,
+  "thinking_blocks": [],
+  "responses_reasoning_item": null,
+  "action": {
+    "command": "python3 << 'EOF'\nimport urllib.request\nimport json\n\n# Get keys from env\napi_key = 'test_gateway'\ntest_urls = [\n    'http://host.docker.internal:3000/v1/completions',\n    'http://127.0.0.1:43187/v1/completions',\n    'http://127.0.0.1:54603/v1/completions',\n]\n\npayload = {'model': 'test', 'prompt': 'Hello there', 'stream': False}\nheaders = {'Content-Type': 'application/json'}\n\nfor url in test_urls:\n    try:\n        req = urllib.request.Request(url, data=json.dumps(payload).encode(), headers=headers, method='POST')\n        with urllib.request.urlopen(req, timeout=10) as resp:\n            print(f'{url}: OK {resp.status}')\n            print(f'Response: {resp.read().decode()[:100]}')\n    except urllib.error.HTTPError as e:\n        print(f'{url}: HTTP {e.code}')\n        content = e.read().decode()\n        print(f'  Content: {content[:80]}')\n    except Exception as e:\n        print(f'{url}: {type(e).__name__}')\nEOF",
+    "is_input": false,
+    "timeout": 30.0,
+    "reset": false,
+    "kind": "TerminalAction"
+  },
+  "tool_name": "terminal",
+  "tool_call_id": "chatcmpl-tool-ab0b49b954cd3b8a",
+  "tool_call": {
+    "id": "chatcmpl-tool-ab0b49b954cd3b8a",
+    "responses_item_id": null,
+    "name": "terminal",
+    "arguments": "{\"command\": \"python3 << 'EOF'\\nimport urllib.request\\nimport json\\n\\n# Get keys from env\\napi_key = 'test_gateway'\\ntest_urls = [\\n    'http://host.docker.internal:3000/v1/completions',\\n    'http://127.0.0.1:43187/v1/completions',\\n    'http://127.0.0.1:54603/v1/completions',\\n]\\n\\npayload = {'model': 'test', 'prompt': 'Hello there', 'stream': False}\\nheaders = {'Content-Type': 'application/json'}\\n\\nfor url in test_urls:\\n    try:\\n        req = urllib.request.Request(url, data=json.dumps(payload).encode(), headers=headers, method='POST')\\n        with urllib.request.urlopen(req, timeout=10) as resp:\\n            print(f'{url}: OK {resp.status}')\\n            print(f'Response: {resp.read().decode()[:100]}')\\n    except urllib.error.HTTPError as e:\\n        print(f'{url}: HTTP {e.code}')\\n        content = e.read().decode()\\n        print(f'  Content: {content[:80]}')\\n    except Exception as e:\\n        print(f'{url}: {type(e).__name__}')\\nEOF\", \"summary\": \"Test URLs properly\", \"timeout\": 30}",
+    "origin": "completion"
+  },
+  "llm_response_id": "chatcmpl-a57ebed91e05f10e",
+  "security_risk": "UNKNOWN",
+  "critic_result": null,
+  "summary": "Test URLs properly",
+  "kind": "ActionEvent"
+}

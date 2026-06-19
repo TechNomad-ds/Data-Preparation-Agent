@@ -1,0 +1,36 @@
+{
+  "id": "83058e9c-905a-4ac0-8115-4ae9898ecef1",
+  "timestamp": "2026-06-18T11:13:19.986003",
+  "source": "agent",
+  "thought": [
+    {
+      "cache_prompt": false,
+      "type": "text",
+      "text": "Great, it seems the API works! Let me try with the correct Content-Type header.\n</think>\n\n"
+    }
+  ],
+  "reasoning_content": null,
+  "thinking_blocks": [],
+  "responses_reasoning_item": null,
+  "action": {
+    "command": "curl -s -X POST -H \"Authorization: Bearer $PIPELINE_API_KEY\" -H \"Content-Type: application/json\" \"$PIPELINE_API_BASE/chat/completions\" -d '{\"model\": \"default\", \"messages\": [{\"role\": \"user\", \"content\": \"Hello\"}]}' 2>/dev/null | head -100",
+    "is_input": false,
+    "timeout": null,
+    "reset": false,
+    "kind": "TerminalAction"
+  },
+  "tool_name": "terminal",
+  "tool_call_id": "chatcmpl-tool-b20b2b808797e9d6",
+  "tool_call": {
+    "id": "chatcmpl-tool-b20b2b808797e9d6",
+    "responses_item_id": null,
+    "name": "terminal",
+    "arguments": "{\"command\": \"curl -s -X POST -H \\\"Authorization: Bearer $PIPELINE_API_KEY\\\" -H \\\"Content-Type: application/json\\\" \\\"$PIPELINE_API_BASE/chat/completions\\\" -d '{\\\"model\\\": \\\"default\\\", \\\"messages\\\": [{\\\"role\\\": \\\"user\\\", \\\"content\\\": \\\"Hello\\\"}]}' 2>/dev/null | head -100\", \"summary\": \"Try chat completions with POST\"}",
+    "origin": "completion"
+  },
+  "llm_response_id": "chatcmpl-83dbf3ff160df2c9",
+  "security_risk": "UNKNOWN",
+  "critic_result": null,
+  "summary": "Try chat completions with POST",
+  "kind": "ActionEvent"
+}

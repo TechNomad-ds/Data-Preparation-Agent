@@ -1,0 +1,25 @@
+{
+  "id": "6482dfc7-542d-484f-b603-8025f63e7732",
+  "timestamp": "2026-06-18T01:04:31.197787",
+  "source": "environment",
+  "tool_name": "file_editor",
+  "tool_call_id": "chatcmpl-tool-a38d80e42f82607e",
+  "observation": {
+    "content": [
+      {
+        "cache_prompt": false,
+        "type": "text",
+        "text": "File created successfully at: /workspace/pipeline/README.md"
+      }
+    ],
+    "is_error": false,
+    "command": "create",
+    "path": "/workspace/pipeline/README.md",
+    "prev_exist": false,
+    "old_content": null,
+    "new_content": "# Legal Training Data Generation Pipeline\n\n## Overview\nThis pipeline generates high-quality training data from legal domain source documents.\nThe data is suitable for training educational LLMs, legal QA models, and domain-specific assistants.\n\n## Source Data\nLocated in: `/workspace/source/Law_md/`\n- Commercial_Code.md - German Commercial Code (HGB)\n- Commercial_Law_by_LPU.md - Indian Commercial Law\n- Comparative_Labour_Laws_and_Practices_in_ASEAN_Vol_II.md - ASEAN Labour Law Comparisons\n- Law_of_Torts_and_Consumer_Protection.md - Indian Tort Law\n- Principles_of_Indian_Constitutional_law_and_Legislative_Functioning.md - Indian Constitutional Law\n\n## Generated Training Data Types\n1. **Q&A Pairs** - Expert-level questions testing deep legal understanding\n2. **Multiple Choice Questions** - Educational MCQs with explanations\n3. **Case Studies** - Fact scenarios illustrating legal principles\n4. **Principle Explanations** - Educational concept breakdowns with examples\n\n## Configuration\nAll configurable values come from environment variables:\n\n```bash\n# Required\nexport SOURCE_DIR=/workspace/source\nexport OUTPUT_DIR=/workspace/output\nexport PIPELINE_API_BASE=https://...\nexport PIPELINE_API_KEY=...\nexport LLM_MODEL_NAME=gpt-4o\n\n# Optional\nexport BATCH_SIZE=15\nexport TEMPERATURE=0.7\nexport MAX_TOKENS=4096\nexport TRAINING_DATA_TYPES=all\nexport DEBUG=true\n```\n\n## Usage\n\n### Run via CLI\n```bash\ncd /workspace/pipeline\npython pipeline.py \\\n  --source-dir /workspace/source \\\n  --output-dir /workspace/output \\\n  --model gpt-4o \\\n  --docs-to-process all\n```\n\n### Run with specific file types\n```bash\npython pipeline.py \\\n  --docs-to-process Commercial_Law,Constitutional_Law\n```\n\n## Output Structure\n```\n/workspace/output/\n\u251c\u2500\u2500 qpa/\n\u2502   \u2514\u2500\u2500 all_qa_pairs.json\n\u251c\u2500\u2500 mcq/\n\u2502   \u2514\u2500\u2500 all_mcqs.json\n\u251c\u2500\u2500 case_analysis/\n\u2502   \u2514\u2500\u2500 all_case_studies.json\n\u251c\u2500\u2500 explanations/\n\u2502   \u2514\u2500\u2500 all_explanations.json\n\u2514\u2500\u2500 combined/\n    \u2514\u2500\u2500 all_training_data.json\n```\n\n## Requirements\n- Python 3.8+\n- requests (for API calls)\n- pip\n\n## Installation\n```bash\npip install -r requirements.txt\n```\n\n## License\nGenerated for educational and research purposes.\n",
+    "kind": "FileEditorObservation"
+  },
+  "action_id": "7a6d837c-7991-4bb0-8acf-00b6da886bdf",
+  "kind": "ObservationEvent"
+}

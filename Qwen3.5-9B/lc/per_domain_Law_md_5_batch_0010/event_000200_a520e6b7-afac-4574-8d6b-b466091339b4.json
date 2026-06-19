@@ -1,0 +1,34 @@
+{
+  "id": "a520e6b7-afac-4574-8d6b-b466091339b4",
+  "timestamp": "2026-06-18T08:49:38.205960",
+  "source": "environment",
+  "tool_name": "terminal",
+  "tool_call_id": "chatcmpl-tool-a320384f72be666a",
+  "observation": {
+    "content": [
+      {
+        "cache_prompt": false,
+        "type": "text",
+        "text": "Note: Unnecessary use of -X or --request, POST is already inferred.\n  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current\n                                 Dload  Upload   Total   Spent    Left  Speed\n  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0* Host host.docker.internal:3000 was resolved.\n* IPv6: (none)\n* IPv4: 172.17.0.1\n*   Trying 172.17.0.1:3000...\n* Connected to host.docker.internal (172.17.0.1) port 3000\n* using HTTP/1.x\n> POST /process/text HTTP/1.1\n> Host: host.docker.internal:3000\n> User-Agent: curl/8.14.1\n> Accept: */*\n> Content-Type: application/json\n> Authorization: Bearer test\n> Content-Length: 17\n>\n} [17 bytes data]\n* upload completely sent off: 17 bytes\n< HTTP/1.1 404 Not Found\n< date: Thu, 18 Jun 2026 08:49:37 GMT\n< server: uvicorn\n< content-length: 22\n< content-type: application/json\n< cache-control: no-cache, no-store, must-revalidate, max-age=0\n< pragma: no-cache\n< expires: 0\n<\n{ [22 bytes data]\n100    39  100    22  100    17   8000   6181 --:--:-- --:--:-- --:--:-- 19500\n* Connection #0 to host host.docker.internal left intact\n{\"detail\":\"Not Found\"}"
+      }
+    ],
+    "is_error": false,
+    "command": "curl -v -X POST http://host.docker.internal:3000/process/text -H \"Content-Type: application/json\" -H \"Authorization: Bearer test\" -d '{\"test\": \"hello\"}' 2>&1 | head -35",
+    "exit_code": 0,
+    "timeout": false,
+    "metadata": {
+      "exit_code": 0,
+      "pid": -1,
+      "username": "openhands",
+      "hostname": "985d547c61e0",
+      "working_dir": "/workspace",
+      "py_interpreter_path": "/usr/local/bin/python",
+      "prefix": "",
+      "suffix": "\n[The command completed with exit code 0.]"
+    },
+    "full_output_save_dir": "/workspace/conversations/510b5aac757342d79a8440f37f70e0d0/observations",
+    "kind": "TerminalObservation"
+  },
+  "action_id": "ac8229bd-f405-4e5e-a16e-ab6b1d86b7c3",
+  "kind": "ObservationEvent"
+}

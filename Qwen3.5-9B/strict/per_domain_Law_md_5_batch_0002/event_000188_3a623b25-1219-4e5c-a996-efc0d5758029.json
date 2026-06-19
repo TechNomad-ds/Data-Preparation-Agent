@@ -1,0 +1,25 @@
+{
+  "id": "3a623b25-1219-4e5c-a996-efc0d5758029",
+  "timestamp": "2026-06-17T18:17:00.258519",
+  "source": "environment",
+  "tool_name": "file_editor",
+  "tool_call_id": "chatcmpl-tool-826b4c6ebdadbda3",
+  "observation": {
+    "content": [
+      {
+        "cache_prompt": false,
+        "type": "text",
+        "text": "Here's the result of running `cat -n` on /workspace/pipeline/legal_training_data_pipeline/pipeline_mock.py:\n     1\t\"\"\"\n     2\tLegal Training Data Pipeline\n     3\tGenerates training data from legal source documents via batch API calls\n     4\t\n     5\tFor production: Use OpenAI client with PIPELINE_API_BASE and PIPELINE_API_KEY\n     6\tFor smoke testing: Use MockLLMClient\n     7\t\"\"\"\n     8\t\n     9\timport os\n    10\timport json\n    11\timport time\n    12\timport hashlib\n    13\timport re\n    14\tfrom pathlib import Path\n    15\tfrom typing import List, Dict, Any, Optional, Set, Tuple\n    16\tfrom dataclasses import dataclass, asdict\n    17\tfrom datetime import datetime\n    18\tfrom collections import defaultdict\n    19\tfrom concurrent.futures import ThreadPoolExecutor, as_completed\n    20\t\n    21\tLLM_API_BASE = os.environ.get(\"PIPELINE_API_BASE\", \"http://localhost:11434/v1\")\n    22\tLLM_API_KEY = os.environ.get(\"PIPELINE_API_KEY\", \"ollama\")\n    23\tPIPELINE_MODEL = os.environ.get(\"PIPELINE_MODEL\", \"llama3.2\")\n    24\t\n    25\t\n    26\t# ============================================================================\n    27\t# Data Classes\n    28\t# ============================================================================\n    29\t\n    30\t@dataclass\n    31\tclass SourceChunk:\n    32\t    chunk_id: str\n    33\t    file_id: str\n    34\t    content: str\n    35\t    start_line: int\n    36\t    end_line: int\n    37\t    chunk_size: int\n    38\t    metadata: Dict[str, Any] = None\n    39\t    \n    40\t    def __post_init__(self):\n    41\t        if self.metadata is None:\n    42\t            self.metadata = {}\n    43\t\n    44\t\n    45\t@dataclass\n    46\tclass GeneratedSample:\n    47\t    sample_id: str\n    48\t    source_chunk_id: str\n    49\t    sample_type: str\n    50\t    content: str\n    51\t    is_valid: bool\n    52\t    validation_errors: List[str]\n    53\t    created_at: str\n    54\t\n    55\t\n    56\t@dataclass\n    57\tclass ChunkGenerationStatus:\n    58\t    chunk_id: str\n    59\t    status: str\n    60\t    samples_generated: int\n    61\t    samples_validated: int\n    62\t    valid_samples: int\n    63\t    errors: List[str]\n    64\t    started_at: Optional[str]\n    65\t    completed_at: Optional[str]\n    66\t\n    67\t\n    68\t@dataclass\n    69\tclass PipelineProgress:\n    70\t    source_files_processed: int\n    71\t    total_chunks: int\n    72\t    chunks_processed: int\n    73\t    samples_generated: int\n    74\t    samples_validated: int\n    75\t    valid_samples: int\n    76\t    valid_rate: float\n    77\t    last_error: Optional[str]\n    78\t    started_at: str\n    79\t    completed_at: Optional[str]\n    80\t\n    81\t\n    82\t# ============================================================================\n    83\t# Mock LLM Client (for smoke testing)\n    84\t# ============================================================================\n    85\t\n    86\tclass MockLLMClient:\n    87\t\"\"\"Mock LLM client that simulates API responses for smoke testing.\"\"\"\n    88\t\n    89\tdef __init__(self, model: str = \"llama3.2\"):\n    90\t    self.model = model\n    91\t    self.call_count = 0\n    92\t\n    93\tdef chat(self, messages: List[Dict[str, str]]) -> Dict[str, Any]:\n    94\t    \"\"\"Mock chat completion - returns deterministic test responses.\"\"\"\n    95\t    self.call_count += 1\n    96\t    \n    97\t    user_messages = [m for m in messages if m.get(\"role\") == \"user\"]\n    98\t    prompt = user_messages[0][\"content\"] if user_messages else \"\"\n    99\t    prompt_type = self._classify_prompt_type(prompt)\n   100\t    call_count = self.call_count\n"
+      }
+    ],
+    "is_error": false,
+    "command": "view",
+    "path": "/workspace/pipeline/legal_training_data_pipeline/pipeline_mock.py",
+    "prev_exist": true,
+    "old_content": null,
+    "new_content": null,
+    "kind": "FileEditorObservation"
+  },
+  "action_id": "f88978f6-72ae-495e-8a43-c456e0461a0f",
+  "kind": "ObservationEvent"
+}

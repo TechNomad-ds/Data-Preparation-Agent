@@ -1,0 +1,34 @@
+{
+  "id": "c88cbec7-79cf-4bb6-8b2b-495ccd46e16d",
+  "timestamp": "2026-06-18T03:09:50.168984",
+  "source": "environment",
+  "tool_name": "terminal",
+  "tool_call_id": "chatcmpl-tool-ab0b49b954cd3b8a",
+  "observation": {
+    "content": [
+      {
+        "cache_prompt": false,
+        "type": "text",
+        "text": "python3 << 'EOF'\nimport urllib.request\nimport json\n# Get keys from env\napi_key = 'test_gateway'\ntest_urls = [\n    'http://host.docker.internal:3000/v1/completions',\n    'http://127.0.0.1:43187/v1/completions',\n    'http://127.0.0.1:54603/v1/completions',\n]\npayload = {'model': 'test', 'prompt': 'Hello there', 'stream': False}\nheaders = {'Content-Type': 'application/json'}\nfor url in test_urls:\n    try:\n        req = urllib.request.Request(url, data=json.dumps(payload).encode(), headers=headers, method='POST')\n        with urllib.request.urlopen(req, timeout=10) as resp:\n            print(f'{url}: OK {resp.status}')\n            print(f'Response: {resp.read().decode()[:100]}')\n    except urllib.error.HTTPError as e:\n        print(f'{url}: HTTP {e.code}')\n        content = e.read().decode()\n        print(f'  Content: {content[:80]}')\n    except Exception as e:\n        print(f'{url}: {type(e).__name__}')\nEOF\nhttp://host.docker.internal:3000/v1/completions: HTTP 404\n  Content: {\"detail\":\"Not Found\"}\nhttp://127.0.0.1:43187/v1/completions: URLError\nhttp://127.0.0.1:54603/v1/completions: URLError"
+      }
+    ],
+    "is_error": false,
+    "command": "python3 << 'EOF'\nimport urllib.request\nimport json\n\n# Get keys from env\napi_key = 'test_gateway'\ntest_urls = [\n    'http://host.docker.internal:3000/v1/completions',\n    'http://127.0.0.1:43187/v1/completions',\n    'http://127.0.0.1:54603/v1/completions',\n]\n\npayload = {'model': 'test', 'prompt': 'Hello there', 'stream': False}\nheaders = {'Content-Type': 'application/json'}\n\nfor url in test_urls:\n    try:\n        req = urllib.request.Request(url, data=json.dumps(payload).encode(), headers=headers, method='POST')\n        with urllib.request.urlopen(req, timeout=10) as resp:\n            print(f'{url}: OK {resp.status}')\n            print(f'Response: {resp.read().decode()[:100]}')\n    except urllib.error.HTTPError as e:\n        print(f'{url}: HTTP {e.code}')\n        content = e.read().decode()\n        print(f'  Content: {content[:80]}')\n    except Exception as e:\n        print(f'{url}: {type(e).__name__}')\nEOF",
+    "exit_code": 0,
+    "timeout": false,
+    "metadata": {
+      "exit_code": 0,
+      "pid": -1,
+      "username": "openhands",
+      "hostname": "99ec583d4b1e",
+      "working_dir": "/workspace/project",
+      "py_interpreter_path": "/usr/local/bin/python",
+      "prefix": "",
+      "suffix": "\n[The command completed with exit code 0.]"
+    },
+    "full_output_save_dir": "/workspace/conversations/416036a50b6a46e9a2a3ffefe5977524/observations",
+    "kind": "TerminalObservation"
+  },
+  "action_id": "ca0e2c47-e6d4-4f88-bffb-edea08b4de9a",
+  "kind": "ObservationEvent"
+}

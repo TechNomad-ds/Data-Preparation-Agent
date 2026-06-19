@@ -1,0 +1,34 @@
+{
+  "id": "1fc566ff-85da-419f-9adb-807556b28ebd",
+  "timestamp": "2026-06-18T00:26:51.525784",
+  "source": "environment",
+  "tool_name": "terminal",
+  "tool_call_id": "chatcmpl-tool-b314c96de91a8546",
+  "observation": {
+    "content": [
+      {
+        "cache_prompt": false,
+        "type": "text",
+        "text": "\"\"\"\nMain pipeline orchestrator - ties all modules together.\n\"\"\"\n\nimport os\nimport sys\nimport time\nfrom pathlib import Path\nfrom datetime import datetime\nfrom typing import Dict, Any, List\nimport json\n\n# Add pipeline to path\nsys.path.insert(0, str(Path(__file__).parent))\n\nfrom config import (\n    SOURCE_DIR, OUTPUT_DIR, CHECKPOINT_DIR, LOG_DIR,\n    CHUNK_SIZE, CHUNK_OVERLAP, OUTPUT_FORMATS,\n    API_BASE, API_KEY, MODEL_NAME\n)\nfrom chunker import SourceDataProcessor, SourceChunk\nfrom prompts import format_context_for_all_templates, get_template\nfrom llm_client import LLMClient\nfrom validator import ContentValidator, ValidationResult\nfrom checkpoint import CheckpointManager\nfrom formatter import OutputFormatter, SampleOutput\n\n\n# Global reference to processor for use across methods\nsource_data_processor = None\n\n\nclass Formatting:\n    \"\"\"Utility class for format context management.\"\"\"\n\n    @staticmethod\n    def FormatContext(current=FormatContext):\n        return FormatContext\n\n    @staticmethod\n    def get_processed_context(chunk: Dict[str, Any]) -> List[Dict[str, Any]]:\n        \"\"\"Get formatted context from a processed chunk.\"\"\"\n        return [\n            {\n                'source_file': chunk.get('source_file'),\n                'section_title': chunk.get('section_title'),\n                'keywords': chunk.get('keywords', []),\n                'content': chunk.get('content')\n            }\n        ]\n\n\nclass TrainingDataPipeline:\n    \"\"\"\n    Main pipeline orchestrator for generating training data from source documents.\n    \"\"\"\n\n    def __init__(self, use_mock: bool = True):\n        self.use_mock = use_mock\n        self.checkpoint_manager = CheckpointManager(CHECKPOINT_DIR)\n        self.formatter = OutputFormatter(OUTPUT_DIR)\n        self.validator = ContentValidator(\n            min_length=50,\n            min_keyword_overlap=1,\n            max_similarity=0.95\n        )\n\n        self.stats = {\n            'total_files': 0,\n            'total_chunks': 0,\n            'total_samples_requested': 0,\n            'total_samples_generated': 0,\n            'total_samples_passed_validation': 0,\n            'formats_generated': {},\n            'start_time': None,\n            'end_time': None,\n            'llm_calls': 0\n        }\n\n        self.checkpoint_manager.clear_checkpoint()\n        self.processed_samples = {fmt: [] for fmt in OUTPUT_FORMATS}\n\n    def run(self, formats: List[str] = None) -> Dict[str, Any]:\n        \"\"\"Run the complete pipeline.\"\"\"\n        self.stats['start_time'] = datetime.now().isoformat()\n        self.stats['llm_calls'] = 0\n\n        pipeline_start = time.time()\n\n        print(\"=\" * 60)\n        print(\"TRAINING DATA PIPELINE\")\n        print(\"=\" * 60)\n\n        # Step 1: Process source files\n        print(\"\\n[1/5] Processing source files...\")\n        self._process_source_files()\n\n        # Step 2: Generate samples\n        print(\"\\n[2/5] Generating training samples...\")\n        self._generate_samples(formats or OUTPUT_FORMATS)"
+      }
+    ],
+    "is_error": false,
+    "command": "head -100 /workspace/pipeline/main.py",
+    "exit_code": 0,
+    "timeout": false,
+    "metadata": {
+      "exit_code": 0,
+      "pid": -1,
+      "username": "openhands",
+      "hostname": "d611919f3425",
+      "working_dir": "/workspace/project",
+      "py_interpreter_path": "/usr/local/bin/python",
+      "prefix": "",
+      "suffix": "\n[The command completed with exit code 0.]"
+    },
+    "full_output_save_dir": "/workspace/conversations/64388203573d4aa1a75b9c5aee4ad730/observations",
+    "kind": "TerminalObservation"
+  },
+  "action_id": "f60d5723-2e1c-4158-a5a6-5ddce53c0f7b",
+  "kind": "ObservationEvent"
+}

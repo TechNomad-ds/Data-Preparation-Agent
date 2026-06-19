@@ -1,0 +1,34 @@
+{
+  "id": "099a61c9-5cea-4ecd-8433-dc3a8ee21d68",
+  "timestamp": "2026-06-18T05:11:46.241772",
+  "source": "environment",
+  "tool_name": "terminal",
+  "tool_call_id": "chatcmpl-tool-8b45c0fe9954069a",
+  "observation": {
+    "content": [
+      {
+        "cache_prompt": false,
+        "type": "text",
+        "text": ""
+      }
+    ],
+    "is_error": false,
+    "command": "curl -s -X POST http://host.docker.internal:8012/v1/chat/completions -H \"Content-Type: application/json\" -H \"Authorization: Bearer ${PIPELINE_API_KEY}\" -d '{\"messages\": [{\"role\": \"user\", \"content\": \"hello\"}], \"model\": \"test\"}' 2>&1 | head -50",
+    "exit_code": 0,
+    "timeout": false,
+    "metadata": {
+      "exit_code": 0,
+      "pid": -1,
+      "username": "openhands",
+      "hostname": "b732c288104f",
+      "working_dir": "/workspace",
+      "py_interpreter_path": "/usr/local/bin/python",
+      "prefix": "",
+      "suffix": "\n[The command completed with exit code 0.]"
+    },
+    "full_output_save_dir": null,
+    "kind": "TerminalObservation"
+  },
+  "action_id": "dcfead50-67d8-46da-993e-e6cb0f983d5c",
+  "kind": "ObservationEvent"
+}

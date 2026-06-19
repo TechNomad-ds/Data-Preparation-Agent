@@ -1,0 +1,34 @@
+{
+  "id": "c397688e-2a2e-4dca-ab22-130106274948",
+  "timestamp": "2026-06-18T03:06:10.450487",
+  "source": "environment",
+  "tool_name": "terminal",
+  "tool_call_id": "chatcmpl-tool-962bb8d5782a6568",
+  "observation": {
+    "content": [
+      {
+        "cache_prompt": false,
+        "type": "text",
+        "text": "python3 -c \"\nimport urllib.request\nimport json\nimport os\napi_base = os.environ.get('PIPELINE_API_BASE', '')\napi_key = os.environ.get('PIPELINE_API_KEY', '')\nheaders = {\n    'Content-Type': 'application/json',\n    'Authorization': f'Bearer {api_key}'\n}\npayload = {\n    'model': 'generate',\n    'messages': [\n        {'role': 'system', 'content': 'Hello'},\n        {'role': 'user', 'content': 'Hi'}\n    ]\n}\ntry:\n    path = api_base.rstrip('/') + '/completions'\n    req = urllib.request.Request(path, data=json.dumps(payload).encode(), headers=headers, method='POST')\n    with urllib.request.urlopen(req, timeout=10) as response:\n        print('Success:', response.read().decode())\nexcept urllib.error.HTTPError as e:\n    print(f'HTTP {e.code}: {e.read().decode() if e.fp and e.fp.read else \\\"No body\\\"}')\nexcept Exception as e:\n    print(f'Error: {type(e).__name__}: {e}')\n\"\nHTTP 400: {\"error\":{\"message\":\"1 validation error:\\n  {'type': 'value_error', 'loc': ('body',), 'msg': 'Value error, Either prompt or prompt_embeds must be provided and non-empty.', 'input': {'model': 'generate', 'messages': [{'role': 'system', 'content': 'Hello'}, {'role': 'user', 'content': 'Hi'}]}, 'ctx': {'error': ValueError('Either prompt or prompt_embeds must be provided and non-empty.')}}\\n\\n  File \\\"/jizhicfs/tyyyguo/AgenticData/.venv/lib/python3.12/site-packages/vllm/entrypoints/utils.py\\\", line 34, in create_completion\\n    POST /v1/completions [{'type': 'value_error', 'loc': ('body',), 'msg': 'Value error, Either prompt or prompt_embeds must be provided and non-empty.', 'input': {'model': 'generate', 'messages': [{'role': 'system', 'content': 'Hello'}, {'role': 'user', 'content': 'Hi'}]}, 'ctx': {'error': ValueError('Either prompt or prompt_embeds must be provided and non-empty.')}}]\",\"type\":\"Bad Request\",\"param\":null,\"code\":400}}"
+      }
+    ],
+    "is_error": false,
+    "command": "python3 -c \"\nimport urllib.request\nimport json\nimport os\n\napi_base = os.environ.get('PIPELINE_API_BASE', '')\napi_key = os.environ.get('PIPELINE_API_KEY', '')\n\nheaders = {\n    'Content-Type': 'application/json',\n    'Authorization': f'Bearer {api_key}'\n}\n\npayload = {\n    'model': 'generate',\n    'messages': [\n        {'role': 'system', 'content': 'Hello'},\n        {'role': 'user', 'content': 'Hi'}\n    ]\n}\n\ntry:\n    path = api_base.rstrip('/') + '/completions'\n    req = urllib.request.Request(path, data=json.dumps(payload).encode(), headers=headers, method='POST')\n    with urllib.request.urlopen(req, timeout=10) as response:\n        print('Success:', response.read().decode())\nexcept urllib.error.HTTPError as e:\n    print(f'HTTP {e.code}: {e.read().decode() if e.fp and e.fp.read else \\\"No body\\\"}')\nexcept Exception as e:\n    print(f'Error: {type(e).__name__}: {e}')\n\"",
+    "exit_code": 0,
+    "timeout": false,
+    "metadata": {
+      "exit_code": 0,
+      "pid": -1,
+      "username": "openhands",
+      "hostname": "99ec583d4b1e",
+      "working_dir": "/workspace/project",
+      "py_interpreter_path": "/usr/local/bin/python",
+      "prefix": "",
+      "suffix": "\n[The command completed with exit code 0.]"
+    },
+    "full_output_save_dir": "/workspace/conversations/416036a50b6a46e9a2a3ffefe5977524/observations",
+    "kind": "TerminalObservation"
+  },
+  "action_id": "a0616f36-392b-4997-88f3-a4be053f60f3",
+  "kind": "ObservationEvent"
+}

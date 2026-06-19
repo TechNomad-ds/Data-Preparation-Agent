@@ -1,0 +1,34 @@
+{
+  "id": "55bb7b3a-dc65-4660-aa34-b73602d984df",
+  "timestamp": "2026-06-17T17:28:05.861910",
+  "source": "environment",
+  "tool_name": "terminal",
+  "tool_call_id": "chatcmpl-tool-8bd16d5a98384da4",
+  "observation": {
+    "content": [
+      {
+        "cache_prompt": false,
+        "type": "text",
+        "text": "# Check for API key\n    api_key = os.environ.get(\"PIPELINE_API_KEY\", \"\")\n    if not api_key:\n        print(\"Error: PIPELINE_API_KEY environment variable not set\")\n        print(\"Set it via: export PIPELINE_API_KEY=your-api-key\")\n        sys.exit(1)\n\n    # Check for API base\n    api_base = os.environ.get(\"PIPELINE_API_BASE\", \"http://host.docker.internal:3000\")\n    if not api_base:\n        print(\"Warning: PIPELINE_API_BASE not set, using default: http://host.docker.internal:3000\")\n\n    print(f\"API Base: {api_base}\")\n    print(f\"Processing {source_path} -> {output_path}\")\n    print(f\"Don't forget to stop the server and press enter\")\n    print()\n    print()\n    input(\"Press Enter to start processing...\")\n    print()\n    input(\"Press Enter again when processing is complete...\")\n\n    # Process documents\n    try:\n        stats = process_source_directory(\n            source_path,\n            output_path,\n            max_docs=args.max_docs,\n            skip_existing=args.skip_existing\n        )\n\n        print(f\"\\n{'='*50}\")\n        print(f\"Processing Summary:\")\n        print(f\"{'='*50}\")\n        print(f\"Documents processed: {stats['total_documents']}\")\n        print(f\"QA pairs generated: {stats['total_qa_pairs']}\")\n\n        if stats['result_stats']:\n            for stat in stats[\"result_stats\"]:\n                print(f\"\\n  {stat['title'][:50]}:\")\n                qa_count = stat.get(\"qa_count\", 0)\n                print(f\"    Documents: {stat.get('file')[:50]}, QA count: {qa_count}\")\n\n        # Run validation if requested\n        if args.validate and 'qa_pairs.jsonl' in output_path:\n            print(\"\\n\" + \"=\"*50)\n            print(\"Running QA quality validation...\")\n            print(\"=\"*50)\n            validate_results = validate_qa_quality(output_path / \"qa_pairs.jsonl\")\n\n            print(f\"\\nValidation Results:\")\n            print(f\"  Total QA pairs: {validate_results['total_count']}\")\n            print(f\"  Mean explanation length: {validate_results['mean_explanation_length']:.1f} chars\")\n            print(f\"\\n  Difficulty distribution:\")\n            for diff, count in validate_results['difficulty_distribution'].items():\n                print(f\"    {diff}: {count}\")\n            print(f\"\\n  Question type distribution:\")\n            for qtype, count in validate_results['question_type_distribution'].items():\n                print(f\"    {qtype}: {count}\")\n\n            if validate_results['issues_found']:\n                print(f\"\\n  Issues found: {len(validate_results['issues_found'])}\")\n                for issue in validate_results['issues_found'][:5]:\n                    print(f\"    - {issue}\")\n\n        print(f\"\\n{'='*50}\")\n        print(\"Pipeline completed successfully!\")\n        print(f\"{'='*50}\")\n        print(f\"\\nOutput files:\")\n        print(f\"  - QA pairs: {output_path}/qa_pairs.jsonl\")\n        if 'stats_file' in stats:\n            print(f\"  - Stats: {stats['stats_file']}\")\n\n    except Exception as e:\n        logger.error(f\"Pipeline failed: {e}\")\n        print(f\"\\nError: {e}\")\n        sys.exit(1)\n\n\nif __name__ == \"__main__\":\n    main()"
+      }
+    ],
+    "is_error": false,
+    "command": "tail -80 /workspace/project/law_data_pipeline.py",
+    "exit_code": 0,
+    "timeout": false,
+    "metadata": {
+      "exit_code": 0,
+      "pid": -1,
+      "username": "openhands",
+      "hostname": "c09ed2db7601",
+      "working_dir": "/workspace/project",
+      "py_interpreter_path": "/usr/local/bin/python",
+      "prefix": "",
+      "suffix": "\n[The command completed with exit code 0.]"
+    },
+    "full_output_save_dir": "/workspace/conversations/096eb799311b47e0b8ca12d1296830e1/observations",
+    "kind": "TerminalObservation"
+  },
+  "action_id": "bc8e28f5-a61a-457d-84b7-7169c87370b5",
+  "kind": "ObservationEvent"
+}

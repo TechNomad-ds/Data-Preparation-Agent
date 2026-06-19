@@ -1,0 +1,34 @@
+{
+  "id": "59b49daa-4c3d-4930-96f3-215577182935",
+  "timestamp": "2026-06-18T06:11:39.433110",
+  "source": "environment",
+  "tool_name": "terminal",
+  "tool_call_id": "chatcmpl-tool-ad1819935d42832e",
+  "observation": {
+    "content": [
+      {
+        "cache_prompt": false,
+        "type": "text",
+        "text": "HTTP/1.1 404 Not Found\ndate: Thu, 18 Jun 2026 06:11:38 GMT\nserver: uvicorn\ncontent-length: 22\ncontent-type: application/json\ncache-control: no-cache, no-store, must-revalidate, max-age=0\npragma: no-cache\nexpires: 0"
+      }
+    ],
+    "is_error": false,
+    "command": "curl -s -I http://host.docker.internal:3000 2>&1 | head -20",
+    "exit_code": 0,
+    "timeout": false,
+    "metadata": {
+      "exit_code": 0,
+      "pid": -1,
+      "username": "openhands",
+      "hostname": "8d45dc1c4bee",
+      "working_dir": "/workspace/project",
+      "py_interpreter_path": "/usr/local/bin/python",
+      "prefix": "",
+      "suffix": "\n[The command completed with exit code 0.]"
+    },
+    "full_output_save_dir": "/workspace/conversations/c3903432c7ef49a8a3a1406308364741/observations",
+    "kind": "TerminalObservation"
+  },
+  "action_id": "456d4d3f-37ce-4393-8252-eb67e1cb6863",
+  "kind": "ObservationEvent"
+}

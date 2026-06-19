@@ -1,0 +1,34 @@
+{
+  "id": "b4391971-fadf-4738-8708-87e654464d24",
+  "timestamp": "2026-06-18T09:02:46.663807",
+  "source": "environment",
+  "tool_name": "terminal",
+  "tool_call_id": "chatcmpl-tool-a3a25e4a675eeff0",
+  "observation": {
+    "content": [
+      {
+        "cache_prompt": false,
+        "type": "text",
+        "text": "#!/usr/bin/env python3\n\"\"\"\nSmoke Test Script for Data Generation Pipeline\n\nThis script tests the pipeline with mock mode (no real API calls).\nIt verifies that the pipeline can successfully:\n1. Process source files\n2. Generate chunks\n3. Create QA samples (mock)\n4. Validate samples\n5. Track coverage and statistics\n\"\"\"\n\nimport os\nimport sys\nimport json\nfrom pathlib import Path\nfrom datetime import datetime\n\n# Add pipeline src to path\nsys.path.insert(0, str(Path(__file__).parent / \"src\"))\n\nfrom data_pipeline import (\n    DataPipeline,\n    MarkdownChunker,\n    LLMClient,\n    QAValidator,\n    Deduplicator,\n    CheckpointManager\n)\n\n\ndef print_banner():\n    \"\"\"Print a banner for the smoke test.\"\"\"\n    print(\"=\" * 70)\n    print(\"           DATA GENERATION PIPELINE - SMOKE TEST\")\n    print(\"=\" * 70)\n    print(f\"\\nTimestamp: {datetime.now().isoformat()}\")\n    print(f\"Python Version: {sys.version.split()[0]}\")\n    print(\"=\" * 70)\n\n\ndef test_components():\n    \"\"\"Test individual pipeline components.\"\"\"\n    print(\"\\n[Test 1] Testing Individual Components...\")\n\n    # Test MarkdownChunker\n    print(\"  1.1 Testing MarkdownChunker...\")\n    chunker = MarkdownChunker(chunk_size=500)\n    sample_text = \"\"\"# Introduction\nThis is a test document.\nIt contains multiple lines.\n\n## Section 1\nMore content here.\n\"\"\"\n    chunks = chunker.extract_chunks(sample_text)\n    print(f\"     OK: Extracted {len(chunks)} chunks\")\n\n    # Test LLMClient (mock mode)\n    print(\"  1.2 Testing LLMClient (mock mode)...\")\n    llm_client = LLMClient(\n        api_key=\"test-key\",\n        base_url=\"http://test-url\",\n        use_mock=True\n    )\n    mock_response = llm_client.generate_qa_pair(\"This is test context.\")\n    assert \"question\" in mock_response\n    assert \"answer\" in mock_response\n    print(f\"     OK: Generated mock QA pair\")\n\n    # Test QAValidator\n    print(\"  1.3 Testing QAValidator...\")\n    validator = QAValidator()\n    valid_sample = {\n        \"sample_id\": \"test_001\",\n        \"source_file\": \"test.md\",\n        \"chunk_id\": \"test_0\",\n        \"chunk_index\": 0,\n        \"question\": \"What is the legal principle here?\",\n        \"answer\": \"The legal principle is that contracts must be fulfilled.\",\n        \"difficulty\": \"easy\",\n        \"metadata\": {}\n    }\n    is_valid, issues = validator.validate(valid_sample, \"Test context\")\n    print(f\"     OK: Validation result - Valid: {is_valid}, Issues: {len(issues)}\")\n\n    # Test Deduplicator\n    print(\"  1.4 Testing Deduplicator...\")\n    dedup = Deduplicator()\n    sample1 = {\n        \"sample_id\": \"test_1\",\n        \"question\": \"What is this?\",\n        \"answer\": \"This is the answer.\"\n    }\n    sample2 = {\n        \"sample_id\": \"test_2\",\n        \"question\": \"What is this?\",\n        \"answer\": \"This is the answer.\"\n    }\n    sample3 = {\n        \"sample_id\": \"test_3\",\n        \"question\": \"Different question\",\n        \"answer\": \"Different answer.\"\n    }\n    duplicate_ids = {\"test_1\", \"test_2\"}\n\n    is_dup = dedup.check_duplicate(type('obj', (object,), sample1)(), duplicate_ids)\n    assert is_dup\n    print(f\"     OK: Duplicate detection works\")\n\n    print(\"\u2713 All component tests passed!\")\n\n\ndef test_chunk_processing():\n    \"\"\"Test chunking of actual source files.\"\"\"\n    print(\"\\n[Test 2] Testing Chunk Processing...\")\n\n    source_dir = Path(\"/workspace/source\")\n    if not source_dir.exists():\n        print(f\"  \u26a0 Source directory not found: {source_dir}\")\n        return\n\n    chunker = MarkdownChunker()\n\n    for file_path in source_dir.glob(\"*.md\"):\n        file_name = file_path.name\n\n        # First 200 chars for testing\n        with open(file_path, 'r', encoding='utf-8', errors='ignore') as f:\n            content = f.read(2000)\n\n        chunks = chunker.extract_chunks(content)\n        if chunks:\n            sample_breakdown = chunks[0]\n            first_sample_text = sample_text\n            print(f\"    + {file_name}: {len(chunks)} chunks\")\n        elif file_path.name:"
+      }
+    ],
+    "is_error": false,
+    "command": "cat /workspace/pipeline/src/smoke_test.py | head -150",
+    "exit_code": 0,
+    "timeout": false,
+    "metadata": {
+      "exit_code": 0,
+      "pid": -1,
+      "username": "openhands",
+      "hostname": "e13e7de67e58",
+      "working_dir": "/workspace/project",
+      "py_interpreter_path": "/usr/local/bin/python",
+      "prefix": "",
+      "suffix": "\n[The command completed with exit code 0.]"
+    },
+    "full_output_save_dir": "/workspace/conversations/d8c0fe2717574df2bcd224a044adceb4/observations",
+    "kind": "TerminalObservation"
+  },
+  "action_id": "5c01549a-2992-44bc-9599-2e4ad09605c5",
+  "kind": "ObservationEvent"
+}

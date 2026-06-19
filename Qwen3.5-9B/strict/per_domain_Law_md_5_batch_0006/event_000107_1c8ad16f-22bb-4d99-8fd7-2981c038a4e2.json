@@ -1,0 +1,34 @@
+{
+  "id": "1c8ad16f-22bb-4d99-8fd7-2981c038a4e2",
+  "timestamp": "2026-06-18T02:31:53.539562",
+  "source": "environment",
+  "tool_name": "terminal",
+  "tool_call_id": "chatcmpl-tool-b49be581e2e481b0",
+  "observation": {
+    "content": [
+      {
+        "cache_prompt": false,
+        "type": "text",
+        "text": "printf '%s\\n' '''\"\"\"Legal Training Data Generation Pipeline\"\"\"\nimport json, os, re, hashlib, csv\nfrom dataclasses import dataclass, asdict\nfrom pathlib import Path\nfrom typing import List\n@dataclass\nclass Chunk:\n    source_file: str\n    chunk_id: str\n    text: str\n    title: str = \"\"\n    @property\n    def chunk_key(self):\n        return f\"{self.source_file}_{hashlib.md5(self.text.encode()).hexdigest()[:8]}\"\n@dataclass\nclass Sample:\n    chunk: Chunk\n    sample_id: str\n    output_type: str\n    content: dict\n    quality_score: float = 1.0\n@dataclass\nclass ValidationResult:\n    is_valid: bool\n    reason: str = \"\"\ndef validate_sample(sample: Sample) -> ValidationResult:\n    content = sample.content\n    errors = []\n    for f in [\"id\", \"question\", \"answer\", \"explanation\"]:\n        if f not in content:\n            errors.append(f\"Missing {f}\")\n    if len(content.get(\"question\", \"\").split()) < 10:\n        errors.append(\"Question too short\")\n    if len(content.get(\"answer\", \"\").strip()) < 15:\n        errors.append(\"Answer too short\")\n    if sample.output_type == \"mcq\" and len(content.get(\"options\", [])) != 4:\n        errors.append(\"MCQ needs 4 options\")\n    is_valid = len(errors) == 0\n    return ValidationResult(is_valid=is_valid, reason=\"; \".join(errors) if errors else \"Valid\")\ndef chunk_by_lessons(text):\n    chunks, current, title = [], [], \"\"\n    for line in text.split(\"\\n\"):\n        if re.match(r\"^# (LESSON|UNIT|CHAPTER)\", line, re.IGNORECASE):\n            if current and len(\" \".join(current)) > 200:\n                chunks.append(Chunk(\"textbook\", \"section\", \" \".join(current).strip(), title))\n            current, title = [line], line.strip()\n        else:\n            current.append(line)\n    if current and len(\" \".join(current)) > 100:\n        chunks.append(Chunk(\"textbook\", \"section\", \" \".join(current).strip(), title))\n    return chunks\ndef chunk_by_sections(text):\n    chunks, current = [], []\n    for sentence in re.split(r'(?<=[.!?])\\s+', text):\nbash: syntax error near unexpected token `('\n\n\n\n        if len(\" \".join(current)) > 500:\nbash: syntax error near unexpected token `\" \".join'\n\n\n            chunks.append(Chunk(\"general\", \"section\", \" \".join(current).strip(), \"\"))\nbash: syntax error near unexpected token `Chunk'"
+      }
+    ],
+    "is_error": false,
+    "command": "printf '%s\\n' '''\"\"\"Legal Training Data Generation Pipeline\"\"\"\nimport json, os, re, hashlib, csv\nfrom dataclasses import dataclass, asdict\nfrom pathlib import Path\nfrom typing import List\n\n@dataclass\nclass Chunk:\n    source_file: str\n    chunk_id: str  \n    text: str\n    title: str = \"\"\n    @property\n    def chunk_key(self):\n        return f\"{self.source_file}_{hashlib.md5(self.text.encode()).hexdigest()[:8]}\"\n\n@dataclass\nclass Sample:\n    chunk: Chunk\n    sample_id: str\n    output_type: str\n    content: dict\n    quality_score: float = 1.0\n\n@dataclass\nclass ValidationResult:\n    is_valid: bool\n    reason: str = \"\"\n\ndef validate_sample(sample: Sample) -> ValidationResult:\n    content = sample.content\n    errors = []\n    for f in [\"id\", \"question\", \"answer\", \"explanation\"]:\n        if f not in content:\n            errors.append(f\"Missing {f}\")\n    if len(content.get(\"question\", \"\").split()) < 10:\n        errors.append(\"Question too short\")\n    if len(content.get(\"answer\", \"\").strip()) < 15:\n        errors.append(\"Answer too short\")\n    if sample.output_type == \"mcq\" and len(content.get(\"options\", [])) != 4:\n        errors.append(\"MCQ needs 4 options\")\n    is_valid = len(errors) == 0\n    return ValidationResult(is_valid=is_valid, reason=\"; \".join(errors) if errors else \"Valid\")\n\ndef chunk_by_lessons(text):\n    chunks, current, title = [], [], \"\"\n    for line in text.split(\"\\n\"):\n        if re.match(r\"^# (LESSON|UNIT|CHAPTER)\", line, re.IGNORECASE):\n            if current and len(\" \".join(current)) > 200:\n                chunks.append(Chunk(\"textbook\", \"section\", \" \".join(current).strip(), title))\n            current, title = [line], line.strip()\n        else:\n            current.append(line)\n    if current and len(\" \".join(current)) > 100:\n        chunks.append(Chunk(\"textbook\", \"section\", \" \".join(current).strip(), title))\n    return chunks\n\ndef chunk_by_sections(text):\n    chunks, current = [], []\n    for sentence in re.split(r'(?<=[.!?])\\s+', text):\n        if len(\" \".join(current)) > 500:\n            chunks.append(Chunk(\"general\", \"section\", \" \".join(current).strip(), \"\"))\n            current = []\n        if sentence and len(sentence) > 50:\n            current.append(sentence)\n    if current:\n        chunks.append(Chunk(\"general\", \"section\", \" \".join(current).strip(), \"\"))\n    return chunks\n''' > /workspace/pipeline/pipeline.py\necho \"Part 1 done\"\nwc -l /workspace/pipeline/pipeline.py",
+    "exit_code": 2,
+    "timeout": false,
+    "metadata": {
+      "exit_code": 2,
+      "pid": -1,
+      "username": "openhands",
+      "hostname": "afdb47c14877",
+      "working_dir": "/workspace/pipeline",
+      "py_interpreter_path": "/usr/local/bin/python",
+      "prefix": "",
+      "suffix": "\n[The command completed with exit code 2.]"
+    },
+    "full_output_save_dir": "/workspace/conversations/8c071a73aa674dc7af380bd198a5c872/observations",
+    "kind": "TerminalObservation"
+  },
+  "action_id": "1fc948e7-915f-4de4-b2c5-c29afbd947ee",
+  "kind": "ObservationEvent"
+}

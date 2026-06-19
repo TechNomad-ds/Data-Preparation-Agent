@@ -1,0 +1,25 @@
+{
+  "id": "830ec0d6-026b-48ae-8027-cc00f7cfc237",
+  "timestamp": "2026-06-17T14:28:10.240715",
+  "source": "environment",
+  "tool_name": "file_editor",
+  "tool_call_id": "chatcmpl-tool-a07f4d3ff48c4533",
+  "observation": {
+    "content": [
+      {
+        "cache_prompt": false,
+        "type": "text",
+        "text": "File created successfully at: /workspace/post_training_data_pipeline/run.py"
+      }
+    ],
+    "is_error": false,
+    "command": "create",
+    "path": "/workspace/post_training_data_pipeline/run.py",
+    "prev_exist": false,
+    "old_content": null,
+    "new_content": "#!/usr/bin/env python3\n\"\"\"\nMain entry point for the Legal Domain Post-Training Data Pipeline\n\"\"\"\n\nimport sys\nfrom generate_training_data import main, PipelineConfig, run_pipeline\n\nif __name__ == \"__main__\":\n    try:\n        results = main()\n        print(\"\\n\" + \"=\" * 60)\n        print(\"Pipeline Summary:\")\n        print(\"=\" * 60)\n        print(f\"Documents processed: {results['totals']['documents_processed']}\")\n        print(f\"Chunks processed: {results['totals']['chunks_processed']}\")\n        print(f\"Total QA generated: {results['totals']['total_qa_generated']}\")\n        print(f\"Validated: {results['totals']['validation_passed']}\")\n        print(f\"Failed: {results['totals']['validation_failed']}\")\n        print(\"=\" * 60)\n        sys.exit(0)\n    except KeyboardInterrupt:\n        print(\"\\nPipeline interrupted by user\")\n        sys.exit(130)\n    except Exception as e:\n        print(f\"\\nPipeline failed: {e}\", file=sys.stderr)\n        sys.exit(1)\n",
+    "kind": "FileEditorObservation"
+  },
+  "action_id": "62bd0fb1-fd2e-4bb4-bbd4-8a9d03aaeee7",
+  "kind": "ObservationEvent"
+}

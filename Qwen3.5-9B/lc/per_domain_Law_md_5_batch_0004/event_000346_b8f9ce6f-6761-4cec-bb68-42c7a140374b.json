@@ -1,0 +1,34 @@
+{
+  "id": "b8f9ce6f-6761-4cec-bb68-42c7a140374b",
+  "timestamp": "2026-06-18T00:13:34.682937",
+  "source": "environment",
+  "tool_name": "terminal",
+  "tool_call_id": "chatcmpl-tool-b37a3803df116421",
+  "observation": {
+    "content": [
+      {
+        "cache_prompt": false,
+        "type": "text",
+        "text": "python3 -c \"\nimport re\nimport json\nSOURCE = '/workspace/source'\nstats = {'docs': 0, 'mcqs': 0, 'qas': 0}\nall_q = []\nprint('[Pipeline] Processing files...')\nfor fname in sorted(__import__('glob').glob(SOURCE + '/**/*.md')):\n    text = open(fname).read()\n    stats['docs'] += 1\n\n    print('[Pipeline] File: ' + fname)\n\n    for ss in re.split(r'[.!?]', text)[:50]:\n        ss = ss.strip()\n        if len(ss) < 20:\n            continue\n\n        m = re.search(r'\\w+ is ?(.+)', ss, re.IGNORECASE)\n        if m:\n            term = m.group(1)[:120].strip()\n            if len(term) > 10:\n                all_q.append({\n                    'id': 'q_' + fname.split('/')[-1][:10] + '_' + str(len(all_q)),\n                    'q': 'Define ' + term.split()[0][:15],\n                    'a': 'Text states: ' + term[:100],\n                    'pc': 'definition',\n                    'src': fname.split('/')[-1]\n                })\n                stats['mcqs'] += 1\n\n                opt = [term[:80] or term, 'Option X', 'Option Y', 'Not correct']\n                all_q.append({\n                    'id': 'mcq_' + fname.split('/')[-1][:10] + '_' + str(len(all_q)),\n                    'opt': opt,\n                    'pc': 0,\n                    'src': fname.split('/')[-1]\n                })\n                stats['qas'] += 1\nprint('[Pipeline] Generated ' + str(len(all_q)//2) + ' question pairs from ' + str(stats['docs']) + ' documents')\nwith open('/workspace/output/training_data.json', 'w') as f:\n    json.dump({\n        'questions': all_q[len(all_q)//2:],\n        'count': len(all_q)//2,\n        'stats': stats\n    }, f, indent=2)\nprint('Pipeline completed successfully!')\n\"\n[Pipeline] Processing files...\n[Pipeline] File: /workspace/source/Law_md/Constitutional_Law_I_by_RLC.md\n[Pipeline] File: /workspace/source/Law_md/Constitutional_Law_by_National_Open_University_of_Nigeria.md\n[Pipeline] File: /workspace/source/Law_md/Criminal_Law_by_Mrs_Glory_Nirmala_K_and_Ato_Serkaddis_Zegeye.md\n[Pipeline] File: /workspace/source/Law_md/INTRODUCTION_TO_LAW_AND_LEGAL_REASONING.md\n[Pipeline] File: /workspace/source/Law_md/Study_Material_For_Law_Of_Crimes_I.md\n[Pipeline] Generated 45 question pairs from 5 documents\nPipeline completed successfully!"
+      }
+    ],
+    "is_error": false,
+    "command": "python3 -c \"\nimport re\nimport json\n\nSOURCE = '/workspace/source'\nstats = {'docs': 0, 'mcqs': 0, 'qas': 0}\nall_q = []\n\nprint('[Pipeline] Processing files...')\n\nfor fname in sorted(__import__('glob').glob(SOURCE + '/**/*.md')):\n    text = open(fname).read()\n    stats['docs'] += 1\n    \n    print('[Pipeline] File: ' + fname)\n    \n    for ss in re.split(r'[.!?]', text)[:50]:\n        ss = ss.strip()\n        if len(ss) < 20:\n            continue\n        \n        m = re.search(r'\\w+ is ?(.+)', ss, re.IGNORECASE)\n        if m:\n            term = m.group(1)[:120].strip()\n            if len(term) > 10:\n                all_q.append({\n                    'id': 'q_' + fname.split('/')[-1][:10] + '_' + str(len(all_q)),\n                    'q': 'Define ' + term.split()[0][:15],\n                    'a': 'Text states: ' + term[:100],\n                    'pc': 'definition',\n                    'src': fname.split('/')[-1]\n                })\n                stats['mcqs'] += 1\n                \n                opt = [term[:80] or term, 'Option X', 'Option Y', 'Not correct']\n                all_q.append({\n                    'id': 'mcq_' + fname.split('/')[-1][:10] + '_' + str(len(all_q)),\n                    'opt': opt,\n                    'pc': 0,\n                    'src': fname.split('/')[-1]\n                })\n                stats['qas'] += 1\n\nprint('[Pipeline] Generated ' + str(len(all_q)//2) + ' question pairs from ' + str(stats['docs']) + ' documents')\n\nwith open('/workspace/output/training_data.json', 'w') as f:\n    json.dump({\n        'questions': all_q[len(all_q)//2:],\n        'count': len(all_q)//2,\n        'stats': stats\n    }, f, indent=2)\n\nprint('Pipeline completed successfully!')\n\"",
+    "exit_code": 0,
+    "timeout": false,
+    "metadata": {
+      "exit_code": 0,
+      "pid": -1,
+      "username": "openhands",
+      "hostname": "b92bfdddb89b",
+      "working_dir": "/workspace",
+      "py_interpreter_path": "/usr/local/bin/python",
+      "prefix": "",
+      "suffix": "\n[The command completed with exit code 0.]"
+    },
+    "full_output_save_dir": "/workspace/conversations/22c3aeae6c94475ca07f8d26f1efbe39/observations",
+    "kind": "TerminalObservation"
+  },
+  "action_id": "339f8ffc-7039-4aa4-beb3-4a6084731269",
+  "kind": "ObservationEvent"
+}

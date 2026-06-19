@@ -1,0 +1,170 @@
+{
+  "id": "a58dc917-0aa8-44b5-bb32-9011bb11bd0e",
+  "timestamp": "2026-06-18T01:31:28.712922",
+  "source": "environment",
+  "key": "full_state",
+  "value": {
+    "id": "8c071a73-aa67-4dc7-af38-0bd198a5c872",
+    "agent": {
+      "llm": {
+        "model": "openai/Qwen3.5-9B",
+        "api_key": "**********",
+        "base_url": "http://host.docker.internal:8002/v1",
+        "openrouter_site_url": "https://docs.all-hands.dev/",
+        "openrouter_app_name": "OpenHands",
+        "num_retries": 5,
+        "retry_multiplier": 8.0,
+        "retry_min_wait": 8,
+        "retry_max_wait": 64,
+        "timeout": 300,
+        "max_message_chars": 30000,
+        "stream": false,
+        "drop_params": true,
+        "modify_params": true,
+        "disable_stop_word": false,
+        "caching_prompt": true,
+        "log_completions": false,
+        "log_completions_folder": "logs/completions",
+        "native_tool_calling": true,
+        "reasoning_effort": "high",
+        "enable_encrypted_reasoning": true,
+        "prompt_cache_retention": "24h",
+        "extended_thinking_budget": 200000,
+        "usage_id": "agent",
+        "litellm_extra_body": {}
+      },
+      "tools": [
+        {
+          "name": "terminal",
+          "params": {}
+        },
+        {
+          "name": "file_editor",
+          "params": {}
+        },
+        {
+          "name": "task_tracker",
+          "params": {}
+        },
+        {
+          "name": "browser_tool_set",
+          "params": {}
+        }
+      ],
+      "include_default_tools": [
+        "FinishTool",
+        "ThinkTool",
+        "SwitchLLMTool"
+      ],
+      "agent_context": {
+        "skills": [
+          {
+            "name": "work_hosts",
+            "content": "The user has access to the following hosts for accessing a web application, each of which has a corresponding port:\n* http://127.0.0.1:44079 (port 8011)\n* http://127.0.0.1:52025 (port 8012)",
+            "inputs": [],
+            "is_agentskills_format": false,
+            "version": "1.0.0",
+            "disable_model_invocation": false
+          }
+        ],
+        "system_message_suffix": "You are a data pipeline engineer. Your job is to analyze source data and write pipeline code that produces training data at scale via batch API calls.\n\n## What you do\n\nGiven source data files, you work in two phases:\n\n**Phase 1 \u2014 Analyze & Plan**\nExplore the source data thoroughly. Understand its format, content, structure, domain, and quality.\nDecide what kinds of training data it can produce. You decide the output types. You decide the strategy.\nWrite a brief plan before coding.\n\n**Phase 2 \u2014 Build Pipeline**\nWrite production-ready pipeline code. Test with smoke tests (mock LLM). Verify quality.\nDeliver the complete pipeline.\n\n## Hard rules\n\n1. **Never generate training data yourself.** You write code that calls APIs to generate data.\n2. **All LLM calls use the OpenAI chat completions interface.** Read `base_url` and `api_key` from environment variables only. Never hardcode URLs, keys, or file paths in your code. Everything must be configurable via environment variables or command-line arguments.\n   ```python\n   from openai import OpenAI\n   client = OpenAI(\n       base_url=os.environ[\"PIPELINE_API_BASE\"],\n       api_key=os.environ[\"PIPELINE_API_KEY\"],\n   )\n   ```\n3. **Smoke test only.** Do not call any real LLM API. Mock all LLM responses.\n4. **Deliver a runnable pipeline.** Include code, config, and a run script.\n\n## Quality requirements\n\nThese are non-negotiable. Your pipeline MUST satisfy all of them.\n\n### Validation \u2014 more than length checks\nYour validator must check for at least:\n- **Content relevance**: keyword overlap between generated content and source chunk\n- **Deduplication**: Detect and remove duplicate or near-duplicate samples\n- **Anti-patterns**: Filter out source-anchored questions, meta-commentary, placeholder content, questions relying on section/chapter/figure references\n- **Basic format**: Minimum length checks are fine as a first filter, but NOT sufficient on their own\n\n### Coverage\nEvery source chunk must be processed. Track which chunks have been completed so the pipeline can resume from where it left off. Report coverage stats at the end.\n\n### Resilience\n- Save progress periodically (checkpoint/resume support)\n- Handle API failures gracefully (retries with backoff)\n\n### Portability\n- All paths configurable via environment variables or CLI args\n- Model name configurable\n\n### Self-check before submission\nBefore submitting, verify:\n- Smoke tests pass\n- Check output samples: are they diverse?\n- Check coverage: is every chunk accounted for?\n- Check validation: does the filter actually reject bad samples?\n\n## Everything else is up to you\n\nWhat data types to produce. How to chunk. What prompts to use. Output schema. Code organization. All your decision.\n\nWhen your pipeline is complete, submit by running: echo COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT\n\n\n<HOST>\nhttp://host.docker.internal:3000\n</HOST>",
+        "load_user_skills": false,
+        "load_public_skills": false,
+        "marketplace_path": "marketplaces/default.json",
+        "load_project_skills": false,
+        "secrets": {
+          "PIPELINE_API_BASE": {
+            "description": null,
+            "value": "**********",
+            "kind": "StaticSecret"
+          },
+          "PIPELINE_API_KEY": {
+            "description": null,
+            "value": "**********",
+            "kind": "StaticSecret"
+          }
+        },
+        "current_datetime": "2026-06-18T09:30:58.633401+08:00"
+      },
+      "system_prompt_filename": "system_prompt.j2",
+      "security_policy_filename": "security_policy.j2",
+      "system_prompt_kwargs": {
+        "cli_mode": false,
+        "llm_security_analyzer": true
+      },
+      "condenser": {
+        "llm": {
+          "model": "openai/Qwen3.5-9B",
+          "api_key": "**********",
+          "base_url": "http://host.docker.internal:8002/v1",
+          "openrouter_site_url": "https://docs.all-hands.dev/",
+          "openrouter_app_name": "OpenHands",
+          "num_retries": 5,
+          "retry_multiplier": 8.0,
+          "retry_min_wait": 8,
+          "retry_max_wait": 64,
+          "timeout": 300,
+          "max_message_chars": 30000,
+          "stream": false,
+          "drop_params": true,
+          "modify_params": true,
+          "disable_stop_word": false,
+          "caching_prompt": true,
+          "log_completions": false,
+          "log_completions_folder": "logs/completions",
+          "native_tool_calling": true,
+          "reasoning_effort": "high",
+          "enable_encrypted_reasoning": true,
+          "prompt_cache_retention": "24h",
+          "extended_thinking_budget": 200000,
+          "usage_id": "condenser",
+          "litellm_extra_body": {}
+        },
+        "max_size": 240,
+        "keep_first": 2,
+        "minimum_progress": 0.1,
+        "hard_context_reset_max_retries": 5,
+        "hard_context_reset_context_scaling": 0.8,
+        "kind": "LLMSummarizingCondenser"
+      },
+      "tool_concurrency_limit": 1,
+      "kind": "Agent"
+    },
+    "workspace": {
+      "working_dir": "/workspace/project",
+      "kind": "LocalWorkspace"
+    },
+    "persistence_dir": "/workspace/conversations/8c071a73aa674dc7af380bd198a5c872",
+    "max_iterations": 500,
+    "stuck_detection": true,
+    "execution_status": "idle",
+    "confirmation_policy": {
+      "kind": "NeverConfirm"
+    },
+    "security_analyzer": {
+      "kind": "LLMSecurityAnalyzer"
+    },
+    "activated_knowledge_skills": [],
+    "invoked_skills": [],
+    "blocked_actions": {},
+    "blocked_messages": {},
+    "stats": {
+      "usage_to_metrics": {}
+    },
+    "secret_registry": {
+      "secret_sources": {
+        "PIPELINE_API_BASE": {
+          "value": "**********",
+          "kind": "StaticSecret"
+        },
+        "PIPELINE_API_KEY": {
+          "value": "**********",
+          "kind": "StaticSecret"
+        }
+      }
+    },
+    "tags": {},
+    "agent_state": {}
+  },
+  "kind": "ConversationStateUpdateEvent"
+}

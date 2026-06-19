@@ -1,0 +1,34 @@
+{
+  "id": "8b3c47db-3cd9-47c7-bfe9-312d15275010",
+  "timestamp": "2026-06-18T04:49:20.756379",
+  "source": "environment",
+  "tool_name": "terminal",
+  "tool_call_id": "chatcmpl-tool-b21144307020dd4a",
+  "observation": {
+    "content": [
+      {
+        "cache_prompt": false,
+        "type": "text",
+        "text": "rm -f /workspace/<secret-hidden>/run_<secret-hidden>.py 2>/dev/null; cat > /workspace/<secret-hidden>/<secret-hidden>.py << 'EOF'\n#!/usr/bin/env python3\n# Legal Training Data Pipeline\nimport os, sys, json, argparse\nfrom pathlib import Path\nfrom datetime import datetime\nsys.path.insert(0, 'src')\n# Load modules\nexec(open('src/data_loader.py').read().replace('\"__main__\"', \"_test\"))\nexec(open('src/validator.py').read().replace('\"__main__\"', \"_test\"))\nexec(open('src/deduplicator.py').read().replace('\"__main__\"', \"_test\"))\nexec(open('src/training_data_generator.py').read().replace('\"__main__\"', \"_test\"))\n# Config\nSRC = os.environ.get('PIPELINE\u7684\u6765\u6e90_DIR', '/workspace/source/Law_md')\nOUT = os.environ.get('PIPELINE_OUTPUT_DIR', '/workspace/<secret-hidden>/output')\nMODEL = os.environ.get('PIPELINE_MODEL', 'gpt-4o')\nTYPE = os.environ.get('PIPELINE_OUTPUT_TYPE', 'qa')\ndef main():\n    print('='*60)\n    print('Legal Training Data Pipeline')\n    print('Source:', SRC)\n    print('Output:', OUT)\n    print('='*60)\n\n    a = SourceDataLoader(SRC, 600, 150)\n    a.load_all_files()\n    chunks = a.split_into_chunks()\n    print(f'Loaded {a.files} files, {len(chunks)} chunks')\n\n    gen = TrainingDataGenerator(MODEL, True)\n    samples = []\n    for c in chunks:\n        s = gen.generate(c, TYPE)\n        if s:\n            s['id'] = c['id'] + '_' + TYPE\n            samples.append(s)\n    print(f'Generated {len(samples)} samples')\n\n    val = DataValidator()\n    vs = val.validate_batch(samples, {c['id']: c for c in chunks})\n    print(f'Valid: {vs[\"valid_count\"]} / {vs[\"total_samples\"]}')\n\n    ded = Deduplicator(0.85, 25)\n    ded_stats = ded.deduplicate_batch(samples, 'similarity')\n    print(f'Unique: {ded_stats[\"unique_count\"]}')\n\n    Path(OUT).mkdir(parents=True, exist_ok=True)\n    ts = datetime.now().strftime('%Y%m%d_%H%M%S')\n    json.dump(samples, open(OUT + f'/data_{TYPE}_{ts}.json', 'w'), indent=2)\n\n    report = {\n        'files': len(a.files),\n        'chunks': len(chunks),\n        'total_samples': len(samples),\n        'valid_samples': vs['valid_count'],\n        'unique_samples': ded_stats['unique_count'],\n        'model': MODEL,\n        'type': TYPE,\n        'timestamp': datetime.now().isoformat()\n    }\n    json.dump(report, open(OUT + f'/summary_{ts}.json', 'w'), indent=2)\n    print(f'Saved output files:')\n    print(f'  {OUT}/data_{TYPE}_{ts}.json')\n    print(f'  {OUT}/summary_{ts}.json')\n    print('='*60)\n    return 0\nif __name__ == '__main__':\n    sys.exit(main())\nEOF"
+      }
+    ],
+    "is_error": false,
+    "command": "rm -f /workspace/pipeline/run_pipeline.py 2>/dev/null; cat > /workspace/pipeline/pipeline.py << 'EOF'\n#!/usr/bin/env python3\n# Legal Training Data Pipeline\n\nimport os, sys, json, argparse\nfrom pathlib import Path\nfrom datetime import datetime\n\nsys.path.insert(0, 'src')\n\n# Load modules\nexec(open('src/data_loader.py').read().replace('\"__main__\"', \"_test\"))\nexec(open('src/validator.py').read().replace('\"__main__\"', \"_test\"))\nexec(open('src/deduplicator.py').read().replace('\"__main__\"', \"_test\"))\nexec(open('src/training_data_generator.py').read().replace('\"__main__\"', \"_test\"))\n\n# Config\nSRC = os.environ.get('PIPELINE\u7684\u6765\u6e90_DIR', '/workspace/source/Law_md')\nOUT = os.environ.get('PIPELINE_OUTPUT_DIR', '/workspace/pipeline/output')\nMODEL = os.environ.get('PIPELINE_MODEL', 'gpt-4o')\nTYPE = os.environ.get('PIPELINE_OUTPUT_TYPE', 'qa')\n\ndef main():\n    print('='*60)\n    print('Legal Training Data Pipeline')\n    print('Source:', SRC)\n    print('Output:', OUT)\n    print('='*60)\n    \n    a = SourceDataLoader(SRC, 600, 150)\n    a.load_all_files()\n    chunks = a.split_into_chunks()\n    print(f'Loaded {a.files} files, {len(chunks)} chunks')\n    \n    gen = TrainingDataGenerator(MODEL, True)\n    samples = []\n    for c in chunks:\n        s = gen.generate(c, TYPE)\n        if s:\n            s['id'] = c['id'] + '_' + TYPE\n            samples.append(s)\n    print(f'Generated {len(samples)} samples')\n    \n    val = DataValidator()\n    vs = val.validate_batch(samples, {c['id']: c for c in chunks})\n    print(f'Valid: {vs[\"valid_count\"]} / {vs[\"total_samples\"]}')\n    \n    ded = Deduplicator(0.85, 25)\n    ded_stats = ded.deduplicate_batch(samples, 'similarity')\n    print(f'Unique: {ded_stats[\"unique_count\"]}')\n    \n    Path(OUT).mkdir(parents=True, exist_ok=True)\n    ts = datetime.now().strftime('%Y%m%d_%H%M%S')\n    json.dump(samples, open(OUT + f'/data_{TYPE}_{ts}.json', 'w'), indent=2)\n    \n    report = {\n        'files': len(a.files),\n        'chunks': len(chunks),\n        'total_samples': len(samples),\n        'valid_samples': vs['valid_count'],\n        'unique_samples': ded_stats['unique_count'],\n        'model': MODEL,\n        'type': TYPE,\n        'timestamp': datetime.now().isoformat()\n    }\n    json.dump(report, open(OUT + f'/summary_{ts}.json', 'w'), indent=2)\n    print(f'Saved output files:')\n    print(f'  {OUT}/data_{TYPE}_{ts}.json')\n    print(f'  {OUT}/summary_{ts}.json')\n    print('='*60)\n    return 0\n\nif __name__ == '__main__':\n    sys.exit(main())\nEOF",
+    "exit_code": 0,
+    "timeout": false,
+    "metadata": {
+      "exit_code": 0,
+      "pid": -1,
+      "username": "openhands",
+      "hostname": "d6bd3dd48ea3",
+      "working_dir": "/workspace/pipeline",
+      "py_interpreter_path": "/usr/local/bin/python",
+      "prefix": "",
+      "suffix": "\n[The command completed with exit code 0.]"
+    },
+    "full_output_save_dir": "/workspace/conversations/a9cff22346184db6ae6116198e9add30/observations",
+    "kind": "TerminalObservation"
+  },
+  "action_id": "93436846-0112-4f14-9d8f-6eed7ba71aef",
+  "kind": "ObservationEvent"
+}

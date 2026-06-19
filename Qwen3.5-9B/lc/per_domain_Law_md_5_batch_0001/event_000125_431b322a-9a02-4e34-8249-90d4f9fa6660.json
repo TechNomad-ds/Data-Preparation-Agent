@@ -1,0 +1,34 @@
+{
+  "id": "431b322a-9a02-4e34-8249-90d4f9fa6660",
+  "timestamp": "2026-06-17T17:50:05.643368",
+  "source": "environment",
+  "tool_name": "terminal",
+  "tool_call_id": "chatcmpl-tool-87dbaa749ee3a703",
+  "observation": {
+    "content": [
+      {
+        "cache_prompt": false,
+        "type": "text",
+        "text": "{\"error\":\"Unauthorized\"}"
+      }
+    ],
+    "is_error": false,
+    "command": "curl -s \"$PIPELINE_API_BASE/openapi.json\" 2>&1 | head -100",
+    "exit_code": 0,
+    "timeout": false,
+    "metadata": {
+      "exit_code": 0,
+      "pid": -1,
+      "username": "openhands",
+      "hostname": "871e6de47290",
+      "working_dir": "/workspace/project",
+      "py_interpreter_path": "/usr/local/bin/python",
+      "prefix": "",
+      "suffix": "\n[The command completed with exit code 0.]"
+    },
+    "full_output_save_dir": "/workspace/conversations/c74af0d094f748caa746d01aa1bf1d1a/observations",
+    "kind": "TerminalObservation"
+  },
+  "action_id": "5b68dc3c-e26c-4d83-8b38-f5cd7b9458c1",
+  "kind": "ObservationEvent"
+}

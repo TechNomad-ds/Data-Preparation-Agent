@@ -1,0 +1,34 @@
+{
+  "id": "a7cb1c15-2092-4f76-bf5b-320375f7ddb9",
+  "timestamp": "2026-06-18T06:51:57.879938",
+  "source": "environment",
+  "tool_name": "terminal",
+  "tool_call_id": "chatcmpl-tool-94015474f3b1329f",
+  "observation": {
+    "content": [
+      {
+        "cache_prompt": false,
+        "type": "text",
+        "text": "{\"detail\":\"Not Found\"}"
+      }
+    ],
+    "is_error": false,
+    "command": "curl -s -X POST \"http://host.docker.internal:3000/api/v1/webhooks\" -H \"Authorization: Bearer $OH_SESSION_API_KEYS_0\" -d '{\"test\": \"hello\"}' 2>&1 | head -50",
+    "exit_code": 0,
+    "timeout": false,
+    "metadata": {
+      "exit_code": 0,
+      "pid": -1,
+      "username": "openhands",
+      "hostname": "38f99e7e9884",
+      "working_dir": "/workspace/project",
+      "py_interpreter_path": "/workspace/project/venv/bin/python",
+      "prefix": "",
+      "suffix": "\n[The command completed with exit code 0.]"
+    },
+    "full_output_save_dir": "/workspace/conversations/729546e1355a4ddd808539318e5d28b8/observations",
+    "kind": "TerminalObservation"
+  },
+  "action_id": "891df68f-d7f2-4f5a-924e-cf008338a548",
+  "kind": "ObservationEvent"
+}

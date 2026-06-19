@@ -1,0 +1,34 @@
+{
+  "id": "c7c4dab7-ad37-4963-a814-2663fbe110a9",
+  "timestamp": "2026-06-17T16:58:56.476064",
+  "source": "environment",
+  "tool_name": "terminal",
+  "tool_call_id": "chatcmpl-tool-acf71cf0be267d70",
+  "observation": {
+    "content": [
+      {
+        "cache_prompt": false,
+        "type": "text",
+        "text": "cat > /workspace/legal_<secret-hidden>.py << 'ENDOFFILE'\n#!/usr/bin/env python3\nimport os, json\nfrom pathlib import Path\nSOURCE_DIR = os.environ.get(\"SOURCE_DIR\", \"/workspace/source\")\nOUTPUT_DIR = os.environ.get(\"OUTPUT_DIR\", \"/workspace/training_data\")\ndef load_files(src):\n    files = []\n    for fp in sorted(Path(src).rglob(\"*.md\")):\n        with open(fp, encoding=\"utf-8\") as f:\n            files.append({\"filename\": str(fp.name), \"content\": f.read()})\n        print(\"Loaded:\", fp.name)\n    return files\ndef get_meta(c):\n    lines = c.split(\"\\n\")\n    domain = \"General\"\n    for l in lines[:50]:\n        ll = l.lower()\n        if \"labor law\" in ll: domain = \"Labor Law\"\n        elif \"tort law\" in ll: domain = \"Tort Law\"\n        elif \"contract law\" in ll: domain = \"Contract Law\"\n        elif \"inheritance\" in ll: domain = \"Common Law\"\n    keywords = []\n    if \"lips\" in c.lower(): keywords.append(\"Lips University\")\n    if \"india\" in c.lower(): keywords.append(\"Indian law\")\n    return {\"domain\": domain, \"keywords\": keywords}\ndef main():\n    print(\"Legal Training Data Pipeline\")\n    os.makedirs(OUTPUT_DIR, exist_ok=True)\n    files = load_files(SOURCE_DIR)\n    summaries = {}\n    for doc in files:\n        meta = get_meta(doc[\"content\"])\n        doc[\"metadata\"] = meta\n        d = meta[\"domain\"]\n        if d not in summaries:\n            summaries[d] = []\n        summaries[d].append(doc[\"filename\"])\n    with open(f\"{OUTPUT_DIR}/background.json\", \"w\") as f:\n        json.dump(summaries, f, indent=2)\n    print(\"Created background.json\")\n    for doc in files:\n        q = {\"q\": \"What topic is covered?\", \"a\": \"Legal content\", \"doc\": doc[\"filename\"]}\n        with open(f\"{OUTPUT_DIR}/qas.jsonl\", \"a\") as f:\n            f.write(json.dumps(q) + \"\\n\")\n    print(\"Created qas.jsonl\")\n    print(\"Done!\")\nif __name__ == \"__main__\":\n    main()\nENDOFFILE"
+      }
+    ],
+    "is_error": false,
+    "command": "cat > /workspace/legal_pipeline.py << 'ENDOFFILE'\n#!/usr/bin/env python3\nimport os, json\nfrom pathlib import Path\n\nSOURCE_DIR = os.environ.get(\"SOURCE_DIR\", \"/workspace/source\")\nOUTPUT_DIR = os.environ.get(\"OUTPUT_DIR\", \"/workspace/training_data\")\n\ndef load_files(src):\n    files = []\n    for fp in sorted(Path(src).rglob(\"*.md\")):\n        with open(fp, encoding=\"utf-8\") as f:\n            files.append({\"filename\": str(fp.name), \"content\": f.read()})\n        print(\"Loaded:\", fp.name)\n    return files\n\ndef get_meta(c):\n    lines = c.split(\"\\n\")\n    domain = \"General\"\n    for l in lines[:50]:\n        ll = l.lower()\n        if \"labor law\" in ll: domain = \"Labor Law\"\n        elif \"tort law\" in ll: domain = \"Tort Law\"\n        elif \"contract law\" in ll: domain = \"Contract Law\"\n        elif \"inheritance\" in ll: domain = \"Common Law\"\n    keywords = []\n    if \"lips\" in c.lower(): keywords.append(\"Lips University\")\n    if \"india\" in c.lower(): keywords.append(\"Indian law\")\n    return {\"domain\": domain, \"keywords\": keywords}\n\ndef main():\n    print(\"Legal Training Data Pipeline\")\n    os.makedirs(OUTPUT_DIR, exist_ok=True)\n    files = load_files(SOURCE_DIR)\n    summaries = {}\n    for doc in files:\n        meta = get_meta(doc[\"content\"])\n        doc[\"metadata\"] = meta\n        d = meta[\"domain\"]\n        if d not in summaries:\n            summaries[d] = []\n        summaries[d].append(doc[\"filename\"])\n    with open(f\"{OUTPUT_DIR}/background.json\", \"w\") as f:\n        json.dump(summaries, f, indent=2)\n    print(\"Created background.json\")\n    for doc in files:\n        q = {\"q\": \"What topic is covered?\", \"a\": \"Legal content\", \"doc\": doc[\"filename\"]}\n        with open(f\"{OUTPUT_DIR}/qas.jsonl\", \"a\") as f:\n            f.write(json.dumps(q) + \"\\n\")\n    print(\"Created qas.jsonl\")\n    print(\"Done!\")\n\nif __name__ == \"__main__\":\n    main()\nENDOFFILE",
+    "exit_code": 0,
+    "timeout": false,
+    "metadata": {
+      "exit_code": 0,
+      "pid": -1,
+      "username": "openhands",
+      "hostname": "0cf355e250db",
+      "working_dir": "/workspace/project",
+      "py_interpreter_path": "/usr/local/bin/python",
+      "prefix": "",
+      "suffix": "\n[The command completed with exit code 0.]"
+    },
+    "full_output_save_dir": "/workspace/conversations/865fa3e9aa15435282116c07f9cf40db/observations",
+    "kind": "TerminalObservation"
+  },
+  "action_id": "83c9bdfd-16f1-46db-bc63-509ce06771d3",
+  "kind": "ObservationEvent"
+}

@@ -1,0 +1,34 @@
+{
+  "id": "e753fa46-8c44-4b09-a247-7dfedc21e826",
+  "timestamp": "2026-06-17T18:49:06.498536",
+  "source": "environment",
+  "tool_name": "terminal",
+  "tool_call_id": "chatcmpl-tool-a4ed5ab369937dde",
+  "observation": {
+    "content": [
+      {
+        "cache_prompt": false,
+        "type": "text",
+        "text": "fatal: bad source, source=legal_data_<secret-hidden>.py, destination=legal_data_<secret-hidden>.py.bak"
+      }
+    ],
+    "is_error": false,
+    "command": "cd /workspace && git config --global user.email \"openhands@all-hands.dev\" && git config --global user.name \"openhands\" && git checkout HEAD -- legal_data_pipeline.py 2>/dev/null || true && git mv legal_data_pipeline.py legal_data_pipeline.py.bak && ls | grep pipeline",
+    "exit_code": 128,
+    "timeout": false,
+    "metadata": {
+      "exit_code": 128,
+      "pid": -1,
+      "username": "openhands",
+      "hostname": "753ee9a1f180",
+      "working_dir": "/workspace",
+      "py_interpreter_path": "/usr/local/bin/python",
+      "prefix": "",
+      "suffix": "\n[The command completed with exit code 128.]"
+    },
+    "full_output_save_dir": "/workspace/conversations/030ac3e63a27499b92dc7961a758d990/observations",
+    "kind": "TerminalObservation"
+  },
+  "action_id": "baf9eb64-8cf2-46ba-9fab-e25127fe9bf3",
+  "kind": "ObservationEvent"
+}

@@ -1,0 +1,25 @@
+{
+  "id": "8c579fb3-0cfb-4066-a3f6-5a5d71e7baf0",
+  "timestamp": "2026-06-17T19:13:18.794420",
+  "source": "environment",
+  "tool_name": "file_editor",
+  "tool_call_id": "chatcmpl-tool-b57c6a89193e6f9b",
+  "observation": {
+    "content": [
+      {
+        "cache_prompt": false,
+        "type": "text",
+        "text": "File created successfully at: /workspace/pipeline/src/validate.py"
+      }
+    ],
+    "is_error": false,
+    "command": "create",
+    "path": "/workspace/pipeline/src/validate.py",
+    "prev_exist": false,
+    "old_content": null,
+    "new_content": "\"\"\"\nValidation Module\n\nValidates generated samples for quality and relevance.\n\"\"\"\n\nclass ValidationPipeline:\n    \"\"\"Complete validation pipeline for training samples.\"\"\"\n    \n    def __init__(self):\n        self.stats = {\"passed\": 0, \"failed\": 0, \"total\": 0}\n    \n    def validate(self, sample, chunk_id):\n        \"\"\"Validate a generated sample.\"\"\"\n        errors = []\n        warnings = []\n        \n        # Check minimum question length\n        if len(sample.question) < 20:\n            errors.append(f\"Question too short: {len(sample.question)} chars\")\n        \n        # Check minimum answer length  \n        if len(sample.answer) < 50:\n            errors.append(f\"Answer too short: {len(sample.answer)} chars\")\n        \n        # Check for placeholder content\n        if \"placeholder\" in sample.answer.lower():\n            errors.append(\"Answer contains placeholder text\")\n        \n        # Check for meta-commentary\n        if \"as an ai\" in sample.answer.lower():\n            errors.append(\"Contains meta-commentary\")\n        \n        # Check for figure/section references\n        if any(ref in sample.question.lower() for ref in [\"figure\", \"section\", \"chapter\", \"page\"]):\n            warnings.append(\"Question references non-portable content\")\n        \n        is_valid = len(errors) == 0\n        \n        if is_valid:\n            self.stats[\"passed\"] += 1\n        else:\n            self.stats[\"failed\"] += 1\n        \n        self.stats[\"total\"] += 1\n        \n        return {\n            \"is_valid\": is_valid,\n            \"sample_id\": sample.sample_id,\n            \"errors\": errors,\n            \"warnings\": warnings\n        }\n",
+    "kind": "FileEditorObservation"
+  },
+  "action_id": "08685610-84a6-4488-8234-ec8f846ecc84",
+  "kind": "ObservationEvent"
+}

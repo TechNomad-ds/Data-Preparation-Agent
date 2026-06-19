@@ -1,0 +1,34 @@
+{
+  "id": "15b06b35-c65c-4f01-9d8a-558b461bc054",
+  "timestamp": "2026-06-18T10:21:36.083076",
+  "source": "environment",
+  "tool_name": "terminal",
+  "tool_call_id": "chatcmpl-tool-89cdbbcd3cb9d39e",
+  "observation": {
+    "content": [
+      {
+        "cache_prompt": false,
+        "type": "text",
+        "text": "cd /workspace/project && python3 -c \"\nfrom llm_<secret-hidden> import MockLLMClient, TrainingDataGenerator, Validator, DocumentLoader\nimport os\nprint('Testing core components...')\n# Test 1: DocumentLoader with sample\nloader = DocumentLoader('/workspace/source')\nprint('1. Loader created successfully')\n# Test 2: Mock LLM client\nclient = MockLLMClient()\nresponse = client.chat.completions_create('test', [{'role': 'user', 'content': 'test prompt'}])\nprint('2. Mock LLM response:', bool(response))\n# Test 3: Generator quality\ngen = TrainingDataGenerator(client)\nvalidator = Validator()\n# Create test chunk\nchunk = type('Chunk', (), {\n    'chunk_id': 'test_0',\n    'file_path': '/test/file.md',\n    'source_doc': 'TestFile',\n    'start_pos': 0,\n    'end_pos': 1000,\n    'content': '# Legal Document\\n\\nThe law covers fundamental principles of legal theory and constitutional frameworks. This text discusses important concepts in administrative law and judicial review systems.',\n    'headings': ['Legal Document', 'Introduction'],\n    'word_count': 150\n})()\nsample = gen.generate_sample(chunk, 'qa_pair')\nprint('3. Generated sample:', sample)\nif sample:\n    validation = validator.validate_sample(sample, chunk)\n    print('   Valid:', not validation.get('rejected'))\n    print('   Question length:', len(sample.question))\n    print('   Answer length:', len(sample.answer))\n\"\n2026-06-18 10:21:35,494 - WARNING - OpenAI package not installed - using mock client for smoke tests\nTesting core components...\n1. Loader created successfully\nTraceback (most recent call last):\n  File \"<string>\", line 13, in <module>\n    response = client.chat.completions_create('test', [{'role': 'user', 'content': 'test prompt'}])\n               ^^^^^^^^^^^\nAttributeError: 'MockLLMClient' object has no attribute 'chat'"
+      }
+    ],
+    "is_error": false,
+    "command": "cd /workspace/project && python3 -c \"\nfrom llm_pipeline import MockLLMClient, TrainingDataGenerator, Validator, DocumentLoader\nimport os\n\nprint('Testing core components...')\n\n# Test 1: DocumentLoader with sample\nloader = DocumentLoader('/workspace/source')\nprint('1. Loader created successfully')\n\n# Test 2: Mock LLM client\nclient = MockLLMClient()\nresponse = client.chat.completions_create('test', [{'role': 'user', 'content': 'test prompt'}])\nprint('2. Mock LLM response:', bool(response))\n\n# Test 3: Generator quality\ngen = TrainingDataGenerator(client)\nvalidator = Validator()\n\n# Create test chunk\nchunk = type('Chunk', (), {\n    'chunk_id': 'test_0',\n    'file_path': '/test/file.md',\n    'source_doc': 'TestFile',\n    'start_pos': 0,\n    'end_pos': 1000,\n    'content': '# Legal Document\\n\\nThe law covers fundamental principles of legal theory and constitutional frameworks. This text discusses important concepts in administrative law and judicial review systems.',\n    'headings': ['Legal Document', 'Introduction'],\n    'word_count': 150\n})()\n\nsample = gen.generate_sample(chunk, 'qa_pair')\nprint('3. Generated sample:', sample)\nif sample:\n    validation = validator.validate_sample(sample, chunk)\n    print('   Valid:', not validation.get('rejected'))\n    print('   Question length:', len(sample.question))\n    print('   Answer length:', len(sample.answer))\n\"",
+    "exit_code": 1,
+    "timeout": false,
+    "metadata": {
+      "exit_code": 1,
+      "pid": -1,
+      "username": "openhands",
+      "hostname": "c4318ec095e7",
+      "working_dir": "/workspace/project",
+      "py_interpreter_path": "/usr/local/bin/python",
+      "prefix": "",
+      "suffix": "\n[The command completed with exit code 1.]"
+    },
+    "full_output_save_dir": "/workspace/conversations/0f0322833a3f4344ad9f57c465841016/observations",
+    "kind": "TerminalObservation"
+  },
+  "action_id": "bac59d04-8bb0-4d11-a724-3511a1a91e4d",
+  "kind": "ObservationEvent"
+}

@@ -1,0 +1,34 @@
+{
+  "id": "f88b06bd-3070-4198-8c20-481c2ccacfc6",
+  "timestamp": "2026-06-18T00:37:03.299827",
+  "source": "environment",
+  "tool_name": "terminal",
+  "tool_call_id": "chatcmpl-tool-8a8f2b6bbf5bf8f1",
+  "observation": {
+    "content": [
+      {
+        "cache_prompt": false,
+        "type": "text",
+        "text": "{\"detail\":\"Not Found\"}"
+      }
+    ],
+    "is_error": false,
+    "command": "curl -s -X POST \"$PIPELINE_API_BASE/v1/chat/completions\" -H \"Content-Type: application/json\" -H \"Authorization: Bearer $PIPELINE_API_KEY\" -d '{\"model\": \"gpt-4o\", \"messages\": [{\"role\": \"user\", \"content\": \"Hello\"}]}' 2>&1 | head -20",
+    "exit_code": 0,
+    "timeout": false,
+    "metadata": {
+      "exit_code": 0,
+      "pid": -1,
+      "username": "openhands",
+      "hostname": "d5f228fbdf42",
+      "working_dir": "/workspace/project",
+      "py_interpreter_path": "/usr/local/bin/python",
+      "prefix": "",
+      "suffix": "\n[The command completed with exit code 0.]"
+    },
+    "full_output_save_dir": "/workspace/conversations/8df46ceaec3b44fbb4e9670c7f5a158c/observations",
+    "kind": "TerminalObservation"
+  },
+  "action_id": "3bcbe129-27e3-4208-a746-489535e517de",
+  "kind": "ObservationEvent"
+}

@@ -1,0 +1,25 @@
+{
+  "id": "971f78df-313c-4fb9-b8cf-a8636c4d94c3",
+  "timestamp": "2026-06-18T00:30:58.011835",
+  "source": "environment",
+  "tool_name": "file_editor",
+  "tool_call_id": "chatcmpl-tool-9f7170ec87d59eca",
+  "observation": {
+    "content": [
+      {
+        "cache_prompt": false,
+        "type": "text",
+        "text": "The file /workspace/pipeline/config.py has been edited. Here's the result of running `cat -n` on a snippet of /workspace/pipeline/config.py:\n     6\timport os\n     7\tfrom pathlib import Path\n     8\t\n     9\t# Base directories\n    10\tSOURCE_DIR = Path(os.environ.get(\"SOURCE_DIR\", \"/workspace/source/Law_md\"))\n    11\tOUTPUT_DIR = Path(os.environ.get(\"OUTPUT_DIR\", \"/workspace/output\"))\n    12\tCHECKPOINT_DIR = Path(os.environ.get(\"CHECKPOINT_DIR\", \"/workspace/checkpoints\"))\n    13\tLOG_DIR = Path(os.environ.get(\"LOG_DIR\", \"/workspace/logs\"))\n    14\t\n    15\t\nReview the changes and make sure they are as expected. Edit the file again if necessary."
+      }
+    ],
+    "is_error": false,
+    "command": "str_replace",
+    "path": "/workspace/pipeline/config.py",
+    "prev_exist": true,
+    "old_content": "\"\"\"\nConfiguration file for the Legal Domain Training Data Pipeline.\nAll paths and settings are configurable via environment variables or CLI args.\n\"\"\"\n\nimport os\nfrom pathlib import Path\n\n# Base directories\nSOURCE_DIR = Path(os.environ.get(\"SOURCE_DIR\", \"/workspace/source\"))\nOUTPUT_DIR = Path(os.environ.get(\"OUTPUT_DIR\", \"/workspace/output\"))\nCHECKPOINT_DIR = Path(os.environ.get(\"CHECKPOINT_DIR\", \"/workspace/checkpoints\"))\nLOG_DIR = Path(os.environ.get(\"LOG_DIR\", \"/workspace/logs\"))\n\n# Ensure directories exist\nSOURCE_DIR.mkdir(parents=True, exist_ok=True)\nOUTPUT_DIR.mkdir(parents=True, exist_ok=True)\nCHECKPOINT_DIR.mkdir(parents=True, exist_ok=True)\nLOG_DIR.mkdir(parents=True, exist_ok=True)\n\n# Pipeline settings\nCHUNK_SIZE = 1000  # Characters per chunk (adjust based on content density)\nCHUNK_OVERLAP = 200  # Character overlap between chunks\n\n# Output formats\nOUTPUT_FORMATS = [\"qa_pairs\", \"multiple_choice\", \"concept_explanations\", \"exam_questions\"]\n\n# Validation settings\nMIN_CONTENT_LENGTH = 50  # Minimum characters for generated content\nMIN_KEYWORD_OVERLAP = 2  # Minimum keywords from source that must appear\nMAX_SIMILARITY_THRESHOLD = 0.95  # For deduplication\n\n# API settings (from environment)\nAPI_BASE = os.environ.get(\"PIPELINE_API_BASE\", \"http://localhost:11434/v1\")\nAPI_KEY = os.environ.get(\"PIPELINE_API_KEY\", \"\")\nMODEL_NAME = os.environ.get(\"PIPELINE_MODEL_NAME\", \"llama3\")\n\n# Batch settings\nBATCH_SIZE = 10\nMAX_RETRIES = 3\nRETRY_DELAY = 1  # seconds backoff\n\n# Chunking strategy\nCHUNKING_STRATEGY = \"section\"  # Options: \"section\", \"paragraph\", \"fixed\"\n",
+    "new_content": "\"\"\"\nConfiguration file for the Legal Domain Training Data Pipeline.\nAll paths and settings are configurable via environment variables or CLI args.\n\"\"\"\n\nimport os\nfrom pathlib import Path\n\n# Base directories\nSOURCE_DIR = Path(os.environ.get(\"SOURCE_DIR\", \"/workspace/source/Law_md\"))\nOUTPUT_DIR = Path(os.environ.get(\"OUTPUT_DIR\", \"/workspace/output\"))\nCHECKPOINT_DIR = Path(os.environ.get(\"CHECKPOINT_DIR\", \"/workspace/checkpoints\"))\nLOG_DIR = Path(os.environ.get(\"LOG_DIR\", \"/workspace/logs\"))\n\n# Ensure directories exist\nSOURCE_DIR.mkdir(parents=True, exist_ok=True)\nOUTPUT_DIR.mkdir(parents=True, exist_ok=True)\nCHECKPOINT_DIR.mkdir(parents=True, exist_ok=True)\nLOG_DIR.mkdir(parents=True, exist_ok=True)\n\n# Pipeline settings\nCHUNK_SIZE = 1000  # Characters per chunk (adjust based on content density)\nCHUNK_OVERLAP = 200  # Character overlap between chunks\n\n# Output formats\nOUTPUT_FORMATS = [\"qa_pairs\", \"multiple_choice\", \"concept_explanations\", \"exam_questions\"]\n\n# Validation settings\nMIN_CONTENT_LENGTH = 50  # Minimum characters for generated content\nMIN_KEYWORD_OVERLAP = 2  # Minimum keywords from source that must appear\nMAX_SIMILARITY_THRESHOLD = 0.95  # For deduplication\n\n# API settings (from environment)\nAPI_BASE = os.environ.get(\"PIPELINE_API_BASE\", \"http://localhost:11434/v1\")\nAPI_KEY = os.environ.get(\"PIPELINE_API_KEY\", \"\")\nMODEL_NAME = os.environ.get(\"PIPELINE_MODEL_NAME\", \"llama3\")\n\n# Batch settings\nBATCH_SIZE = 10\nMAX_RETRIES = 3\nRETRY_DELAY = 1  # seconds backoff\n\n# Chunking strategy\nCHUNKING_STRATEGY = \"section\"  # Options: \"section\", \"paragraph\", \"fixed\"\n",
+    "kind": "FileEditorObservation"
+  },
+  "action_id": "db8c2f41-ab8a-4226-af35-da04b15fb6b6",
+  "kind": "ObservationEvent"
+}

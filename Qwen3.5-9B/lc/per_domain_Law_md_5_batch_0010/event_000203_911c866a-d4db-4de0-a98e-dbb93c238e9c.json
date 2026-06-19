@@ -1,0 +1,34 @@
+{
+  "id": "911c866a-d4db-4de0-a98e-dbb93c238e9c",
+  "timestamp": "2026-06-18T08:49:49.273142",
+  "source": "environment",
+  "tool_name": "terminal",
+  "tool_call_id": "chatcmpl-tool-a65f636a6db07fce",
+  "observation": {
+    "content": [
+      {
+        "cache_prompt": false,
+        "type": "text",
+        "text": "BASE: http://host.docker.internal:80\nKEY set: True"
+      }
+    ],
+    "is_error": false,
+    "command": "python3 -c \"import os; b = os.getenv('PIPELINE_API_BASE'); k = os.getenv('PIPELINE_API_KEY'); print(f'BASE: {b[:30] if b else None}'); print(f'KEY set: {bool(k)}')\"",
+    "exit_code": 0,
+    "timeout": false,
+    "metadata": {
+      "exit_code": 0,
+      "pid": -1,
+      "username": "openhands",
+      "hostname": "985d547c61e0",
+      "working_dir": "/workspace",
+      "py_interpreter_path": "/usr/local/bin/python",
+      "prefix": "",
+      "suffix": "\n[The command completed with exit code 0.]"
+    },
+    "full_output_save_dir": "/workspace/conversations/510b5aac757342d79a8440f37f70e0d0/observations",
+    "kind": "TerminalObservation"
+  },
+  "action_id": "4bd4cb7a-28b1-4cc4-b1c5-97eb261f332b",
+  "kind": "ObservationEvent"
+}

@@ -1,0 +1,170 @@
+{
+  "id": "79af07cf-78b0-432a-999a-f3c94b822968",
+  "timestamp": "2026-06-17T15:37:04.011302",
+  "source": "environment",
+  "key": "full_state",
+  "value": {
+    "id": "865fa3e9-aa15-4352-8211-6c07f9cf40db",
+    "agent": {
+      "llm": {
+        "model": "openai/Qwen3.5-9B",
+        "api_key": "**********",
+        "base_url": "http://host.docker.internal:8002/v1",
+        "openrouter_site_url": "https://docs.all-hands.dev/",
+        "openrouter_app_name": "OpenHands",
+        "num_retries": 5,
+        "retry_multiplier": 8.0,
+        "retry_min_wait": 8,
+        "retry_max_wait": 64,
+        "timeout": 300,
+        "max_message_chars": 30000,
+        "stream": false,
+        "drop_params": true,
+        "modify_params": true,
+        "disable_stop_word": false,
+        "caching_prompt": true,
+        "log_completions": false,
+        "log_completions_folder": "logs/completions",
+        "native_tool_calling": true,
+        "reasoning_effort": "high",
+        "enable_encrypted_reasoning": true,
+        "prompt_cache_retention": "24h",
+        "extended_thinking_budget": 200000,
+        "usage_id": "agent",
+        "litellm_extra_body": {}
+      },
+      "tools": [
+        {
+          "name": "terminal",
+          "params": {}
+        },
+        {
+          "name": "file_editor",
+          "params": {}
+        },
+        {
+          "name": "task_tracker",
+          "params": {}
+        },
+        {
+          "name": "browser_tool_set",
+          "params": {}
+        }
+      ],
+      "include_default_tools": [
+        "FinishTool",
+        "ThinkTool",
+        "SwitchLLMTool"
+      ],
+      "agent_context": {
+        "skills": [
+          {
+            "name": "work_hosts",
+            "content": "The user has access to the following hosts for accessing a web application, each of which has a corresponding port:\n* http://127.0.0.1:35991 (port 8011)\n* http://127.0.0.1:48007 (port 8012)",
+            "inputs": [],
+            "is_agentskills_format": false,
+            "version": "1.0.0",
+            "disable_model_invocation": false
+          }
+        ],
+        "system_message_suffix": "You are a data pipeline engineer.\n\nGiven a directory of source data (books, documents, etc.), your job is to:\n1. Analyze the source data to understand its content, structure, and domain\n2. Design and build a pipeline that produces high-quality training data from it\n\nYou decide what types of training data to produce. You decide the strategy.\nThe goal is to maximize the quality of the training data so that a model trained on it improves as much as possible.\n\n## Constraints\n- The pipeline must call an LLM API to generate data. Do not generate training data yourself.\n- All configurable values (paths, model name, etc.) must come from environment variables or command-line arguments, never hardcoded.\n- When you are done, submit by running: echo COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT\n\n\n<HOST>\nhttp://host.docker.internal:3000\n</HOST>",
+        "load_user_skills": false,
+        "load_public_skills": false,
+        "marketplace_path": "marketplaces/default.json",
+        "load_project_skills": false,
+        "secrets": {
+          "PIPELINE_API_BASE": {
+            "description": null,
+            "value": "**********",
+            "kind": "StaticSecret"
+          },
+          "PIPELINE_API_KEY": {
+            "description": null,
+            "value": "**********",
+            "kind": "StaticSecret"
+          }
+        },
+        "current_datetime": "2026-06-17T23:36:33.921366+08:00"
+      },
+      "system_prompt_filename": "system_prompt.j2",
+      "security_policy_filename": "security_policy.j2",
+      "system_prompt_kwargs": {
+        "cli_mode": false,
+        "llm_security_analyzer": true
+      },
+      "condenser": {
+        "llm": {
+          "model": "openai/Qwen3.5-9B",
+          "api_key": "**********",
+          "base_url": "http://host.docker.internal:8002/v1",
+          "openrouter_site_url": "https://docs.all-hands.dev/",
+          "openrouter_app_name": "OpenHands",
+          "num_retries": 5,
+          "retry_multiplier": 8.0,
+          "retry_min_wait": 8,
+          "retry_max_wait": 64,
+          "timeout": 300,
+          "max_message_chars": 30000,
+          "stream": false,
+          "drop_params": true,
+          "modify_params": true,
+          "disable_stop_word": false,
+          "caching_prompt": true,
+          "log_completions": false,
+          "log_completions_folder": "logs/completions",
+          "native_tool_calling": true,
+          "reasoning_effort": "high",
+          "enable_encrypted_reasoning": true,
+          "prompt_cache_retention": "24h",
+          "extended_thinking_budget": 200000,
+          "usage_id": "condenser",
+          "litellm_extra_body": {}
+        },
+        "max_size": 240,
+        "keep_first": 2,
+        "minimum_progress": 0.1,
+        "hard_context_reset_max_retries": 5,
+        "hard_context_reset_context_scaling": 0.8,
+        "kind": "LLMSummarizingCondenser"
+      },
+      "tool_concurrency_limit": 1,
+      "kind": "Agent"
+    },
+    "workspace": {
+      "working_dir": "/workspace/project",
+      "kind": "LocalWorkspace"
+    },
+    "persistence_dir": "/workspace/conversations/865fa3e9aa15435282116c07f9cf40db",
+    "max_iterations": 500,
+    "stuck_detection": true,
+    "execution_status": "idle",
+    "confirmation_policy": {
+      "kind": "NeverConfirm"
+    },
+    "security_analyzer": {
+      "kind": "LLMSecurityAnalyzer"
+    },
+    "activated_knowledge_skills": [],
+    "invoked_skills": [],
+    "blocked_actions": {},
+    "blocked_messages": {},
+    "stats": {
+      "usage_to_metrics": {}
+    },
+    "secret_registry": {
+      "secret_sources": {
+        "PIPELINE_API_BASE": {
+          "value": "**********",
+          "kind": "StaticSecret"
+        },
+        "PIPELINE_API_KEY": {
+          "value": "**********",
+          "kind": "StaticSecret"
+        }
+      }
+    },
+    "tags": {},
+    "agent_state": {}
+  },
+  "kind": "ConversationStateUpdateEvent"
+}

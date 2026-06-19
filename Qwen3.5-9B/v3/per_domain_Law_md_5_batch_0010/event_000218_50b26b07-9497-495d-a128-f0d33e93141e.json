@@ -1,0 +1,34 @@
+{
+  "id": "50b26b07-9497-495d-a128-f0d33e93141e",
+  "timestamp": "2026-06-18T08:21:57.942696",
+  "source": "environment",
+  "tool_name": "terminal",
+  "tool_call_id": "chatcmpl-tool-a1eb682261c50b0a",
+  "observation": {
+    "content": [
+      {
+        "cache_prompt": false,
+        "type": "text",
+        "text": "File: '<secret-hidden>.py'"
+      }
+    ],
+    "is_error": false,
+    "command": "python3 << PYEOF\nimport os\nfiles = os.listdir('/workspace/project')\nfor f in files:\n    if f.endswith('.py'):\n        print('File:', repr(f))\nPYEOF",
+    "exit_code": 0,
+    "timeout": false,
+    "metadata": {
+      "exit_code": 0,
+      "pid": -1,
+      "username": "openhands",
+      "hostname": "ec4fa090e89d",
+      "working_dir": "/workspace/project",
+      "py_interpreter_path": "/usr/local/bin/python",
+      "prefix": "",
+      "suffix": "\n[The command completed with exit code 0.]"
+    },
+    "full_output_save_dir": "/workspace/conversations/0df9ad71294f49518266cb709ea010fe/observations",
+    "kind": "TerminalObservation"
+  },
+  "action_id": "473ef6a6-4a81-4f5e-92e0-57dd14d149d9",
+  "kind": "ObservationEvent"
+}

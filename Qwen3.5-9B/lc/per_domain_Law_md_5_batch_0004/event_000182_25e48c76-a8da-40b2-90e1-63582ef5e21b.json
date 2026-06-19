@@ -1,0 +1,34 @@
+{
+  "id": "25e48c76-a8da-40b2-90e1-63582ef5e21b",
+  "timestamp": "2026-06-17T23:58:46.271276",
+  "source": "environment",
+  "tool_name": "terminal",
+  "tool_call_id": "chatcmpl-tool-aa6f707f7b6fe964",
+  "observation": {
+    "content": [
+      {
+        "cache_prompt": false,
+        "type": "text",
+        "text": ""
+      }
+    ],
+    "is_error": false,
+    "command": "timeout 10 bash -c 'curl -s -X POST \"http://127.0.0.1:46858\" -H \"Content-Type: application/json\" -d \"{\\\"tool_call_id\\\": \\\"1\\\",\\\"message\\\": \\\"test\\\"}\" 2>&1'",
+    "exit_code": 7,
+    "timeout": false,
+    "metadata": {
+      "exit_code": 7,
+      "pid": -1,
+      "username": "openhands",
+      "hostname": "b92bfdddb89b",
+      "working_dir": "/workspace",
+      "py_interpreter_path": "/usr/local/bin/python",
+      "prefix": "",
+      "suffix": "\n[The command completed with exit code 7.]"
+    },
+    "full_output_save_dir": null,
+    "kind": "TerminalObservation"
+  },
+  "action_id": "f2a1916f-94ca-488b-9fd2-4a417a9a6761",
+  "kind": "ObservationEvent"
+}

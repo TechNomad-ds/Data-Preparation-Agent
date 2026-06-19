@@ -1,0 +1,34 @@
+{
+  "id": "dc144351-1b17-4c96-8f1e-334a82a034e1",
+  "timestamp": "2026-06-18T10:29:18.319952",
+  "source": "environment",
+  "tool_name": "terminal",
+  "tool_call_id": "chatcmpl-tool-b40203cf30b9a1a1",
+  "observation": {
+    "content": [
+      {
+        "cache_prompt": false,
+        "type": "text",
+        "text": "HTTP/1.1 404 Not Found\ndate: Thu, 18 Jun 2026 10:29:17 GMT\nserver: uvicorn\ncontent-length: 22\ncontent-type: application/json"
+      }
+    ],
+    "is_error": false,
+    "command": "curl -s -I -H \"Authorization: Bearer $PIPELINE_API_KEY\" \"$PIPELINE_API_BASE/api\" 2>/dev/null | head -10",
+    "exit_code": 0,
+    "timeout": false,
+    "metadata": {
+      "exit_code": 0,
+      "pid": -1,
+      "username": "openhands",
+      "hostname": "721da2679cd8",
+      "working_dir": "/workspace/project",
+      "py_interpreter_path": "/usr/local/bin/python",
+      "prefix": "",
+      "suffix": "\n[The command completed with exit code 0.]"
+    },
+    "full_output_save_dir": "/workspace/conversations/01fe580a5dfc4f2bb41f825d121f9be6/observations",
+    "kind": "TerminalObservation"
+  },
+  "action_id": "319131a2-c650-44fc-b7e7-90c427adc598",
+  "kind": "ObservationEvent"
+}

@@ -1,0 +1,34 @@
+{
+  "id": "8a3dd6ed-8c72-4727-b2ba-54f0b82963a5",
+  "timestamp": "2026-06-17T13:57:23.921740",
+  "source": "environment",
+  "tool_name": "terminal",
+  "tool_call_id": "chatcmpl-tool-abb5dfd6a1efcbcc",
+  "observation": {
+    "content": [
+      {
+        "cache_prompt": false,
+        "type": "text",
+        "text": "============================================================\nLegal Training Data Generation Pipeline\n============================================================\nMode: MOCK (using mock LLM)\nSource directory: /workspace/source\nOutput directory: /workspace/test_output\nNumber of questions per chunk: 2\nOutput type: qna\n------------------------------------------------------------\n\nRunning smoke test...\nSmoke test PASSED - API connection OK\n\nParsing source files...\nFound 4277 chunks\n\nGenerating 2 questions per chunk...\nGenerated 8554 training samples\n\nValidating samples...\nValid samples: 7\nInvalid samples: 3\n\nInvalid reasons by sample prefix:\n  [The material provide]...: 1 samples\n  [Key concepts include]...: 1 samples\n  [Contract law forms t]...: 1 samples\n\nSaving 7 valid samples to JSONL...\nSaved training_data.jsonl (7 samples)\n\nCoverage: 4277/4277 (100.0%)\n\n============================================================\nPipeline complete!\n============================================================"
+      }
+    ],
+    "is_error": false,
+    "command": "python3 /workspace/pipeline/llm_pipeline.py --source-dir /workspace/source --output-dir /workspace/test_output --mock --num-questions 2 2>&1 | head -60",
+    "exit_code": 0,
+    "timeout": false,
+    "metadata": {
+      "exit_code": 0,
+      "pid": -1,
+      "username": "openhands",
+      "hostname": "8add7672cc09",
+      "working_dir": "/workspace",
+      "py_interpreter_path": "/usr/local/bin/python",
+      "prefix": "",
+      "suffix": "\n[The command completed with exit code 0.]"
+    },
+    "full_output_save_dir": "/workspace/conversations/04136259866e47f0924c71d64437ea7f/observations",
+    "kind": "TerminalObservation"
+  },
+  "action_id": "d77c5c42-2b70-49d9-9969-ceaf5f7275c0",
+  "kind": "ObservationEvent"
+}

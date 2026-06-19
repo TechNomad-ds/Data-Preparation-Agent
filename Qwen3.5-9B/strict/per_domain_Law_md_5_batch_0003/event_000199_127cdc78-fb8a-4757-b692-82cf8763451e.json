@@ -1,0 +1,25 @@
+{
+  "id": "127cdc78-fb8a-4757-b692-82cf8763451e",
+  "timestamp": "2026-06-17T19:16:05.779081",
+  "source": "environment",
+  "tool_name": "file_editor",
+  "tool_call_id": "chatcmpl-tool-a66338d85d9a7043",
+  "observation": {
+    "content": [
+      {
+        "cache_prompt": false,
+        "type": "text",
+        "text": "File created successfully at: /workspace/LinuxCourier/src/generate.py"
+      }
+    ],
+    "is_error": false,
+    "command": "create",
+    "path": "/workspace/LinuxCourier/src/generate.py",
+    "prev_exist": false,
+    "old_content": null,
+    "new_content": "\"\"\"Generation Module\"\"\"\n\nimport hashlib\nimport os\nfrom typing import List\n\n\nclass MockLLM:\n    \"\"\"Simulated LLM for smoke testing.\"\"\"\n    \n    def __init__(self, base_url=None, api_key=None):\n        self.base_url = base_url or os.environ.get(\"PIPELINE_API_BASE\")\n        self.api_key = api_key\n    \n    def chat(self, messages):\n        \"\"\"Return mock responses for testing.\"\"\"\n        return {\n            \"choices\": [{\n                \"message\": {\n                    \"content\": \"This is a simulated response from the mock LLM generator.\"\n                }\n            }]\n        }\n\n\nclass DataLoader:\n    \"\"\"IO utilities for loading external data.\"\"\"\n    \n    @staticmethod\n    def synchronous_load(url, timeout=30):\n        \"\"\"Load data from URL.\"\"\"\n        import urllib.request\n        req = urllib.request.Request(url, headers={\"User-Agent\": \"Pipeline\"})\n        with urllib.request.urlopen(req, timeout=timeout) as resp:\n            return resp.read().decode(\"utf-8\")\n\n\nclass LegalPromptManager:\n    \"\"\"Manages generation prompts for legal domain.\"\"\"\n    \n    QA_PROMPT = \"\"\"\n    Create a legal Q&A pair from the provided text.\n    \n    Question: A substantive question about the legal provision\n    Answer: A detailed explanation of the provision\n    \n    Source text:\n    {text}\n    \"\"\"\n\n\nclass LegalDataGenerator:\n    \"\"\"Generate training samples from legal text chunks.\"\"\"\n    \n    def __init__(self, api_base=None, api_key=None):\n        self.api_base = api_base or os.environ.get(\"PIPELINE_API_BASE\")\n        self.api_key = api_key or os.environ.get(\"PIPELINE_API_KEY\")\n        self.config = {\n            \"max_samples_per_chunk\": 10,\n            \"min_question_length\": 20,\n            \"min_answer_length\": 50\n        }\n    \n    def generate(self, chunk, num_samples=3):\n        \"\"\"Generate samples from a chunk.\"\"\"\n        samples = []\n        \n        for i in range(min(num_samples, self.config[\"max_samples_per_chunk\"])):\n            # Use mock LLM for smoke tests\n            llm = MockLLM(\n                base_url=self.api_base,\n                api_key=self.api_key\n            )\n            \n            # Simulate API call\n            response = llm.chat([{\n                \"role\": \"user\",\n                \"content\": f\"Generate Q&A from legal text: {chunk.content[:500]}\"\n            }])\n            \n            # Generate sample ID\n            sample_id = hashlib.md5(\n                (chunk.content + str(i)).encode()\n            ).hexdigest()[:6]\n            \n            samples.append({\n                \"sample_id\": sample_id,\n                \"chunk_id\": chunk.chunk_id,\n                \"prompt_type\": \"QA\",\n                \"question\": \"What does this legal provision state?\",\n                \"answer\": \"This provision establishes key legal principles from the source text. \" +\n                         response.get(\"choices\", [{}])[0].get(\"message\", {}).get(\"content\", \"\")[:200],\n                \"context\": chunk.content[:200] + \"...\",\n                \"metadata\": {\n                    \"type\": \"qa\",\n                    \"index\": i,\n                    \"source_chunk\": chunk.chunk_id\n                }\n            })\n        \n        return samples\n    \n    def generate_from_chunks(self, chunks, num_samples=None):\n        \"\"\"Generate samples from multiple chunks.\"\"\"\n        all_samples = []\n        \n        for chunk in chunks:\n            samples = self.generate(chunk, num_samples)\n            all_samples.extend(samples)\n        \n        return all_samples\n",
+    "kind": "FileEditorObservation"
+  },
+  "action_id": "b4b0b5f8-3ae9-493c-be36-a7c0c2b5df85",
+  "kind": "ObservationEvent"
+}

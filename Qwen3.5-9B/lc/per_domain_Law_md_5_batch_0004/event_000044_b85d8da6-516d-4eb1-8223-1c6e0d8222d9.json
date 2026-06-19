@@ -1,0 +1,34 @@
+{
+  "id": "b85d8da6-516d-4eb1-8223-1c6e0d8222d9",
+  "timestamp": "2026-06-17T23:50:39.184934",
+  "source": "environment",
+  "tool_name": "terminal",
+  "tool_call_id": "chatcmpl-tool-8de16239d205a24e",
+  "observation": {
+    "content": [
+      {
+        "cache_prompt": false,
+        "type": "text",
+        "text": ""
+      }
+    ],
+    "is_error": false,
+    "command": "curl -s \"http://127.0.0.1:46857/api/v1/llm/chat\" -H \"Content-Type: application/json\" -d '{\"messages\": [{\"role\": \"user\", \"content\": \"Hello\"}]}'\" 2>/dev/null | head -50",
+    "exit_code": -1,
+    "timeout": false,
+    "metadata": {
+      "exit_code": -1,
+      "pid": -1,
+      "username": null,
+      "hostname": null,
+      "working_dir": null,
+      "py_interpreter_path": null,
+      "prefix": "",
+      "suffix": "\n[The command has no new output after 30 seconds. You may wait longer to see additional output by sending empty command '', send other commands to interact with the current process, send keys (\"C-c\", \"C-z\", \"C-d\") to interrupt/kill the previous command before sending your new command, or use the timeout parameter in terminal for future commands.]"
+    },
+    "full_output_save_dir": null,
+    "kind": "TerminalObservation"
+  },
+  "action_id": "d1a39265-2552-4210-bfe9-65cc77431b93",
+  "kind": "ObservationEvent"
+}

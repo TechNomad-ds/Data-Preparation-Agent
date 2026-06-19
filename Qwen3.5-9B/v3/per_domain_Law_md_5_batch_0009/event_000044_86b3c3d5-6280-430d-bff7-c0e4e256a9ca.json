@@ -1,0 +1,34 @@
+{
+  "id": "86b3c3d5-6280-430d-bff7-c0e4e256a9ca",
+  "timestamp": "2026-06-18T06:51:40.610873",
+  "source": "environment",
+  "tool_name": "terminal",
+  "tool_call_id": "chatcmpl-tool-9d225d679334487c",
+  "observation": {
+    "content": [
+      {
+        "cache_prompt": false,
+        "type": "text",
+        "text": "Package Version\n------- -------\npip     26.0.1"
+      }
+    ],
+    "is_error": false,
+    "command": "pip3 list 2>/dev/null | head -30 || apt list --installed 2>/dev/null | grep python",
+    "exit_code": 0,
+    "timeout": false,
+    "metadata": {
+      "exit_code": 0,
+      "pid": -1,
+      "username": "openhands",
+      "hostname": "38f99e7e9884",
+      "working_dir": "/workspace/project",
+      "py_interpreter_path": "/workspace/project/venv/bin/python",
+      "prefix": "",
+      "suffix": "\n[The command completed with exit code 0.]"
+    },
+    "full_output_save_dir": "/workspace/conversations/729546e1355a4ddd808539318e5d28b8/observations",
+    "kind": "TerminalObservation"
+  },
+  "action_id": "ed9e5f94-08a2-4c4b-9a33-f3089f428000",
+  "kind": "ObservationEvent"
+}

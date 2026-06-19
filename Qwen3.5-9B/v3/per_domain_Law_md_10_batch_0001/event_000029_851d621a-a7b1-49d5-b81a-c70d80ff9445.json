@@ -1,0 +1,34 @@
+{
+  "id": "851d621a-a7b1-49d5-b81a-c70d80ff9445",
+  "timestamp": "2026-06-18T10:29:22.135032",
+  "source": "environment",
+  "tool_name": "terminal",
+  "tool_call_id": "chatcmpl-tool-86e44c02488b42eb",
+  "observation": {
+    "content": [
+      {
+        "cache_prompt": false,
+        "type": "text",
+        "text": "{\"detail\":\"Not Found\"}"
+      }
+    ],
+    "is_error": false,
+    "command": "curl -s -H \"Authorization: Bearer $PIPELINE_API_KEY\" \"$PIPELINE_API_BASE/\" 2>/dev/null | head -50",
+    "exit_code": 0,
+    "timeout": false,
+    "metadata": {
+      "exit_code": 0,
+      "pid": -1,
+      "username": "openhands",
+      "hostname": "721da2679cd8",
+      "working_dir": "/workspace/project",
+      "py_interpreter_path": "/usr/local/bin/python",
+      "prefix": "",
+      "suffix": "\n[The command completed with exit code 0.]"
+    },
+    "full_output_save_dir": "/workspace/conversations/01fe580a5dfc4f2bb41f825d121f9be6/observations",
+    "kind": "TerminalObservation"
+  },
+  "action_id": "d76d9a9e-26ef-45d6-b8d8-fff6eee820b3",
+  "kind": "ObservationEvent"
+}

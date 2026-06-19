@@ -1,0 +1,36 @@
+{
+  "id": "9c770d30-97c5-47e8-9b1e-619bf5593a82",
+  "timestamp": "2026-06-18T08:50:10.206369",
+  "source": "agent",
+  "thought": [
+    {
+      "cache_prompt": false,
+      "type": "text",
+      "text": "Since curl returns empty, let me try with verbose mode to see the actual response status and headers.\n</think>\n\n"
+    }
+  ],
+  "reasoning_content": null,
+  "thinking_blocks": [],
+  "responses_reasoning_item": null,
+  "action": {
+    "command": "curl -v -X POST http://host.docker.internal:80/api/v1/process/text -H \"Content-Type: application/json\" -H \"Authorization: Bearer $PIPELINE_API_KEY\" -d '{\"test\": true}' 2>&1 | head -50",
+    "is_input": false,
+    "timeout": null,
+    "reset": false,
+    "kind": "TerminalAction"
+  },
+  "tool_name": "terminal",
+  "tool_call_id": "chatcmpl-tool-b567bad6da458352",
+  "tool_call": {
+    "id": "chatcmpl-tool-b567bad6da458352",
+    "responses_item_id": null,
+    "name": "terminal",
+    "arguments": "{\"command\": \"curl -v -X POST http://host.docker.internal:80/api/v1/process/text -H \\\"Content-Type: application/json\\\" -H \\\"Authorization: Bearer $PIPELINE_API_KEY\\\" -d '{\\\"test\\\": true}' 2>&1 | head -50\", \"summary\": \"Try with verbose\"}",
+    "origin": "completion"
+  },
+  "llm_response_id": "chatcmpl-ba54c8b286d11a8d",
+  "security_risk": "UNKNOWN",
+  "critic_result": null,
+  "summary": "Try with verbose",
+  "kind": "ActionEvent"
+}

@@ -1,0 +1,34 @@
+{
+  "id": "5be01cd6-52e2-4eb6-8d23-5a6983e503bb",
+  "timestamp": "2026-06-17T16:44:06.224556",
+  "source": "environment",
+  "tool_name": "terminal",
+  "tool_call_id": "chatcmpl-tool-aca4b3fbb3844ddc",
+  "observation": {
+    "content": [
+      {
+        "cache_prompt": false,
+        "type": "text",
+        "text": "<!DOCTYPE html>\n    <html>\n    <head>\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n    <link type=\"text/css\" rel=\"stylesheet\" href=\"https://cdn.jsdelivr.net/npm/swagger-ui-dist@5/swagger-ui.css\">\n    <link rel=\"shortcut icon\" href=\"https://fastapi.tiangolo.com/img/favicon.png\">\n    <title>OpenHands - Swagger UI</title>\n    </head>\n    <body>\n    <div id=\"swagger-ui\">\n    </div>\n    <script src=\"https://cdn.jsdelivr.net/npm/swagger-ui-dist@5/swagger-ui-bundle.js\"></script>\n    <!-- `SwaggerUIBundle` is now available on the page -->\n    <script>\n    const ui = SwaggerUIBundle({\n        url: '/openapi.json',\n    \"dom_id\": \"#swagger-ui\",\n\"layout\": \"BaseLayout\",\n\"deepLinking\": true,\n\"showExtensions\": true,\n\"showCommonExtensions\": true,\noauth2RedirectUrl: window.location.origin + '/docs/oauth2-redirect',\n    presets: [\n        SwaggerUIBundle.presets.apis,\n        SwaggerUIBundle.SwaggerUIStandalonePreset\n        ],\n    })\n    </script>\n    </body>\n    </html>"
+      }
+    ],
+    "is_error": false,
+    "command": "source /home/openhands/.local/share/virtualenvs/project-hC5YAltx/bin/activate && curl -s http://host.docker.internal:3000/docs 2>&1 | head -50",
+    "exit_code": 0,
+    "timeout": false,
+    "metadata": {
+      "exit_code": 0,
+      "pid": 1771,
+      "username": "openhands",
+      "hostname": "0cf355e250db",
+      "working_dir": "/workspace/project",
+      "py_interpreter_path": "/home/openhands/.local/share/virtualenvs/project-hC5YAltx/bin/python",
+      "prefix": "",
+      "suffix": "\n[The command completed with exit code 0.]"
+    },
+    "full_output_save_dir": "/workspace/conversations/865fa3e9aa15435282116c07f9cf40db/observations",
+    "kind": "TerminalObservation"
+  },
+  "action_id": "3d4af412-26ae-4d42-8e6c-1c6c34eba3b7",
+  "kind": "ObservationEvent"
+}

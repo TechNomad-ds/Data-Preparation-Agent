@@ -1,0 +1,34 @@
+{
+  "id": "c5acb865-0864-49b5-b155-8ef0811e0625",
+  "timestamp": "2026-06-18T05:01:49.064868",
+  "source": "environment",
+  "tool_name": "terminal",
+  "tool_call_id": "chatcmpl-tool-aad496dbd702db7c",
+  "observation": {
+    "content": [
+      {
+        "cache_prompt": false,
+        "type": "text",
+        "text": "usage: generate_training_data.py [-h] -s SOURCE_DIR -o OUTPUT_DIR --api-base API_BASE -a API_KEY [--models {all,mcq,qa,definitions,true_false}] [--batch-size BATCH_SIZE] [--verbose] [--quiet]\n\nLegal Text Training Data Pipeline\n\noptions:\n  -h, --help            show this help message and exit\n  -s, --source-dir SOURCE_DIR\n                        Source directory containing legal text files (default: /workspace/source)\n  -o, --output-dir OUTPUT_DIR\n                        Output directory for generated training data (default: ./output)\n  --api-base API_BASE   Base URL of the LLM API endpoint\n  -a, --api-key API_KEY\n                        API key for the LLM service\n  --models {all,mcq,qa,definitions,true_false}\n                        Dataset types to generate (default: all)\n  --batch-size BATCH_SIZE\n                        Maximum characters to process per LLM call (default: 5000)\n  --verbose             Enable verbose output\n  --quiet               Suppress progress output\n\nExample usage:\n  python generate_training_data.py -s /workspace/source -o ./output --api-base http://host.docker.internal:3000 -a PIPELINE_API_KEY"
+      }
+    ],
+    "is_error": false,
+    "command": "cd /workspace && python generate_training_data.py --help",
+    "exit_code": 0,
+    "timeout": false,
+    "metadata": {
+      "exit_code": 0,
+      "pid": -1,
+      "username": "openhands",
+      "hostname": "b732c288104f",
+      "working_dir": "/workspace",
+      "py_interpreter_path": "/usr/local/bin/python",
+      "prefix": "",
+      "suffix": "\n[The command completed with exit code 0.]"
+    },
+    "full_output_save_dir": "/workspace/conversations/cecabd4f4c484d60b4ad97219eee59b2/observations",
+    "kind": "TerminalObservation"
+  },
+  "action_id": "fdcbce81-29cd-4afb-ac23-54048020bfb5",
+  "kind": "ObservationEvent"
+}

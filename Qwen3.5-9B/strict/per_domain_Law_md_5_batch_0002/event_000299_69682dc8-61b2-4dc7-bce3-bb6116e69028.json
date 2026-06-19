@@ -1,0 +1,34 @@
+{
+  "id": "69682dc8-61b2-4dc7-bce3-bb6116e69028",
+  "timestamp": "2026-06-17T18:30:58.113142",
+  "source": "environment",
+  "tool_name": "terminal",
+  "tool_call_id": "chatcmpl-tool-b48d3a7f039f555b",
+  "observation": {
+    "content": [
+      {
+        "cache_prompt": false,
+        "type": "text",
+        "text": "============================================================\nLEGAL TRAINING DATA PIPELINE - SMOKE TESTS\n============================================================\nTesting MockLLMClient...\n  - Call count: 1\n  - Response type: dict\n  \u2713 MockLLMClient tests passed\n\nTesting LegalChunker...\n  - Created 1 chunks\n  \u2713 LegalChunker tests passed\n\nTesting QualityValidator...\nConfig file not found: config/<secret-hidden>_config.json\nUsing default configuration.\n  Config keys: ['validation', 'generative']\n  Valid sample: is_valid=False\n  Placeholder sample: is_valid=False, errors=[]\n  \u2713 QualityValidator tests passed\n\nTesting SampleDeduplicator...\n  Deduplicated 2 to 1\n  \u2713 SampleDeduplicator tests passed\n\nTesting DataGenerator...\n  - Generated 5 samples\n  \u2713 DataGenerator tests passed\n\nTesting End-to-End Pipeline...\nPipeline completed successfully!\n  Source files processed: 1\n  Total chunks: 1\n  Chunks processed: 1\n  Samples generated: 5\n  Samples validated: 3\n  Valid samples: 0\n  Valid rate: 0.00%\n  - Files processed: 1\n  - Samples generated: 5\n  - Valid samples: 0\n  - Output file: 824 bytes\n  \u2713 End-to-End test passed\n\n============================================================\nSMOKE TESTS COMPLETE: 6/6 passed\n============================================================\n\n[\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588] 100% passed\n\n\u2713 All smoke tests passed! Pipeline is ready for production use."
+      }
+    ],
+    "is_error": false,
+    "command": "cd /workspace/pipeline/legal_training_data_pipeline && python3 smoke_test.py 2>&1",
+    "exit_code": 0,
+    "timeout": false,
+    "metadata": {
+      "exit_code": 0,
+      "pid": -1,
+      "username": "openhands",
+      "hostname": "6201b545eb2c",
+      "working_dir": "/workspace/pipeline/legal_training_data_pipeline",
+      "py_interpreter_path": "/usr/local/bin/python",
+      "prefix": "",
+      "suffix": "\n[The command completed with exit code 0.]"
+    },
+    "full_output_save_dir": "/workspace/conversations/ddc1d33723224f3ab00b7b1e4f93e9ba/observations",
+    "kind": "TerminalObservation"
+  },
+  "action_id": "5ac540c4-5c8a-4dd7-add5-cc0f7705d445",
+  "kind": "ObservationEvent"
+}

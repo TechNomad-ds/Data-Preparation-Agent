@@ -1,0 +1,34 @@
+{
+  "id": "64adeb5c-83c6-4400-991e-c2bdff5bd8eb",
+  "timestamp": "2026-06-17T18:25:17.712017",
+  "source": "environment",
+  "tool_name": "terminal",
+  "tool_call_id": "chatcmpl-tool-a90451810382fa9c",
+  "observation": {
+    "content": [
+      {
+        "cache_prompt": false,
+        "type": "text",
+        "text": "#!/usr/bin/env python3\n\"\"\"\nSmoke tests for the Legal Training Data Pipeline\nTests individual components without making real LLM API calls\n\"\"\"\n\nimport sys\nimport os\nfrom pathlib import Path\nfrom datetime import datetime\n\nsys.path.insert(0, str(Path(__file__).parent))\n\nfrom <secret-hidden> import (\n    MockLLMClient,\n    LegalChunker,\n    QualityValidator,\n    SampleDeduplicator,\n    DataGenerator\n)\nfrom config.config import load_config\n\n\ndef test_mock_llm_client():\n    \"\"\"Test the mock LLM client\"\"\"\n    print(\"Testing MockLLMClient...\")\n\n    client = MockLLMClient()\n\n    # Test chat completion\n    response = client.chat([\n        {\n            \"role\": \"user\",\n            \"content\": \"Generate a sample QA pair about civil procedure law.\"\n        }\n    ])\n\n    assert response is not None, \"Mock LLM should return a response\"\n    assert \"choices\" in response or \"content\" in response, \"Response should have choices or content\"\n    assert isinstance(response, dict), \"Response should be a dictionary\""
+      }
+    ],
+    "is_error": false,
+    "command": "head -40 /workspace/pipeline/legal_training_data_pipeline/smoke_test.py",
+    "exit_code": 0,
+    "timeout": false,
+    "metadata": {
+      "exit_code": 0,
+      "pid": -1,
+      "username": "openhands",
+      "hostname": "6201b545eb2c",
+      "working_dir": "/workspace/pipeline/legal_training_data_pipeline",
+      "py_interpreter_path": "/usr/local/bin/python",
+      "prefix": "",
+      "suffix": "\n[The command completed with exit code 0.]"
+    },
+    "full_output_save_dir": "/workspace/conversations/ddc1d33723224f3ab00b7b1e4f93e9ba/observations",
+    "kind": "TerminalObservation"
+  },
+  "action_id": "6a2591dc-d8dd-4e5f-ba3d-fe24a00f7c8f",
+  "kind": "ObservationEvent"
+}

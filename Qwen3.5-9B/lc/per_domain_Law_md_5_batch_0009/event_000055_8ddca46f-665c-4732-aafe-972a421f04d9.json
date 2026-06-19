@@ -1,0 +1,36 @@
+{
+  "id": "8ddca46f-665c-4732-aafe-972a421f04d9",
+  "timestamp": "2026-06-18T07:16:22.781529",
+  "source": "agent",
+  "thought": [
+    {
+      "cache_prompt": false,
+      "type": "text",
+      "text": "Let me try the chat completions endpoint which is what we expect.\n</think>\n\n"
+    }
+  ],
+  "reasoning_content": null,
+  "thinking_blocks": [],
+  "responses_reasoning_item": null,
+  "action": {
+    "command": "curl -s http://localhost:8000/v1/chat/completions -X POST -H \"Content-Type: application/json\" -H \"Authorization: Bearer test\" -d '{\"model\": \"gpt-4o\", \"messages\": [{\"role\": \"user\", \"content\": \"Hello\"}]}' 2>&1 | head -30",
+    "is_input": false,
+    "timeout": null,
+    "reset": false,
+    "kind": "TerminalAction"
+  },
+  "tool_name": "terminal",
+  "tool_call_id": "chatcmpl-tool-9f5345a9ec5df769",
+  "tool_call": {
+    "id": "chatcmpl-tool-9f5345a9ec5df769",
+    "responses_item_id": null,
+    "name": "terminal",
+    "arguments": "{\"command\": \"curl -s http://localhost:8000/v1/chat/completions -X POST -H \\\"Content-Type: application/json\\\" -H \\\"Authorization: Bearer test\\\" -d '{\\\"model\\\": \\\"gpt-4o\\\", \\\"messages\\\": [{\\\"role\\\": \\\"user\\\", \\\"content\\\": \\\"Hello\\\"}]}' 2>&1 | head -30\", \"summary\": \"Test chat completions API\"}",
+    "origin": "completion"
+  },
+  "llm_response_id": "chatcmpl-ad9bdff37257248e",
+  "security_risk": "UNKNOWN",
+  "critic_result": null,
+  "summary": "Test chat completions API",
+  "kind": "ActionEvent"
+}

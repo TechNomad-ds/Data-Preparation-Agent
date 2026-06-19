@@ -1,0 +1,25 @@
+{
+  "id": "f9fd33b2-2610-4ee5-b340-d403a7739940",
+  "timestamp": "2026-06-17T19:10:50.297705",
+  "source": "environment",
+  "tool_name": "file_editor",
+  "tool_call_id": "chatcmpl-tool-82212a0ef7feb7d8",
+  "observation": {
+    "content": [
+      {
+        "cache_prompt": false,
+        "type": "text",
+        "text": "Here's the result of running `cat -n` on /workspace/pipeline/src/pipeline.py:\n     1\t\"\"\"\n     2\tData Pipeline for Legal Documents\n     3\tCore classes and infrastructure.\n     4\t\"\"\"\n     5\t\n     6\timport os\n     7\timport json\n     8\timport logging\n     9\tfrom pathlib import Path\n    10\tfrom typing import Dict, List, Any, Optional, Set\n    11\tfrom dataclasses import dataclass\n    12\tfrom datetime import datetime\n    13\t\n    14\tlogging.basicConfig(level=logging.INFO, format='%(asctime)s - %(levelname)s - %(message)s')\n    15\tlogger = logging.getLogger(__name__)\n    16\t\n    17\tch = logging.FileHandler(Path('/workspace/pipeline/logs/pipeline.log'))\n    18\tch.setFormatter(logging.Formatter('%(asctime)s - %(levelname)s - %(message)s'))\n    19\tlogger.addHandler(ch)\n    20\t\n    21\t\n    22\t@dataclass\n    23\tclass Chunk:\n    24\t    chunk_id: str\n    25\t    source_file: str\n    26\t    content: str\n    27\t    start_line: int\n    28\t    end_line: int\n    29\t    metadata: Dict[str, Any]\n    30\t\n    31\t\n    32\t@dataclass \n    33\tclass GeneratedSample:\n    34\t    sample_id: str\n    35\t    chunk_id: str\n    36\t    prompt_type: str\n    37\t    question: str\n    38\t    answer: str\n    39\t    context: str\n    40\t    metadata: Dict[str, Any]\n    41\t\n    42\t\n    43\t@dataclass\n    44\tclass ValidationResult:\n    45\t    is_valid: bool\n    46\t    sample_id: str\n    47\t    errors: List[str]\n    48\t    warnings: List[str]\n    49\t\n    50\t\n    51\tclass Config:\n    52\t    @staticmethod\n    53\t    def from_env():\n    54\t        return Config(\n    55\t            source_dir=os.environ.get(\"SOURCE_DATA_DIR\", \"/workspace/source\"),\n    56\t            output_dir=os.environ.get(\"OUTPUT_DIR\", \"/workspace/pipeline/output\"),\n    57\t            checkpoints_dir=os.environ.get(\"CHECKPOINTS_DIR\", \"/workspace/pipeline/checkpoints\"),\n    58\t            batch_size=5,\n    59\t        )\n    60\t\n    61\t\n    62\tclass SourceLoader:\n    63\t    def __init__(self, source_dir: str):\n    64\t        self.source_dir = Path(source_dir)\n    65\t        self.documents: Dict[str, Dict] = {}\n    66\t    \n    67\t    def load(self) -> int:\n    68\t        files = list(self.source_dir.rglob(\"*.md\"))\n    69\t        for filepath in files:\n    70\t            content = filepath.read_text(encoding=\"utf-8\")\n    71\t            lines = content.split(chr(10))\n    72\t            for i in range(0, len(lines), 100):\n    73\t                sid = f\"{filepath.stem}_{i}\"\n    74\t                self.documents[sid] = {\n    75\t                    \"source_file\": str(filepath),\n    76\t                    \"content\": chr(10).join(lines[i:i+100]),\n    77\t                    \"start_line\": i,\n    78\t                    \"end_line\": min(i+100, len(lines)),\n    79\t                    \"metadata\": {\"filename\": filepath.name}\n    80\t                }\n    81\t        logger.info(f\"Loaded {len(self.documents)} chunks\")\n    82\t        return len(self.documents)\n    83\t    \n    84\t    def get_chunks(self):\n    85\t        for cid, data in self.documents.items():\n    86\t            yield Chunk(cid, data[\"source_file\"], data[\"content\"],\n    87\t                       data[\"start_line\"], data[\"end_line\"], data.get(\"metadata\", {}))\n    88\t\n    89\t\n    90\tclass ChunkTracker:\n    91\t    def __init__(self, output_dir):\n    92\t        self.path = Path(output_dir)\n    93\t        self.path.mkdir(parents=True, exist_ok=True)\n    94\t        self.state = self.path / \"state.json\"\n    95\t    \n    96\t    def save(self, done: Set[str], curr: str) -> None:\n    97\t        self.state.write_text(json.dumps({\"done\": list(done), \"curr\": curr, \"ts\": datetime.isoformat()}, indent=2))\n    98\t        logger.info(f\"Saved: {len(done)} done\")\n    99\t    \n   100\t    def load(self) -> tuple:\n   101\t        if self.state.exists():\n   102\t            d = json.loads(self.state.read_text())\n   103\t            return set(d[\"done\"]), d.get(\"curr\")\n   104\t        return set(), None\n   105\t    \n   106\t    def done(self, cid: str) -> bool:\n   107\t        if not self.state.exists(): return False\n   108\t        return cid in json.loads(self.state.read_text())[\"done\"]\n   109\t\n"
+      }
+    ],
+    "is_error": false,
+    "command": "view",
+    "path": "/workspace/pipeline/src/pipeline.py",
+    "prev_exist": true,
+    "old_content": null,
+    "new_content": null,
+    "kind": "FileEditorObservation"
+  },
+  "action_id": "6bc086fb-d9d4-41b2-beb3-40d22c67586a",
+  "kind": "ObservationEvent"
+}

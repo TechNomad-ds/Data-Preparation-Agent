@@ -1,0 +1,34 @@
+{
+  "id": "c62ff6a0-518a-4516-8ff6-c78d90c47e2e",
+  "timestamp": "2026-06-18T03:09:07.784132",
+  "source": "environment",
+  "tool_name": "terminal",
+  "tool_call_id": "chatcmpl-tool-b74b6becb46f1ebd",
+  "observation": {
+    "content": [
+      {
+        "cache_prompt": false,
+        "type": "text",
+        "text": "python3 -c \"\nimport urllib.request\nimport json\nAPI_KEY = 'test'\ntest_prompt = 'What is 2+2?'\nmodels = ['llama2', 'mistral', 'gemma', 'phi', 'phi2', 'test', 'default']\nurl = 'http://host.docker.internal:3000/completions'\nheaders = {\n    'Content-Type': 'application/json',\n    'Authorization': 'Bearer test'\n}\nfor model in models:\n    payload = {'model': model, 'prompt': test_prompt, 'stream': False}\n    try:\n        req = urllib.request.Request(url, data=json.dumps(payload).encode(), headers=headers, method='POST')\n        with urllib.request.urlopen(req, timeout=5) as resp:\n            print(f'{model}: SUCCESS {resp.status}')\n            break\n    except urllib.error.HTTPError as e:\n        print(f'{model}: {e.code}')\n        if 'model does not exist' in e.read().decode().lower():\n            print(f'  Model not found')\n    except Exception as e:\n        print(f'{model}: {type(e).__name__}: {str(e)[:30]}')\n\"\nllama2: 404\nmistral: 404\ngemma: 404\nphi: 404\nphi2: 404\ntest: 404\ndefault: 404"
+      }
+    ],
+    "is_error": false,
+    "command": "python3 -c \"\nimport urllib.request\nimport json\n\nAPI_KEY = 'test'\ntest_prompt = 'What is 2+2?'\n\nmodels = ['llama2', 'mistral', 'gemma', 'phi', 'phi2', 'test', 'default']\n\nurl = 'http://host.docker.internal:3000/completions'\n\nheaders = {\n    'Content-Type': 'application/json',\n    'Authorization': 'Bearer test'\n}\n\nfor model in models:\n    payload = {'model': model, 'prompt': test_prompt, 'stream': False}\n    try:\n        req = urllib.request.Request(url, data=json.dumps(payload).encode(), headers=headers, method='POST')\n        with urllib.request.urlopen(req, timeout=5) as resp:\n            print(f'{model}: SUCCESS {resp.status}')\n            break\n    except urllib.error.HTTPError as e:\n        print(f'{model}: {e.code}')\n        if 'model does not exist' in e.read().decode().lower():\n            print(f'  Model not found')\n    except Exception as e:\n        print(f'{model}: {type(e).__name__}: {str(e)[:30]}')\n\"",
+    "exit_code": 0,
+    "timeout": false,
+    "metadata": {
+      "exit_code": 0,
+      "pid": -1,
+      "username": "openhands",
+      "hostname": "99ec583d4b1e",
+      "working_dir": "/workspace/project",
+      "py_interpreter_path": "/usr/local/bin/python",
+      "prefix": "",
+      "suffix": "\n[The command completed with exit code 0.]"
+    },
+    "full_output_save_dir": "/workspace/conversations/416036a50b6a46e9a2a3ffefe5977524/observations",
+    "kind": "TerminalObservation"
+  },
+  "action_id": "61a622ae-98b6-4d34-a6ca-ea4f2976af0b",
+  "kind": "ObservationEvent"
+}

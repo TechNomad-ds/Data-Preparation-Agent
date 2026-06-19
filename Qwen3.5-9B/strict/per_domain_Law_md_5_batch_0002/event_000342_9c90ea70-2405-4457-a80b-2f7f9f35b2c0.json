@@ -1,0 +1,25 @@
+{
+  "id": "9c90ea70-2405-4457-a80b-2f7f9f35b2c0",
+  "timestamp": "2026-06-17T18:34:08.970773",
+  "source": "environment",
+  "tool_name": "file_editor",
+  "tool_call_id": "chatcmpl-tool-bf222be8e8c0c717",
+  "observation": {
+    "content": [
+      {
+        "cache_prompt": false,
+        "type": "text",
+        "text": "Here's the result of running `cat -n` on /workspace/pipeline/legal_training_data_pipeline/run_pipeline.py:\n     1\t#!/usr/bin/env python3\n     2\t\"\"\"Run the legal training data pipeline\"\"\"\n     3\t\n     4\timport sys\n     5\timport os\n     6\tfrom pathlib import Path\n     7\t\n     8\tsys.path.insert(0, str(Path(__file__).parent))\n     9\t\n    10\tfrom pipeline import DataPipeline, load_config\n    11\t\n    12\tdef main():\n    13\t    config = load_config()\n    14\t    \n    15\t    print(\"Configuration loaded:\")\n    16\t    if 'validation' in config:\n    17\t        print(f\"  Validation: {list(config['validation'].keys())}\")\n    18\t    if 'generative' in config:\n    19\t        print(f\"  Model: {config['generative'].get('model')}\")\n    20\t    \n    21\t    input_dir = os.environ.get(\"PIPELINE_INPUT_DIR\", \"/workspace/source\")\n    22\t    output_dir = os.environ.get(\"PIPELINE_OUTPUT_DIR\", \"/workspace/pipeline/legal_training_data_pipeline/output\")\n    23\t    \n    24\t    print(f\"\\nDirectories:\")\n    25\t    print(f\"  Input: {input_dir}\")\n    26\t    print(f\"  Output: {output_dir}\")\n    27\t    \n    28\t    input_path = Path(input_dir)\n    29\t    if not input_path.exists():\n    30\t        print(f\"ERROR: Input directory not found: {input_dir}\")\n"
+      }
+    ],
+    "is_error": false,
+    "command": "view",
+    "path": "/workspace/pipeline/legal_training_data_pipeline/run_pipeline.py",
+    "prev_exist": true,
+    "old_content": null,
+    "new_content": null,
+    "kind": "FileEditorObservation"
+  },
+  "action_id": "ac544d53-6404-4a5f-a8f7-9d4657050fda",
+  "kind": "ObservationEvent"
+}

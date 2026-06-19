@@ -1,0 +1,34 @@
+{
+  "id": "26e7996d-5a50-4d03-982d-519b5ca7166d",
+  "timestamp": "2026-06-18T09:32:54.907859",
+  "source": "environment",
+  "tool_name": "terminal",
+  "tool_call_id": "chatcmpl-tool-bd5713c92ff6a5f4",
+  "observation": {
+    "content": [
+      {
+        "cache_prompt": false,
+        "type": "text",
+        "text": "555 /workspace/pipeline/legal_data_pipeline.py\n\n            if questions > 0:\n                logger.info(f\"  Generated {questions} questions\")\n\n        except Exception as e:\n            logger.error(f\"Failed to process {doc_path}: {e}\")\n            continue\n\n    processing_end = datetime.now()\n    stats['processing_time'] = (processing_end - processing_start).total_seconds()\n\n    return stats\n\n\nasync def main():\n    \"\"\"Main entry point.\"\"\"\n    config = Config()\n\n    logger.info(f\"Pipeline Start: Configuration loaded\")\n    logger.info(f\"  API Host: {config.API_BASE_URL}\")\n    logger.info(f\"  Model: {config.MODEL_NAME}\")\n    logger.info(f\"  Source: {config.SOURCE_DIR}\")\n    logger.info(f\"  Output: {config.OUTPUT_DIR}\")\n\n    try:\n        # Process all documents\n        stats = await process_all_documents(\n            config.SOURCE_DIR,\n            config.OUTPUT_DIR,\n            config\n        )\n\n        logger.info(\"\\n\" + \"=\"*50)\n        logger.info(\"PROCESSING COMPLETE\")\n        logger.info(\"=\"*50)\n        logger.info(f\"Total documents processed: {stats['total_documents']}\")\n        logger.info(f\"Total chunks processed: {stats['total_chunks']}\")\n        logger.info(f\"Total questions generated: {stats['total_questions']}\")\n        logger.info(f\"Processing time: {stats['processing_time']:.2f} seconds\")\n\n    except KeyboardInterrupt:\n        logger.info(\"\\nProcessing cancelled by user\")\n    except Exception as e:\n        logger.error(f\"Pipeline failed: {e}\")\n        raise\n\n\nif __name__ == \"__main__\":\n    import asyncio\n    asyncio.run(main())"
+      }
+    ],
+    "is_error": false,
+    "command": "wc -l /workspace/pipeline/legal_data_pipeline.py && tail -50 /workspace/pipeline/legal_data_pipeline.py",
+    "exit_code": 0,
+    "timeout": false,
+    "metadata": {
+      "exit_code": 0,
+      "pid": -1,
+      "username": "openhands",
+      "hostname": "cbd01c8e5505",
+      "working_dir": "/workspace/project",
+      "py_interpreter_path": "/usr/local/bin/python",
+      "prefix": "",
+      "suffix": "\n[The command completed with exit code 0.]"
+    },
+    "full_output_save_dir": "/workspace/conversations/b04ae8d4d5b24e68b96917cb20a09c6f/observations",
+    "kind": "TerminalObservation"
+  },
+  "action_id": "42a415db-dcee-42e2-b9da-eb49d9866c68",
+  "kind": "ObservationEvent"
+}

@@ -1,0 +1,25 @@
+{
+  "id": "63320e2b-f953-4a26-95b8-616c3745306e",
+  "timestamp": "2026-06-17T17:10:57.341195",
+  "source": "environment",
+  "tool_name": "file_editor",
+  "tool_call_id": "chatcmpl-tool-bb51c6957c657dc6",
+  "observation": {
+    "content": [
+      {
+        "cache_prompt": false,
+        "type": "text",
+        "text": "Here's the result of running `cat -n` on /workspace/pipeline/config.py:\n     1\t\"\"\"\n     2\tLegal Data Pipeline Configuration\n     3\t\"\"\"\n     4\t\n     5\timport os\n     6\tfrom typing import Final\n     7\t\n     8\t# Input/Output paths\n     9\tSOURCE_DIR: Final[str] = \"/workspace/source/Law_md\"\n    10\tOUTPUT_DIR: Final[str] = \"/workspace/output\"\n    11\tCHUNKS_DIR: Final[str] = os.path.join(OUTPUT_DIR, \"chunks\")\n    12\tOUTPUT_DATA_DIR: Final[str] = os.path.join(OUTPUT_DIR, \"generated_data\")\n    13\tPROGRESS_FILE: Final[str] = os.path.join(OUTPUT_DIR, \"progress.json\")\n    14\t\n    15\t# API Configuration (from environment variables)\n    16\tAPI_BASE: Final[str] = os.environ.get(\"PIPELINE_API_BASE\", \"http://localhost:8000\")\n    17\tAPI_KEY: Final[str] = os.environ.get(\"PIPELINE_API_KEY\", \"mock-key\")\n    18\t\n    19\t# Model configuration\n    20\tDEFAULT_MODEL: Final[str] = \"gpt-4-turbo\"\n    21\tALLOWED_MODELS: Final[list[str]] = [\"gpt-4-turbo\", \"gpt-4o\", \"gpt-3.5-turbo\"]\n    22\t\n    23\t# Chunking configuration\n    24\tMIN_CHUNK_SIZE: Final[int] = 200  # words\n    25\tMAX_CHUNK_SIZE: Final[int] = 300  # words\n    26\tCHUNK_OVERLAP: Final[int] = 50  # words\n    27\tCHUNK_BY: Final[str] = \"structure\"  # \"words\", \"structure\", \"semantic\"\n    28\t\n    29\t# Output data types\n    30\tDATA_TYPES: Final[list[str]] = [\n    31\t    \"qa_pairs\",\n    32\t    \"mcq_question\",\n    33\t    \"flashcard\",\n    34\t    \"scenario_analysis\",\n    35\t    \"definition\",\n    36\t    \"procedure_guide\"\n    37\t]\n    38\t\n    39\t# Validation configuration\n    40\tMIN_OUTPUT_LENGTH: Final[int] = 50  # characters\n    41\tMAX_OUTPUT_LENGTH: Final[int] = 5000  # characters\n    42\t\n    43\t# Quality thresholds\n    44\tDEDUPLICATION_THRESHOLD: Final[float] = 0.85  # cosine similarity threshold\n    45\tCONTENT_RELEVANCE_THRESHOLD: Final[float] = 0.6  # keyword overlap threshold\n    46\tMIN_KEYWORD_COVERAGE: Final[int] = 3  # minimum unique keywords to retain\n    47\t\n    48\t# Retry configuration\n    49\tMAX_RETRIES: Final[int] = 3\n    50\tRETRY_BACKOFF: Final[float] = 2.0  # seconds\n    51\t\n    52\t# Generation rates\n    53\tQPAIRS_PER_CHUNK: Final[int] = 3\n    54\tMCQ_PER_CHUNK: Final[int] = 2\n    55\tFLASHCARDS_PER_CHUNK: Final[int] = 5\n    56\tSCENARIOS_PER_CHUNK: Final[int] = 1\n    57\tDEFINITIONS_PER_CHUNK: Final[int] = 3\n    58\t\n"
+      }
+    ],
+    "is_error": false,
+    "command": "view",
+    "path": "/workspace/pipeline/config.py",
+    "prev_exist": true,
+    "old_content": null,
+    "new_content": null,
+    "kind": "FileEditorObservation"
+  },
+  "action_id": "e27fdf1f-8562-4e64-ad73-cfc17dad5f14",
+  "kind": "ObservationEvent"
+}

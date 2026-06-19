@@ -1,0 +1,34 @@
+{
+  "id": "e065c848-428e-4b1d-ab26-57ae82df0e40",
+  "timestamp": "2026-06-17T18:11:02.820411",
+  "source": "environment",
+  "tool_name": "terminal",
+  "tool_call_id": "chatcmpl-tool-b660bcf961a468d3",
+  "observation": {
+    "content": [
+      {
+        "cache_prompt": false,
+        "type": "text",
+        "text": "============================================================\nLEGAL TRAINING DATA PIPELINE - SMOKE TESTS\n============================================================\nTesting MockLLMClient...\n  \u2717 ERROR: name 'prompt' is not defined\nTraceback (most recent call last):\n  File \"/workspace/pipeline/legal_training_data_pipeline/smoke_test.py\", line 357, in main\n    test_func()\n    ~~~~~~~~~^^\n  File \"/workspace/pipeline/legal_training_data_pipeline/smoke_test.py\", line 31, in test_mock_llm_client\n    response = client.chat([\n        {\n    ...<2 lines>...\n        }\n    ])\n  File \"/workspace/pipeline/legal_training_data_pipeline/pipeline.py\", line 114, in chat\n    response = self._generate_mock_response(prompt_type, self.call_count)\n  File \"/workspace/pipeline/legal_training_data_pipeline/pipeline.py\", line 192, in _generate_mock_response\n    \"choices\": [{\"index\": i, \"text\": f\"Response option {i}\"} for i in range(4)] if 'option' in prompt else [\n                                                                                               ^^^^^^\nNameError: name 'prompt' is not defined\n\nTesting LegalChunker...\n  \u2717 ERROR: unsupported operand type(s) for -: 'str' and 'int'\nTraceback (most recent call last):\n  File \"/workspace/pipeline/legal_training_data_pipeline/smoke_test.py\", line 357, in main\n    test_func()\n    ~~~~~~~~~^^\n  File \"/workspace/pipeline/legal_training_data_pipeline/smoke_test.py\", line 69, in test_legal_chunker\n    chunks = chunker.chunk_file(\"test_file\", sample_text)\n  File \"/workspace/pipeline/legal_training_data_pipeline/pipeline.py\", line 298, in chunk_file\n    chunk_size=chunk_info['content_length'] - 1,\n               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~\nTypeError: unsupported operand type(s) for -: 'str' and 'int'\n\nTesting QualityValidator...\nConfig file not found: /workspace/pipeline/legal_training_data_pipeline/config/pipeline_config.json\nUsing default configuration.\n  \u2717 ERROR: 'generated'\nTraceback (most recent call last):\n  File \"/workspace/pipeline/legal_training_data_pipeline/smoke_test.py\", line 357, in main\n    test_func()\n    ~~~~~~~~~^^\n  File \"/workspace/pipeline/legal_training_data_pipeline/smoke_test.py\", line 90, in test_quality_validator\n    config['generated']['generative'] = {}\n    ~~~~~~^^^^^^^^^^^^^\nKeyError: 'generated'\n\nTesting SampleDeduplicator...\n  \u2717 ERROR: name 'GeneratedSample' is not defined\nTraceback (most recent call last):\n  File \"/workspace/pipeline/legal_training_data_pipeline/smoke_test.py\", line 357, in main\n    test_func()\n    ~~~~~~~~~^^\n  File \"/workspace/pipeline/legal_training_data_pipeline/smoke_test.py\", line 175, in test_sample_deduplicator\n    GeneratedSample(\n    ^^^^^^^^^^^^^^^\nNameError: name 'GeneratedSample' is not defined\n\nTesting DataGenerator...\n  \u2717 ERROR: name 'SourceChunk' is not defined\nTraceback (most recent call last):\n  File \"/workspace/pipeline/legal_training_data_pipeline/smoke_test.py\", line 357, in main\n    test_func()\n    ~~~~~~~~~^^\n  File \"/workspace/pipeline/legal_training_data_pipeline/smoke_test.py\", line 232, in test_data_generator\n    chunk = SourceChunk(\n            ^^^^^^^^^^^\nNameError: name 'SourceChunk' is not defined\n\nTesting End-to-End Pipeline...\n  \u2717 ERROR: unsupported operand type(s) for -: 'str' and 'int'\nTraceback (most recent call last):\n  File \"/workspace/pipeline/legal_training_data_pipeline/smoke_test.py\", line 357, in main\n    test_func()\n    ~~~~~~~~~^^\n  File \"/workspace/pipeline/legal_training_data_pipeline/smoke_test.py\", line 306, in test_end_to_end\n    progress = pipeline.run(str(output_dir), str(output_dir))\n  File \"/workspace/pipeline/legal_training_data_pipeline/pipeline.py\", line 819, in run\n    file_chunks = self.chunker.chunk_file(file_id, content)\n  File \"/workspace/pipeline/legal_training_data_pipeline/pipeline.py\", line 298, in chunk_file\n    chunk_size=chunk_info['content_length'] - 1,\n               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~\nTypeError: unsupported operand type(s) for -: 'str' and 'int'\n\n============================================================\nSMOKE TESTS COMPLETE: 0/6 passed\n============================================================\n\n[\u2591\u2591\u2591\u2591\u2591\u2591\u2591\u2591\u2591\u2591\u2591\u2591\u2591\u2591\u2591\u2591\u2591\u2591\u2591\u2591\u2591\u2591\u2591\u2591\u2591\u2591\u2591\u2591\u2591\u2591] 0% passed\n\n\u2717 6 test(s) failed. Please review the failures above."
+      }
+    ],
+    "is_error": false,
+    "command": "sed -i 's/from config import load_config/from config.config import load_config/' /workspace/pipeline/legal_training_data_pipeline/smoke_test.py && python3 smoke_test.py 2>&1",
+    "exit_code": 1,
+    "timeout": false,
+    "metadata": {
+      "exit_code": 1,
+      "pid": -1,
+      "username": "openhands",
+      "hostname": "6201b545eb2c",
+      "working_dir": "/workspace/pipeline/legal_training_data_pipeline",
+      "py_interpreter_path": "/usr/local/bin/python",
+      "prefix": "",
+      "suffix": "\n[The command completed with exit code 1.]"
+    },
+    "full_output_save_dir": "/workspace/conversations/ddc1d33723224f3ab00b7b1e4f93e9ba/observations",
+    "kind": "TerminalObservation"
+  },
+  "action_id": "40453e2c-7da3-4a3c-9b4f-18c0eaa000a8",
+  "kind": "ObservationEvent"
+}

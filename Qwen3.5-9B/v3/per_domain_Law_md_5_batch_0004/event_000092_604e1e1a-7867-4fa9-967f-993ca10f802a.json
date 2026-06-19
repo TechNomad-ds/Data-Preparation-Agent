@@ -1,0 +1,34 @@
+{
+  "id": "604e1e1a-7867-4fa9-967f-993ca10f802a",
+  "timestamp": "2026-06-17T22:53:13.026305",
+  "source": "environment",
+  "tool_name": "terminal",
+  "tool_call_id": "chatcmpl-tool-8ea358338fc56311",
+  "observation": {
+    "content": [
+      {
+        "cache_prompt": false,
+        "type": "text",
+        "text": "# Law Training Data Generation Pipeline\n\nA high-quality post-training data generation <secret-hidden> for legal domain knowledge. This <secret-hidden> reads source documents and produces diverse, complex QA pairs, multiple-choice questions, and reasoning chains using an LLM API.\n\n## Features\n\n- **Multiple Question Types**: Generates four types of training samples:\n  - `complex_qa`: Complex questions with detailed answers and reasoning chains\n  - `context_qa`: Context-rich few-shot style Q&A triples\n  - `mcq`: Multiple choice questions with 4 options, explanations, and correct answer indicators\n  - `reasoning_chain`: Questions with explicit step-by-step reasoning\n\n- **Document Chunking**: Automatically splits large documents into manageable chunks for processing\n\n- **Deduplication**: Detects and removes duplicate samples to ensure data quality\n\n- **Configurable via Environment Variables**: All configuration is handled through environment variables\n\n- **High-Quality Outputs**: Each sample includes difficulty levels, topics, and detailed explanations\n\n## Configuration\n\nSet the following environment variables:\n\n```bash\n# API Configuration\nAPI_BASE=/path/to/llm-api\nAPI_KEY=your-api-key\nSEED=seed-value-for-api\n\n# Source and Output Paths\nSOURCE_DIR=/path/to/law-documents\nOUTPUT_DIR=/path/to/output-data\n```\n\nOr use command-line arguments (takes precedence over environment variables):\n\n```bash\npython generate_training_data.py \\\n    --source-dir /workspace/source/Law_md \\\n    --output-dir ./output \\\n    --num-samples 100 \\\n    --api-base https://your-api-endpoint \\\n    --api-key your-key\n```\n\n## Output Formats\n\n### 1. Complex QA Samples (`complex_qa_samples.json`)\n\n```json\n[\n  {\n    \"type\": \"complex_qa\",\n    \"document\": \"CONSTITUTIONAL_LAW_BY_NATIONAL_OPEN_UNIVERSITY_OF_NIGERIA.MD\",\n    \"question\": \"What is the relationship between constitutional law and administrative law according to the text?\",\n    \"answer\": \"The relationship between constitutional law and administrative law is very thin and cannot be precisely demarcated. Administrative law may be defined as the law which determines the organization, powers and duties of authorities.\",\n    \"reasoning\": \"1. The text states that the line between constitutional and administrative law is very thin. 2. Administrative law deals with the work of official agencies in providing services and regulating citizen activities. 3. Administrative law is directly affected by constitutional structure of government. 4. While constitutional law concerns primary organs of government structure, administrative law concerns the work of agencies and regulation of citizens.\",\n    \"difficulty\": \"intermediate\",\n    \"topic\": \"Legal Theory and Governmental Concepts\""
+      }
+    ],
+    "is_error": false,
+    "command": "cat /workspace/project/README.md | head -60",
+    "exit_code": 0,
+    "timeout": false,
+    "metadata": {
+      "exit_code": 0,
+      "pid": -1,
+      "username": "openhands",
+      "hostname": "0ce6508317eb",
+      "working_dir": "/workspace/project",
+      "py_interpreter_path": "/usr/local/bin/python",
+      "prefix": "",
+      "suffix": "\n[The command completed with exit code 0.]"
+    },
+    "full_output_save_dir": "/workspace/conversations/989ab43216db4ef78158e70fe335bbc7/observations",
+    "kind": "TerminalObservation"
+  },
+  "action_id": "62cdbb0c-b35a-4b26-84ef-bd2f26c2a640",
+  "kind": "ObservationEvent"
+}

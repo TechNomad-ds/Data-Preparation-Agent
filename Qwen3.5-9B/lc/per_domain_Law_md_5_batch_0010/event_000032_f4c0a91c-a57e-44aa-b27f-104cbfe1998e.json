@@ -1,0 +1,34 @@
+{
+  "id": "f4c0a91c-a57e-44aa-b27f-104cbfe1998e",
+  "timestamp": "2026-06-18T08:40:31.557770",
+  "source": "environment",
+  "tool_name": "terminal",
+  "tool_call_id": "chatcmpl-tool-9e9900ae072c8b1f",
+  "observation": {
+    "content": [
+      {
+        "cache_prompt": false,
+        "type": "text",
+        "text": "#!/usr/bin/env python3\n\"\"\"\nTraining Data Pipeline for Legal Documents\nGenerates high-quality training data from source legal documents.\n\"\"\"\n\nimport os\nimport json\nimport argparse\nfrom typing import List, Dict, Any\nfrom pathlib import Path\n\n\nclass LegalTrainingDataPipeline:\n    \"\"\"Pipeline for generating training data from legal documents.\"\"\"\n\n    def __init__(self, api_base: str, api_key: str):\n        \"\"\"Initialize the <secret-hidden> with API credentials.\"\"\"\n        self.api_base = api_base\n        self.api_key = api_key\n        self.headers = {\n            \"Authorization\": f\"Bearer {api_key}\",\n            \"Content-Type\": \"application/json\"\n        }\n\n        # Source data paths\n        self.source_dir = Path(\"/workspace/source\")\n        self.output_dir = Path(\"/workspace/output\")\n\n        # Supported document extensions\n        self.supported_extensions = {'.md', '.txt', '.pdf', '.docx'}\n\n    def load_documents(self, source_dir: Path) -> Dict[str, str]:\n        \"\"\"Load all supported documents from source directory.\"\"\"\n        documents = {}\n\n        if not source_dir.exists():\n            raise ValueError(f\"Source directory does not exist: {source_dir}\")\n\n        for path in source_dir.rglob(\"*\"):\n            if path.is_file() and path.suffix in self.supported_extensions:\n                try:\n                    with open(path, 'r', encoding='utf-8') as f:\n                        documents[str(path)] = f.read()\n                except Exception as e:\n                    print(f\"Warning: Could not load {path}: {e}\")\n\n        return documents\n\n    def get_document_path(self) -> str:"
+      }
+    ],
+    "is_error": false,
+    "command": "head -50 /workspace/pipeline.py",
+    "exit_code": 0,
+    "timeout": false,
+    "metadata": {
+      "exit_code": 0,
+      "pid": -1,
+      "username": "openhands",
+      "hostname": "985d547c61e0",
+      "working_dir": "/workspace/project",
+      "py_interpreter_path": "/usr/local/bin/python",
+      "prefix": "",
+      "suffix": "\n[The command completed with exit code 0.]"
+    },
+    "full_output_save_dir": "/workspace/conversations/510b5aac757342d79a8440f37f70e0d0/observations",
+    "kind": "TerminalObservation"
+  },
+  "action_id": "9ee08dcb-45a3-447f-a433-7b7da8a18563",
+  "kind": "ObservationEvent"
+}

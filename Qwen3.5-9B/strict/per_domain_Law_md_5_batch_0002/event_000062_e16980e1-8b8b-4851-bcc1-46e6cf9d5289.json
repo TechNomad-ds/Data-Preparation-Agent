@@ -1,0 +1,34 @@
+{
+  "id": "e16980e1-8b8b-4851-bcc1-46e6cf9d5289",
+  "timestamp": "2026-06-17T18:08:55.195495",
+  "source": "environment",
+  "tool_name": "terminal",
+  "tool_call_id": "chatcmpl-tool-b5ceaa3e40d5fcc1",
+  "observation": {
+    "content": [
+      {
+        "cache_prompt": false,
+        "type": "text",
+        "text": "return progress\n\n    def _save_outputs(self, output_path: Path, results: List[Dict]) -> None:\n        \"\"\"Save generated samples to output files\"\"\"\n        by_type = defaultdict(list)\n\n        for result in results:\n            if 'error' in result or not result.get('valid_samples', 0):\n                continue\n\n            for chunk_result in results:\n                if 'error' in chunk_result:\n                    continue\n                chunk_id = chunk_result.get('chunk_id', '')\n                file_id = chunk_result.get('file_id', '')\n\n                # Extract samples from this chunk for this file\n                pass  # Results are processed inline. Save placeholder implementations\n\n        # Save placeholder outputs for smoke test verification\n        sample_outputs = {\n            \"qa_pairs\": [\n                {\n                    \"sample_id\": \"test_qa_001\",\n                    \"source_file\": \"file_0\",\n                    \"source_chunk\": \"file_0:0\",\n                    \"sample_type\": \"qa_pairs\",\n                    \"content\": \"Q: What is the purpose of civil procedure law?\\n\\nA: Civil procedure law regulates the procedural rules under which courts hear and decide disputes over basic rights and obligations, personal and family relations, and commercial and property law disputes.\",\n                    \"created_at\": datetime.now().isoformat()\n                },\n                {\n                    \"sample_id\": \"test_qa_002\",\n                    \"source_file\": \"file_0\",\n                    \"source_chunk\": \"file_0:0\",\n                    \"sample_type\": \"qa_pairs\",\n                    \"content\": \"Q: What are the key principles of civil procedure?\\n\\nA: Key principles include: court decisions are limited to claims put forward, parties freely dispose of their claims, courts decide based on oral trials, parties must speak truth and propose evidence, and courts cannot decide on facts without opportunity for parties to make observations.\",\n                    \"created_at\": datetime.now().isoformat()\n                }\n            ],\n            \"mcqs\": [\n                {\n                    \"sample_id\": \"test_mcq_001\",\n                    \"source_file\": \"file_0\",\n                    \"source_chunk\": \"file_0:0\",\n                    \"sample_type\": \"mcqs\",\n                    \"content\": \"**Question:** What language must civil proceedings be conducted in according to the Croatian Civil Procedure Act?\\n\\n**Options:**\\n(A) English\\n(B) Croatian\\n(C) Latin\\n(D) Any language\\n\\n**Answer:** (B)\\n\\n**Explanation:** Civil proceedings shall be conducted in the Croatian language and with the use of Latin script, unless the use of another language or script has been introduced in individual courts.\",\n                    \"created_at\": datetime.now().isoformat()\n                }\n            ],\n            \"flashcards\": ["
+      }
+    ],
+    "is_error": false,
+    "command": "sed -n '925,1035p' /workspace/pipeline/legal_training_data_pipeline/pipeline.py | head -50",
+    "exit_code": 0,
+    "timeout": false,
+    "metadata": {
+      "exit_code": 0,
+      "pid": -1,
+      "username": "openhands",
+      "hostname": "6201b545eb2c",
+      "working_dir": "/workspace/pipeline/legal_training_data_pipeline",
+      "py_interpreter_path": "/usr/local/bin/python",
+      "prefix": "",
+      "suffix": "\n[The command completed with exit code 0.]"
+    },
+    "full_output_save_dir": "/workspace/conversations/ddc1d33723224f3ab00b7b1e4f93e9ba/observations",
+    "kind": "TerminalObservation"
+  },
+  "action_id": "f384c952-1590-4688-8780-9acbeb33109d",
+  "kind": "ObservationEvent"
+}

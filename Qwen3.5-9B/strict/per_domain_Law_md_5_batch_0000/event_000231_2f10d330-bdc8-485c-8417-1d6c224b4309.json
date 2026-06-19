@@ -1,0 +1,34 @@
+{
+  "id": "2f10d330-bdc8-485c-8417-1d6c224b4309",
+  "timestamp": "2026-06-17T14:00:10.626896",
+  "source": "environment",
+  "tool_name": "terminal",
+  "tool_call_id": "chatcmpl-tool-a39e1e6f4ebddabb",
+  "observation": {
+    "content": [
+      {
+        "cache_prompt": false,
+        "type": "text",
+        "text": "# Initialize question generator\n    if args.mock:\n        print(\"Mode: MOCK (using mock LLM)\")\n        question_generator = QuestionGenerator(use_mock=True)\n    else:\n        print(\"Mode: REAL API (using PIPELINE_API_KEY)\")\n        question_generator = QuestionGenerator()\n\n    print(f\"Source directory: {source_dir}\")\n    print(f\"Output directory: {output_dir}\")\n    print(f\"Number of questions per chunk: {args.num_questions}\")\n    print(f\"Output type: {args.output_type}\")\n    print(\"-\"*60)\n\n    # Run smoke test\n    print(\"\\nRunning smoke test...\")\n    smoke_test = SmokingTestRunner(\n        args.base_url if hasattr(args, 'base_url') else None,\n        args.api_key if hasattr(args, 'api_key') else None\n    )\n    if smoke_test.test_connection():\n        print(\"Smoke test PASSED - API connection OK\")\n    else:\n        print(\"Smoke test WARNING - proceeding in mock mode\")\n\n    # Parse source files\n    print(\"\\nParsing source files...\")\n    chunks = source_parser.parse_files()\n    print(f\"Found {len(chunks)} chunks\")\n\n    # Resume or filter processed\n    if args.resume:\n        processed_hashes = tracker.get_processed()\n        chunks = [c for c in chunks if c.md5_hash() not in processed_hashes]\n        print(f\"Resuming from checkpoint. Processing {len(chunks)} remaining chunks\")\n\n    # Create samples\n    print(f\"\\nGenerating {args.num_questions} questions per chunk...\")\n    samples = create_training_samples(chunks, question_generator, args.num_questions, args.output_type, tracker)\n\n    print(f\"Generated {len(samples)} training samples\")\n\n    # Validate samples\n    print(\"\\nValidating samples...\")\n    valid_samples = []\n    invalid_count = 0\n    invalid_reasons = {}\n\n    dedup = Deduplicator()\n    deduped_samples = dedup.deduplicate(samples)\n\n    sample_counter = {}\n    for sample in deduped_samples:\n        sample_key = (sample.source_file, sample.chunk_path)\n        if sample_key not in sample_counter:\n            sample_counter[sample_key] = 0\n        sample_counter[sample_key] += 1\n\n        # Length validation\n        length_passed = validator.validate_length(sample.answer).passed\n        if not length_passed:"
+      }
+    ],
+    "is_error": false,
+    "command": "sed -n '770,830p' /workspace/pipeline/llm_pipeline.py",
+    "exit_code": 0,
+    "timeout": false,
+    "metadata": {
+      "exit_code": 0,
+      "pid": -1,
+      "username": "openhands",
+      "hostname": "8add7672cc09",
+      "working_dir": "/workspace",
+      "py_interpreter_path": "/usr/local/bin/python",
+      "prefix": "",
+      "suffix": "\n[The command completed with exit code 0.]"
+    },
+    "full_output_save_dir": "/workspace/conversations/04136259866e47f0924c71d64437ea7f/observations",
+    "kind": "TerminalObservation"
+  },
+  "action_id": "7cb6edf7-62a6-48da-a357-6e79e24a5a73",
+  "kind": "ObservationEvent"
+}

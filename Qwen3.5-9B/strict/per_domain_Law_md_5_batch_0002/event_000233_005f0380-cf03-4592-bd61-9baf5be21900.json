@@ -1,0 +1,25 @@
+{
+  "id": "005f0380-cf03-4592-bd61-9baf5be21900",
+  "timestamp": "2026-06-17T18:23:31.746392",
+  "source": "environment",
+  "tool_name": "file_editor",
+  "tool_call_id": "chatcmpl-tool-a3d4ff39690424a1",
+  "observation": {
+    "content": [
+      {
+        "cache_prompt": false,
+        "type": "text",
+        "text": "Here's the result of running `cat -n` on /workspace/pipeline/legal_training_data_pipeline/pipeline.py:\n     1\t\"\"\"\n     2\tLegal Training Data Pipeline\n     3\tGenerates training data from legal source documents via batch API calls\n     4\t\n     5\tFor production: Use OpenAI client with PIPELINE_API_BASE and PIPELINE_API_KEY\n     6\tFor smoke testing: Use MockLLMClient\n     7\t\"\"\"\n     8\t\n     9\timport os\n    10\timport json\n    11\timport time\n    12\timport hashlib\n    13\timport re\n    14\tfrom pathlib import Path\n    15\tfrom typing import List, Dict, Any, Optional, Set, Tuple\n    16\tfrom dataclasses import dataclass, field\n    17\tfrom datetime import datetime\n    18\tfrom collections import defaultdict\n    19\tfrom concurrent.futures import ThreadPoolExecutor, as_completed\n    20\t\n    21\t\n    22\tLLM_API_BASE = os.environ.get(\"PIPELINE_API_BASE\", \"http://localhost:11434/v1\")\n    23\tLLM_API_KEY = os.environ.get(\"PIPELINE_API_KEY\", \"ollama\")\n    24\tPIPELINE_MODEL = os.environ.get(\"PIPELINE_MODEL\", \"llama3.2\")\n    25\t\n    26\t\n    27\t@dataclass\n    28\tclass SourceChunk:\n    29\t    chunk_id: str\n    30\t    file_id: str\n    31\t    content: str\n    32\t    start_line: int\n    33\t    end_line: int\n    34\t    chunk_size: int\n    35\t    metadata: Dict[str, Any] = field(default_factory=dict)\n    36\t\n    37\t\n    38\t@dataclass\n    39\tclass GeneratedSample:\n    40\t    sample_id: str\n    41\t    source_chunk_id: str\n    42\t    sample_type: str\n    43\t    content: str\n    44\t    is_valid: bool\n    45\t    validation_errors: List[str] = field(default_factory=list)\n    46\t    created_at: str = field(default_factory=lambda: datetime.now().isoformat())\n    47\t\n    48\t\n    49\t@dataclass\n    50\tclass PipelineProgress:\n"
+      }
+    ],
+    "is_error": false,
+    "command": "view",
+    "path": "/workspace/pipeline/legal_training_data_pipeline/pipeline.py",
+    "prev_exist": true,
+    "old_content": null,
+    "new_content": null,
+    "kind": "FileEditorObservation"
+  },
+  "action_id": "d0e7f712-27b4-448c-a895-c47d61b75ea5",
+  "kind": "ObservationEvent"
+}

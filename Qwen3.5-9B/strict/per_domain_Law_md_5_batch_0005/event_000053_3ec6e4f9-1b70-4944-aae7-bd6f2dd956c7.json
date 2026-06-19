@@ -1,0 +1,25 @@
+{
+  "id": "3ec6e4f9-1b70-4944-aae7-bd6f2dd956c7",
+  "timestamp": "2026-06-18T00:21:07.937552",
+  "source": "environment",
+  "tool_name": "file_editor",
+  "tool_call_id": "chatcmpl-tool-a5f9b832bf53d4c6",
+  "observation": {
+    "content": [
+      {
+        "cache_prompt": false,
+        "type": "text",
+        "text": "File created successfully at: /workspace/pipeline/config.py"
+      }
+    ],
+    "is_error": false,
+    "command": "create",
+    "path": "/workspace/pipeline/config.py",
+    "prev_exist": false,
+    "old_content": null,
+    "new_content": "\"\"\"\nConfiguration file for the Legal Domain Training Data Pipeline.\nAll paths and settings are configurable via environment variables or CLI args.\n\"\"\"\n\nimport os\nfrom pathlib import Path\n\n# Base directories\nSOURCE_DIR = Path(os.environ.get(\"SOURCE_DIR\", \"/workspace/source\"))\nOUTPUT_DIR = Path(os.environ.get(\"OUTPUT_DIR\", \"/workspace/output\"))\nCHECKPOINT_DIR = Path(os.environ.get(\"CHECKPOINT_DIR\", \"/workspace/checkpoints\"))\nLOG_DIR = Path(os.environ.get(\"LOG_DIR\", \"/workspace/logs\"))\n\n# Ensure directories exist\nSOURCE_DIR.mkdir(parents=True, exist_ok=True)\nOUTPUT_DIR.mkdir(parents=True, exist_ok=True)\nCHECKPOINT_DIR.mkdir(parents=True, exist_ok=True)\nLOG_DIR.mkdir(parents=True, exist_ok=True)\n\n# Pipeline settings\nCHUNK_SIZE = 1000  # Characters per chunk (adjust based on content density)\nCHUNK_OVERLAP = 200  # Character overlap between chunks\n\n# Output formats\nOUTPUT_FORMATS = [\"qa_pairs\", \"multiple_choice\", \"concept_explanations\", \"exam_questions\"]\n\n# Validation settings\nMIN_CONTENT_LENGTH = 50  # Minimum characters for generated content\nMIN_KEYWORD_OVERLAP = 2  # Minimum keywords from source that must appear\nMAX_SIMILARITY_THRESHOLD = 0.95  # For deduplication\n\n# API settings (from environment)\nAPI_BASE = os.environ.get(\"PIPELINE_API_BASE\", \"http://localhost:11434/v1\")\nAPI_KEY = os.environ.get(\"PIPELINE_API_KEY\", \"\")\nMODEL_NAME = os.environ.get(\"PIPELINE_MODEL_NAME\", \"llama3\")\n\n# Batch settings\nBATCH_SIZE = 10\nMAX_RETRIES = 3\nRETRY_DELAY = 1  # seconds backoff\n\n# Chunking strategy\nCHUNKING_STRATEGY = \"section\"  # Options: \"section\", \"paragraph\", \"fixed\"\n",
+    "kind": "FileEditorObservation"
+  },
+  "action_id": "95cb1a71-56db-4046-8466-5576a8690a3e",
+  "kind": "ObservationEvent"
+}

@@ -1,0 +1,34 @@
+{
+  "id": "38baeb55-e30a-4f82-a150-6bd75e60c4e7",
+  "timestamp": "2026-06-18T07:26:53.310040",
+  "source": "environment",
+  "tool_name": "terminal",
+  "tool_call_id": "chatcmpl-tool-ae0e37d5cf874bbb",
+  "observation": {
+    "content": [
+      {
+        "cache_prompt": false,
+        "type": "text",
+        "text": ""
+      }
+    ],
+    "is_error": false,
+    "command": "curl -s -X POST http://127.0.0.1:8011/v1/chat/completions -H \"Content-Type: application/json\" -H \"Authorization: Bearer $PIPELINE_API_KEY\" -d '{\"model\": \"gpt\", \"messages\": [{\"role\": \"user\", \"content\": \"Hello\"}]}' 2>&1 | head -50",
+    "exit_code": 0,
+    "timeout": false,
+    "metadata": {
+      "exit_code": 0,
+      "pid": 1333,
+      "username": "openhands",
+      "hostname": "7f629c6f51bf",
+      "working_dir": "/workspace/project",
+      "py_interpreter_path": "/usr/local/bin/python",
+      "prefix": "",
+      "suffix": "\n[The command completed with exit code 0.]"
+    },
+    "full_output_save_dir": null,
+    "kind": "TerminalObservation"
+  },
+  "action_id": "41f252e9-0eb5-42a7-939d-f284ad1c0827",
+  "kind": "ObservationEvent"
+}

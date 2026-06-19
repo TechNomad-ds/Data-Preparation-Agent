@@ -1,0 +1,36 @@
+{
+  "id": "b7a4fb73-ed49-43cc-b225-1b0a7bc3ddb8",
+  "timestamp": "2026-06-17T17:35:57.376056",
+  "source": "agent",
+  "thought": [
+    {
+      "cache_prompt": false,
+      "type": "text",
+      "text": "The multi-command approach had issues, so I'll use a simpler single-step sed command to insert the missing generate_question_answer function before generate_section_qa.\n</think>\n\n"
+    }
+  ],
+  "reasoning_content": null,
+  "thinking_blocks": [],
+  "responses_reasoning_item": null,
+  "action": {
+    "command": "cat << 'HEREDOC' > /tmp/func.py\n\ndef generate_question_answer(chunk: str, chunk_id: int) -> List[Dict[str, Any]]:\n    qa_pairs = []\n    system_prompt = '''You are an expert legal assistant generating high-quality QA pairs from legal documents.\nFocus on: accurate questions, multiple difficulty levels, substantive legal concepts, self-contained questions,\ncomprehensive answers with legal context, detailed explanations.\nOutput format: JSON with question, answer, explanation, subject, difficulty, question_type.\nGenerate 2-5 high-quality QA pairs.\n'''\n    full_prompt = 'Here is a section from a legal document. Generate high-quality question-answer pairs:\\n\\n' + chunk\n    api_base = os.environ.get(\"PIPELINE_API_BASE\", \"http://host.docker.internal:3000\")\n    api_key = os.environ.get(\"PIPELINE_API_KEY\", \"\")\n    if not api_key:\n        logger.warning(\"API_KEY not set, cannot generate QA pairs\")\n        return []\n    headers = {\"Content-Type\": \"application/json\", \"Authorization\": f\"Bearer {api_key}\"}\n    url = f\"{api_base}/v1/chat/completions\"\n    try:\n        payload = {\"model\": \"qwen2.5-72b-instruct\", \"messages\": [{\"role\": \"system\", \"content\": system_prompt}, {\"role\": \"user\", \"content\": full_prompt}], \"temperature\": 0.7, \"max_tokens\": 2000, \"stream\": False}\n        response = fetch_from_api(api_base, api_key, payload)\n        if response is None or 'choices' not in response or len(response['choices']) == 0:\n            return []\n        content = response['choices'][0]['message']['content']\n        try:\n            qa_pairs = json.loads(content)\n            return qa_pairs\n        except json.JSONDecodeError:\n            import re\n            match = re.search(r'```json\\s*(.*?)\\s```', content, re.DOTALL)\n            if match:\n                try:\n                    qa_pairs = json.loads(match.group(1))\n                    return qa_pairs\n                except:\n                    pass\n            lines = content.strip().split('\\\\n')\n            qa_pairs = []\n            for line in lines:\n                line = line.strip()\n                if line.startswith('{') and line.endswith('}'):\n                    try:\n                        qa_pairs.append(json.loads(line))\n                    except:\n                        continue\n            return qa_pairs\n    except Exception as e:\n        logger.warning(f\"Failed to process API response: {e}\")\n        return []\n\nHEREDOC\n",
+    "is_input": false,
+    "timeout": null,
+    "reset": false,
+    "kind": "TerminalAction"
+  },
+  "tool_name": "terminal",
+  "tool_call_id": "chatcmpl-tool-a6a70fb6678595a2",
+  "tool_call": {
+    "id": "chatcmpl-tool-a6a70fb6678595a2",
+    "responses_item_id": null,
+    "name": "terminal",
+    "arguments": "{\"command\": \"cat << 'HEREDOC' > /tmp/func.py\\n\\ndef generate_question_answer(chunk: str, chunk_id: int) -> List[Dict[str, Any]]:\\n    qa_pairs = []\\n    system_prompt = '''You are an expert legal assistant generating high-quality QA pairs from legal documents.\\nFocus on: accurate questions, multiple difficulty levels, substantive legal concepts, self-contained questions,\\ncomprehensive answers with legal context, detailed explanations.\\nOutput format: JSON with question, answer, explanation, subject, difficulty, question_type.\\nGenerate 2-5 high-quality QA pairs.\\n'''\\n    full_prompt = 'Here is a section from a legal document. Generate high-quality question-answer pairs:\\\\n\\\\n' + chunk\\n    api_base = os.environ.get(\\\"PIPELINE_API_BASE\\\", \\\"http://host.docker.internal:3000\\\")\\n    api_key = os.environ.get(\\\"PIPELINE_API_KEY\\\", \\\"\\\")\\n    if not api_key:\\n        logger.warning(\\\"API_KEY not set, cannot generate QA pairs\\\")\\n        return []\\n    headers = {\\\"Content-Type\\\": \\\"application/json\\\", \\\"Authorization\\\": f\\\"Bearer {api_key}\\\"}\\n    url = f\\\"{api_base}/v1/chat/completions\\\"\\n    try:\\n        payload = {\\\"model\\\": \\\"qwen2.5-72b-instruct\\\", \\\"messages\\\": [{\\\"role\\\": \\\"system\\\", \\\"content\\\": system_prompt}, {\\\"role\\\": \\\"user\\\", \\\"content\\\": full_prompt}], \\\"temperature\\\": 0.7, \\\"max_tokens\\\": 2000, \\\"stream\\\": False}\\n        response = fetch_from_api(api_base, api_key, payload)\\n        if response is None or 'choices' not in response or len(response['choices']) == 0:\\n            return []\\n        content = response['choices'][0]['message']['content']\\n        try:\\n            qa_pairs = json.loads(content)\\n            return qa_pairs\\n        except json.JSONDecodeError:\\n            import re\\n            match = re.search(r'```json\\\\s*(.*?)\\\\s```', content, re.DOTALL)\\n            if match:\\n                try:\\n                    qa_pairs = json.loads(match.group(1))\\n                    return qa_pairs\\n                except:\\n                    pass\\n            lines = content.strip().split('\\\\\\\\n')\\n            qa_pairs = []\\n            for line in lines:\\n                line = line.strip()\\n                if line.startswith('{') and line.endswith('}'):\\n                    try:\\n                        qa_pairs.append(json.loads(line))\\n                    except:\\n                        continue\\n            return qa_pairs\\n    except Exception as e:\\n        logger.warning(f\\\"Failed to process API response: {e}\\\")\\n        return []\\n\\nHEREDOC\\n\", \"summary\": \"Create function file\"}",
+    "origin": "completion"
+  },
+  "llm_response_id": "chatcmpl-89950f9d9ea18e7b",
+  "security_risk": "UNKNOWN",
+  "critic_result": null,
+  "summary": "Create function file",
+  "kind": "ActionEvent"
+}

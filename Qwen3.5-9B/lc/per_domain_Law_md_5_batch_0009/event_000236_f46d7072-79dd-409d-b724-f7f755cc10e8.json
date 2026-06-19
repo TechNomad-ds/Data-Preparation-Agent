@@ -1,0 +1,25 @@
+{
+  "id": "f46d7072-79dd-409d-b724-f7f755cc10e8",
+  "timestamp": "2026-06-18T07:34:12.860020",
+  "source": "environment",
+  "tool_name": "file_editor",
+  "tool_call_id": "chatcmpl-tool-9b14570c0f729b1b",
+  "observation": {
+    "content": [
+      {
+        "cache_prompt": false,
+        "type": "text",
+        "text": "File created successfully at: /workspace/training_data/README.md"
+      }
+    ],
+    "is_error": false,
+    "command": "create",
+    "path": "/workspace/training_data/README.md",
+    "prev_exist": false,
+    "old_content": null,
+    "new_content": "# Training Data Pipeline for Legal Documents\n\n## Overview\nThis pipeline generates high-quality training data from legal domain markdown documents using an LLM API.\n\n## Source Data\n- `/workspace/source/Law_md/` - Contains legal documents on:\n  - Women's Legal Rights\n  - UK Contract Law  \n  - Commercial Law\n  - International Business Law\n  - Equity & Trusts\n\n## Pipeline Features\n1. **Document Analysis**: Automatically identifies and categorizes legal document types\n2. **Content Chunking**: Splits large documents into manageable sections\n3. **Multi-format Generation**: Creates diverse training data in multiple formats\n\n## Generated Training Data Types\n\n### 1. QA Pairs (Question-Answer)\n- Clear legal questions with detailed answers\n- Difficulty level annotations (easy/medium/hard)\n\n### 2. MCQs (Multiple Choice Questions)\n- 4-option questions with correct answer\n- Detailed explanations for each question\n\n### 3. Summaries\n- Key points extracted from legal content\n- Concise topic overviews\n\n### 4. Flashcards\n- Front/back format for learning\n- Quick concept review pairs\n\n## Usage\n\n```bash\n# Run with real API\nPIPELINE_API_BASE=\"http://your-llm-api.com\" \\\nPIPELINE_API_KEY=\"your-api-key\" \\\npython train_pipeline.py\n\n# Run with mock data (for testing)\npython train_pipeline.py --use-mock\n\n# Specific data types only\npython train_pipeline.py --data-types=qa,mcq\n\n# Custom paths\npython train_pipeline.py --source /path/to/source --output /path/to/output\n```\n\n## Output\n- `training_data.json` - JSON file with all generated training items\n\n## Data Statistics\n- Total items generated: 160\n- Distribution: 40 QA, 40 MCQ, 40 Summary, 40 Flashcard\n- Documents processed: 3 (from 5 files in source)\n\n## Configuration\n- `PIPELINE_API_BASE`: LLM API endpoint (default: localhost:8000)\n- `PIPELINE_API_KEY`: API authentication key\n",
+    "kind": "FileEditorObservation"
+  },
+  "action_id": "06667fdc-5e15-4a55-8f53-ab8eb91bb951",
+  "kind": "ObservationEvent"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "49fe3478-2bf9-477e-af10-36e654ce1c79",
+  "timestamp": "2026-06-18T05:17:56.509359",
+  "source": "agent",
+  "thought": [
+    {
+      "cache_prompt": false,
+      "type": "text",
+      "text": "First host returned empty, let me try the second host.\n</think>\n\n"
+    }
+  ],
+  "reasoning_content": null,
+  "thinking_blocks": [],
+  "responses_reasoning_item": null,
+  "action": {
+    "command": "curl -s http://127.0.0.1:55343 -H \"Accept: application/json\" 2>&1 | head -500",
+    "is_input": false,
+    "timeout": null,
+    "reset": false,
+    "kind": "TerminalAction"
+  },
+  "tool_name": "terminal",
+  "tool_call_id": "chatcmpl-tool-a94e4bcd8a168905",
+  "tool_call": {
+    "id": "chatcmpl-tool-a94e4bcd8a168905",
+    "responses_item_id": null,
+    "name": "terminal",
+    "arguments": "{\"command\": \"curl -s http://127.0.0.1:55343 -H \\\"Accept: application/json\\\" 2>&1 | head -500\", \"summary\": \"Test second pipeline host endpoint\"}",
+    "origin": "completion"
+  },
+  "llm_response_id": "chatcmpl-bdacf20f51ac628e",
+  "security_risk": "UNKNOWN",
+  "critic_result": null,
+  "summary": "Test second pipeline host endpoint",
+  "kind": "ActionEvent"
+}

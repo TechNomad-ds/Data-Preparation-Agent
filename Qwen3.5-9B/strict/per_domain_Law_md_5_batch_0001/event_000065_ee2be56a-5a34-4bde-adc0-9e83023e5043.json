@@ -1,0 +1,34 @@
+{
+  "id": "ee2be56a-5a34-4bde-adc0-9e83023e5043",
+  "timestamp": "2026-06-17T17:08:59.680673",
+  "source": "environment",
+  "tool_name": "terminal",
+  "tool_call_id": "chatcmpl-tool-95be2741452ca49c",
+  "observation": {
+    "content": [
+      {
+        "cache_prompt": false,
+        "type": "text",
+        "text": "\"\"\"\nTraining Data Generator Module\n\nGenerates various types of training data from source chunks.\nProduces QA pairs, MCQs, flashcards, scenario analyses, and definitions.\n\"\"\"\n\nimport os\nimport json\nimport random\nfrom typing import List, Dict, Any, Optional\nfrom config import (\n    MAX_CHUNK_SIZE, ORIGINAL_CHUNKS_DIR_OUTPUT\n)\nimport config\n\n\nclass TrainingDataGenerator:\n    \"\"\"\n    Generator for legal training data.\n    Produces multiple formats from source material chunks.\n    \"\"\"\n\n    def __init__(self, mock_client=None):\n        self.mock_client = mock_client\n        self.stats = {\n            'generated': 0,\n            'errors': 0,\n            'by_type': {}\n        }\n\n    def generate_from_chunk(\n        self,\n        chunk: Dict[str, Any],\n        sample_types: List[str] = None,\n        request_format: Dict[str, Any] = None,\n        n_pairs: int = 5\n    ) -> List[Dict[str, Any]]:\n        \"\"\"\n        Generate training samples from a single chunk.\n\n        Args:\n            chunk: Dictionary containing chunk data\n            sample_types: List of types to generate (e.g., 'qa_pair', 'mcq')\n            request_format: Configuration for generation requests\n            n_pairs: Number of samples per type\n\n        Returns:\n            List of generated sample dictionaries\n        \"\"\"\n        samples = []\n        usage = self.stats['by_type']\n\n        if sample_types is None:\n            sample_types = config.DATA_TYPES[:3]  # Default to first 3 types\n\n        chunk_text = chunk['content']\n        chunk_id = chunk['original_filename'] + \"_chunk_\" + str(chunk['position'])\n\n        for sample_type in sample_types:"
+      }
+    ],
+    "is_error": false,
+    "command": "head -60 /workspace/pipeline/generator.py",
+    "exit_code": 0,
+    "timeout": false,
+    "metadata": {
+      "exit_code": 0,
+      "pid": -1,
+      "username": "openhands",
+      "hostname": "c4a305c6891c",
+      "working_dir": "/workspace/project",
+      "py_interpreter_path": "/usr/local/bin/python",
+      "prefix": "",
+      "suffix": "\n[The command completed with exit code 0.]"
+    },
+    "full_output_save_dir": "/workspace/conversations/01c2d51059304e8ba0f081aa9eabfb39/observations",
+    "kind": "TerminalObservation"
+  },
+  "action_id": "0d03f6fd-0552-4547-864d-9294489f393f",
+  "kind": "ObservationEvent"
+}

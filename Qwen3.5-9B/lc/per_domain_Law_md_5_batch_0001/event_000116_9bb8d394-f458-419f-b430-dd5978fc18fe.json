@@ -1,0 +1,34 @@
+{
+  "id": "9bb8d394-f458-419f-b430-dd5978fc18fe",
+  "timestamp": "2026-06-17T17:49:41.943048",
+  "source": "environment",
+  "tool_name": "terminal",
+  "tool_call_id": "chatcmpl-tool-9659cd1d0970db85",
+  "observation": {
+    "content": [
+      {
+        "cache_prompt": false,
+        "type": "text",
+        "text": "python3 -c \"\nimport json\nimport urllib.request\n# Try Host machine API\napi_base = '$PIPELINE_API_BASE'\nsession_key = '$OH_SESSION_API_KEYS_0'\n# Try various endpoints\nendpoints = [\n    f'{api_base}/chat/stream',\n    f'{api_base}/stream/chat',\n    f'{api_base}/api/stream',\n    f'{api_base}/generate/chat',\n    f'{api_base}/openai/v1/chat/completions',\n    f'{api_base}/v1/generation',\n]\nfor url in endpoints:\n    data = json.dumps({\n        'max_tokens': 100,\n        'messages': [{'role': 'user', 'content': 'return JSON'}]\n    }).encode()\n\n    req = urllib.request.Request(url, data=data)\n    req.add_header('Content-Type', 'application/json')\n    req.add_header('Authorization', f'Bearer {session_key}')\n\n    try:\n        with urllib.request.urlopen(req, timeout=20) as resp:\n            print(f'{url}: {resp.status} OK')\n            break\n    except Exception as e:\n        continue\n# Try without authorization header\nprint('\\nTrying without auth:')\nurl = f'{api_base}/v1/chat/completions'\ndata = json.dumps({'model': 'test', 'messages': [{'role': 'user', 'content': 'test'}]}).encode()\nreq = urllib.request.Request(url, data=data)\nreq.add_header('Content-Type', 'application/json')\ntry:\n    with urllib.request.urlopen(req, timeout=10) as resp:\n        print(f'Response: {resp.status}')\nexcept Exception as e:\n    print(f'Without auth: {type(e).__name__}')\n\" 2>&1\n\nTrying without auth:\nWithout auth: HTTPError"
+      }
+    ],
+    "is_error": false,
+    "command": "python3 -c \"\nimport json\nimport urllib.request\n\n# Try Host machine API\napi_base = '$PIPELINE_API_BASE'\nsession_key = '$OH_SESSION_API_KEYS_0'\n\n# Try various endpoints\nendpoints = [\n    f'{api_base}/chat/stream',\n    f'{api_base}/stream/chat', \n    f'{api_base}/api/stream',\n    f'{api_base}/generate/chat',\n    f'{api_base}/openai/v1/chat/completions',\n    f'{api_base}/v1/generation',\n]\n\nfor url in endpoints:\n    data = json.dumps({\n        'max_tokens': 100,\n        'messages': [{'role': 'user', 'content': 'return JSON'}]\n    }).encode()\n    \n    req = urllib.request.Request(url, data=data)\n    req.add_header('Content-Type', 'application/json')\n    req.add_header('Authorization', f'Bearer {session_key}')\n    \n    try:\n        with urllib.request.urlopen(req, timeout=20) as resp:\n            print(f'{url}: {resp.status} OK')\n            break\n    except Exception as e:\n        continue\n\n# Try without authorization header\nprint('\\nTrying without auth:')\nurl = f'{api_base}/v1/chat/completions'\ndata = json.dumps({'model': 'test', 'messages': [{'role': 'user', 'content': 'test'}]}).encode()\nreq = urllib.request.Request(url, data=data)\nreq.add_header('Content-Type', 'application/json')\ntry:\n    with urllib.request.urlopen(req, timeout=10) as resp:\n        print(f'Response: {resp.status}')\nexcept Exception as e:\n    print(f'Without auth: {type(e).__name__}')\n\" 2>&1",
+    "exit_code": 0,
+    "timeout": false,
+    "metadata": {
+      "exit_code": 0,
+      "pid": -1,
+      "username": "openhands",
+      "hostname": "871e6de47290",
+      "working_dir": "/workspace/project",
+      "py_interpreter_path": "/usr/local/bin/python",
+      "prefix": "",
+      "suffix": "\n[The command completed with exit code 0.]"
+    },
+    "full_output_save_dir": "/workspace/conversations/c74af0d094f748caa746d01aa1bf1d1a/observations",
+    "kind": "TerminalObservation"
+  },
+  "action_id": "551229fe-f79a-4663-aaeb-8861a2ccca25",
+  "kind": "ObservationEvent"
+}

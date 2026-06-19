@@ -1,0 +1,34 @@
+{
+  "id": "b94db280-5e89-451a-b30a-8d9193a66890",
+  "timestamp": "2026-06-17T14:00:20.473113",
+  "source": "environment",
+  "tool_name": "terminal",
+  "tool_call_id": "chatcmpl-tool-be86e8199329cadf",
+  "observation": {
+    "content": [
+      {
+        "cache_prompt": false,
+        "type": "text",
+        "text": "if not length_passed:\n            invalid_count += 1\n            if sample.answer[:50] not in invalid_reasons:\n                invalid_reasons[sample.answer[:50]] = 0\n            invalid_reasons[sample.answer[:50]] += 1\n            continue\n\n        # Relevance validation\n        relevance_passed = validator.validate_relevance(sample.context, sample.answer).passed\n\n        # Format validation\n        format_passed = validator.validate_format(sample).passed\n\n        overall_passed = length_passed and relevance_passed and format_passed\n\n        if overall_passed:\n            valid_samples.append(sample)\n        else:\n            invalid_count += 1\n            invalid_reasons[sample.answer[:20]] = invalid_reasons.get(sample.answer[:20], 0) + 1\n\n    print(f\"Valid samples: {len(valid_samples)}\")\n    print(f\"Invalid samples: {invalid_count}\")\n    if invalid_reasons:\n        print(\"\\nInvalid reasons by sample prefix:\")\n        for prefix, count in list(invalid_reasons.items())[:5]:\n            print(f\"  [{prefix}]...: {count} samples\")\n\n    # Save samples\n    print(f\"\\nSaving {len(valid_samples)} valid samples to JSONL...\")\n\n    with open(output_dir / \"training_data.jsonl\", 'w') as f:\n        for i, sample in enumerate(valid_samples):\n            record = sample.to_json()\n            record[\"id_counter\"] = sample_counter[(sample.source_file, sample.chunk_path)]\n            f.write(json.dumps(record) + '\\n')\n\n    print(f\"Saved training_data.jsonl ({len(valid_samples)} samples)\")\n\n    # Coverage stats\n    total_chunks = len(source_parser.parse_files())"
+      }
+    ],
+    "is_error": false,
+    "command": "sed -n '830,870p' /workspace/pipeline/llm_pipeline.py",
+    "exit_code": 0,
+    "timeout": false,
+    "metadata": {
+      "exit_code": 0,
+      "pid": -1,
+      "username": "openhands",
+      "hostname": "8add7672cc09",
+      "working_dir": "/workspace",
+      "py_interpreter_path": "/usr/local/bin/python",
+      "prefix": "",
+      "suffix": "\n[The command completed with exit code 0.]"
+    },
+    "full_output_save_dir": "/workspace/conversations/04136259866e47f0924c71d64437ea7f/observations",
+    "kind": "TerminalObservation"
+  },
+  "action_id": "5f490129-cf7b-4af1-afcc-59b7897af746",
+  "kind": "ObservationEvent"
+}

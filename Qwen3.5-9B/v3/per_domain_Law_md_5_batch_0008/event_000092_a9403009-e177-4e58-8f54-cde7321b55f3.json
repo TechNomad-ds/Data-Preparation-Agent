@@ -1,0 +1,25 @@
+{
+  "id": "a9403009-e177-4e58-8f54-cde7321b55f3",
+  "timestamp": "2026-06-18T05:06:56.750156",
+  "source": "environment",
+  "tool_name": "file_editor",
+  "tool_call_id": "chatcmpl-tool-9c1f64d3706af6d0",
+  "observation": {
+    "content": [
+      {
+        "cache_prompt": false,
+        "type": "text",
+        "text": "Here's the result of running `cat -n` on /tmp/saved_part.py:\n     1\t#!/usr/bin/env python3\n     2\t\"\"\"\n     3\tLegal Text Training Data Pipeline\n     4\t\n     5\tThis pipeline reads legal textbooks from the source directory and produces\n     6\thigh-quality training data via LLM API calls.\n     7\t\n     8\tProduces:\n     9\t- Multiple Choice Questions (MCQs)\n    10\t- QA Pairs (direct questions with answers)\n    11\t- Complex Reasoning Questions\n    12\t- Definition/Flashcard pairs\n    13\t- True/False with explanations\n    14\t\n    15\tAll outputs are in JSONL format for easy consumption by downstream training pipelines.\n    16\t\"\"\"\n    17\t\n    18\timport argparse\n    19\timport json\n    20\timport os\n    21\timport sys\n    22\tfrom pathlib import Path\n    23\tfrom typing import List, Dict, Any, Optional\n    24\timport time\n    25\t\n    26\t\n    27\tclass LegalDataGenerator:\n    28\t    \"\"\"Generate training data from legal texts via LLM API.\"\"\"\n    29\t    \n    30\t    SEED_PROMPTS = {\n    31\t        \"mcq\": \"\"\"You are an expert legal educator. Based on the provided text, create Multiple Choice Questions (MCQs).\n    32\t\n    33\tRequirements:\n    34\t- Create 5-8 MCQs\n    35\t- Each question should test understanding, not just recall\n    36\t- Include 4 answer choices (A, B, C, D)\n    37\t- Exactly one correct answer\n    38\t- Provide the correct answer and explanation citing the relevant text\n    39\t\n    40\tFormat as JSON array with keys: \"id\", \"question\", \"options\", \"correct_answer\" (A-D), \"explanation\"\n    41\t\n    42\tText content:\n    43\t{text}\"\"\",\n    44\t        \n    45\t        \"qa\": \"\"\"You are an expert legal educator. Based on the provided text, create Question-Answer pairs.\n    46\t\n    47\tRequirements:\n    48\t- Create 5 direct QA pairs that extract key information\n    49\t- Create 5-7 complex reasoning questions that require analysis and application\n    50\t- Questions should be self-contained and understandable without seeing the source text\n"
+      }
+    ],
+    "is_error": false,
+    "command": "view",
+    "path": "/tmp/saved_part.py",
+    "prev_exist": true,
+    "old_content": null,
+    "new_content": null,
+    "kind": "FileEditorObservation"
+  },
+  "action_id": "1cdb6c83-1083-467e-8f2e-b1fa5e1373a6",
+  "kind": "ObservationEvent"
+}

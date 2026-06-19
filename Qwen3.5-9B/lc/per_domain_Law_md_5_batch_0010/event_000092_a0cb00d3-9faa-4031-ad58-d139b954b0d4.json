@@ -1,0 +1,34 @@
+{
+  "id": "a0cb00d3-9faa-4031-ad58-d139b954b0d4",
+  "timestamp": "2026-06-18T08:43:47.651803",
+  "source": "environment",
+  "tool_name": "terminal",
+  "tool_call_id": "chatcmpl-tool-a4f6fa53c4cccd6a",
+  "observation": {
+    "content": [
+      {
+        "cache_prompt": false,
+        "type": "text",
+        "text": "python3 << 'ENDPYTHON'\ncode = r'''import os, json\nfrom pathlib import Path\nimport urllib.request\ndef instr(p):\n    return {\"QA\":\"Generate 10 Q&A pairs with difficulty, answer, explanation\",\"MCQ\":\"Generate 6 MCQs with options A-D, correct answer, explanation\",\"SUM\":\"Generate summary with simple/intermediate/advanced sections\",\"EXER\":\"Generate 6 exercises with problems and solutions\"}.get(p,\"Train data\")\ndef main():\n    b = os.getenv(\"PIPELINE_API_BASE\")\n    k = os.getenv(\"PIPELINE_API_KEY\")\n    if not b or not k:\n        print(\"Error: API credentials required\")\n        return\n    print(\"Legal Data Pipeline\")\n\n    h = {\"Authorization\": \"Bearer \" + k, \"Content-Type\": \"application/json\"}\n    s = Path(\"/workspace/source\")\n    o = Path(\"/workspace/output\")\n\n    docs = {}\n    for f in s.glob(\"Law_md/*.md\"):\n        docs[str(f)] = open(str(f), \"r\", encoding=\"utf-8\").read()\n\n    print(f\"Loaded {len(docs)} documents\")\n    d = {\"qa\": [], \"mcq\": [], \"sums\": [], \"exer\": []}\n\n    for df, content in docs.items():\n        name = Path(df).stem\n        for kind in [\"QA\", \"MCQ\", \"SUM\", \"EXER\"]:\n            payload = {\"type\": \"text\", \"input_text\": content, \"purpose\": kind, \"generation\": {\"instruction\": instr(kind), \"params\": {\"tokens\": {\"min\": 200, \"max\": 5000}}}}\n            req = urllib.request.Request(f\"{b}/api/v1/process/text\", data=json.dumps(payload).encode(), headers=h, method=\"POST\")\n            try:\n                with urllib.request.urlopen(req, timeout=180) as resp:\n                    r = json.loads(resp.read().decode())\n                    if kind == \"SUM\":\n                        d[\"sums\"].append({\"doc\": name, **r.get(\"summary\", {})})\n                    elif kind == \"QA\":\n                        d[\"qa\"].extend(r.get(\"qa_pairs\", []))\n                    elif kind == \"MCQ\":\n                        d[\"mcq\"].extend(r.get(\"mcq\", []))\n                    else:\n                        d[\"exer\"].extend(r.get(\"exercises\", []))\n            except Exception as e:\n                print(f\"Error with {df} ({kind}): {e}\")\n\n    o.mkdir(parents=True, exist_ok=True)\n    for nm, dat in d.items():\n        with open(o / (nm + \".json\"), \"w\") as f:\n            json.dump(dat, f, indent=2, ensure_ascii=False)\n\n    with open(o / \"report.txt\", \"w\") as f:\n        f.write(\"Legal Training Data Report\\n\" + \"=\"*50 + \"\\n\\n\")\n        for nm, cnt in d.items():\n            f.write(f\"{nm}: {len(cnt)} items\\n\")\n\n    print(\"Saved to\", o)\n    for nm, cnt in d.items():\n        print(f\"  {nm}: {len(cnt)} items\")\nif __name__ == \"__main__\":\n    main()\n'''\nwith open(\"/workspace/genlegal_<secret-hidden>.py\", \"w\") as f:\n    f.write(code)\nprint(\"Created genlegal_<secret-hidden>.py\")\nENDPYTHON\nCreated genlegal_<secret-hidden>.py"
+      }
+    ],
+    "is_error": false,
+    "command": "python3 << 'ENDPYTHON'\ncode = r'''import os, json\nfrom pathlib import Path\nimport urllib.request\n\ndef instr(p):\n    return {\"QA\":\"Generate 10 Q&A pairs with difficulty, answer, explanation\",\"MCQ\":\"Generate 6 MCQs with options A-D, correct answer, explanation\",\"SUM\":\"Generate summary with simple/intermediate/advanced sections\",\"EXER\":\"Generate 6 exercises with problems and solutions\"}.get(p,\"Train data\")\n\ndef main():\n    b = os.getenv(\"PIPELINE_API_BASE\")\n    k = os.getenv(\"PIPELINE_API_KEY\")\n    if not b or not k:\n        print(\"Error: API credentials required\")\n        return\n    print(\"Legal Data Pipeline\")\n    \n    h = {\"Authorization\": \"Bearer \" + k, \"Content-Type\": \"application/json\"}\n    s = Path(\"/workspace/source\")\n    o = Path(\"/workspace/output\")\n    \n    docs = {}\n    for f in s.glob(\"Law_md/*.md\"):\n        docs[str(f)] = open(str(f), \"r\", encoding=\"utf-8\").read()\n    \n    print(f\"Loaded {len(docs)} documents\")\n    d = {\"qa\": [], \"mcq\": [], \"sums\": [], \"exer\": []}\n    \n    for df, content in docs.items():\n        name = Path(df).stem\n        for kind in [\"QA\", \"MCQ\", \"SUM\", \"EXER\"]:\n            payload = {\"type\": \"text\", \"input_text\": content, \"purpose\": kind, \"generation\": {\"instruction\": instr(kind), \"params\": {\"tokens\": {\"min\": 200, \"max\": 5000}}}}\n            req = urllib.request.Request(f\"{b}/api/v1/process/text\", data=json.dumps(payload).encode(), headers=h, method=\"POST\")\n            try:\n                with urllib.request.urlopen(req, timeout=180) as resp:\n                    r = json.loads(resp.read().decode())\n                    if kind == \"SUM\":\n                        d[\"sums\"].append({\"doc\": name, **r.get(\"summary\", {})})\n                    elif kind == \"QA\":\n                        d[\"qa\"].extend(r.get(\"qa_pairs\", []))\n                    elif kind == \"MCQ\":\n                        d[\"mcq\"].extend(r.get(\"mcq\", []))\n                    else:\n                        d[\"exer\"].extend(r.get(\"exercises\", []))\n            except Exception as e:\n                print(f\"Error with {df} ({kind}): {e}\")\n    \n    o.mkdir(parents=True, exist_ok=True)\n    for nm, dat in d.items():\n        with open(o / (nm + \".json\"), \"w\") as f:\n            json.dump(dat, f, indent=2, ensure_ascii=False)\n    \n    with open(o / \"report.txt\", \"w\") as f:\n        f.write(\"Legal Training Data Report\\n\" + \"=\"*50 + \"\\n\\n\")\n        for nm, cnt in d.items():\n            f.write(f\"{nm}: {len(cnt)} items\\n\")\n    \n    print(\"Saved to\", o)\n    for nm, cnt in d.items():\n        print(f\"  {nm}: {len(cnt)} items\")\n\nif __name__ == \"__main__\":\n    main()\n'''\nwith open(\"/workspace/genlegal_pipeline.py\", \"w\") as f:\n    f.write(code)\nprint(\"Created genlegal_pipeline.py\")\nENDPYTHON",
+    "exit_code": 0,
+    "timeout": false,
+    "metadata": {
+      "exit_code": 0,
+      "pid": -1,
+      "username": "openhands",
+      "hostname": "985d547c61e0",
+      "working_dir": "/workspace",
+      "py_interpreter_path": "/usr/local/bin/python",
+      "prefix": "",
+      "suffix": "\n[The command completed with exit code 0.]"
+    },
+    "full_output_save_dir": "/workspace/conversations/510b5aac757342d79a8440f37f70e0d0/observations",
+    "kind": "TerminalObservation"
+  },
+  "action_id": "5f0bc0a6-1eaa-46a1-a88c-da2377cbb133",
+  "kind": "ObservationEvent"
+}

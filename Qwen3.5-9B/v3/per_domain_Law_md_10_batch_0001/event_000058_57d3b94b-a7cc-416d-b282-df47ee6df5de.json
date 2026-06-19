@@ -1,0 +1,36 @@
+{
+  "id": "57d3b94b-a7cc-416d-b282-df47ee6df5de",
+  "timestamp": "2026-06-18T11:13:14.224320",
+  "source": "agent",
+  "thought": [
+    {
+      "cache_prompt": false,
+      "type": "text",
+      "text": "Let me try different common API endpoints to find the right one.\n</think>\n\n"
+    }
+  ],
+  "reasoning_content": null,
+  "thinking_blocks": [],
+  "responses_reasoning_item": null,
+  "action": {
+    "command": "curl -s -H \"Authorization: Bearer $PIPELINE_API_KEY\" \"$PIPELINE_API_BASE/chat/completions\" -d '{\"model\": \"default\", \"messages\": [{\"role\": \"user\", \"content\": \"Hello\"}]}' 2>/dev/null | head -100",
+    "is_input": false,
+    "timeout": null,
+    "reset": false,
+    "kind": "TerminalAction"
+  },
+  "tool_name": "terminal",
+  "tool_call_id": "chatcmpl-tool-b147655128f89508",
+  "tool_call": {
+    "id": "chatcmpl-tool-b147655128f89508",
+    "responses_item_id": null,
+    "name": "terminal",
+    "arguments": "{\"command\": \"curl -s -H \\\"Authorization: Bearer $PIPELINE_API_KEY\\\" \\\"$PIPELINE_API_BASE/chat/completions\\\" -d '{\\\"model\\\": \\\"default\\\", \\\"messages\\\": [{\\\"role\\\": \\\"user\\\", \\\"content\\\": \\\"Hello\\\"}]}' 2>/dev/null | head -100\", \"summary\": \"Try chat completions endpoint\"}",
+    "origin": "completion"
+  },
+  "llm_response_id": "chatcmpl-8310a7269fbbc0f4",
+  "security_risk": "UNKNOWN",
+  "critic_result": null,
+  "summary": "Try chat completions endpoint",
+  "kind": "ActionEvent"
+}

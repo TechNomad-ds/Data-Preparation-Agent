@@ -1,0 +1,25 @@
+{
+  "id": "fcf5f6cf-46c6-4b58-82a6-416e8675801d",
+  "timestamp": "2026-06-17T18:10:05.421910",
+  "source": "environment",
+  "tool_name": "file_editor",
+  "tool_call_id": "chatcmpl-tool-957bfe78f86bca54",
+  "observation": {
+    "content": [
+      {
+        "cache_prompt": false,
+        "type": "text",
+        "text": "File created successfully at: /workspace/pipeline/legal_training_data_pipeline/Makefile"
+      }
+    ],
+    "is_error": false,
+    "command": "create",
+    "path": "/workspace/pipeline/legal_training_data_pipeline/Makefile",
+    "prev_exist": false,
+    "old_content": null,
+    "new_content": "# Legal Training Data Pipeline - Makefile\n#\n# Usage: make [target]\n#\n# Targets:\n#   all        - Run the pipeline (default)\n#   run        - Run the pipeline\n#   test       - Run smoke tests\n#   validate   - Validate source files\n#   clean      - Clean up generated files\n#   help       - Show this help message\n\n.PHONY: all run test validate clean help\n\nSHELL := /bin/bash\n\n# Source and output directories\nSOURCE_DIR ?= /workspace/source\nOUTPUT_DIR ?= /workspace/pipeline/legal_training_data_pipeline/data\n\n# Default target: run the pipeline\nall: run\n\n# Run the pipeline\nrun:\n\t@echo \"Running Legal Training Data Pipeline...\"\n\t@python3 run_pipeline.py \\\n\t\t--source-dir $(SOURCE_DIR) \\\n\t\t--output-dir $(OUTPUT_DIR)\n\n# Run with resume\nrun-resume:\n\t@echo \"Running Pipeline with Resume (if checkpoint exists)...\"\n\t@python3 run_pipeline.py \\\n\t\t--source-dir $(SOURCE_DIR) \\\n\t\t--output-dir $(OUTPUT_DIR) \\\n\t\t--resume\n\n# Run smoke tests with mock data\ntest:\n\t@echo \"Running Smoke Tests...\"\n\t@python3 smoke_test.py\n\n# Validate source files\nvalidate:\n\t@echo \"Validating Source Files...\"\n\t@find $(SOURCE_DIR) -name \"*.md\" -type f | while read file; do \\\n\t\techo \"$$file\"; \\\n\t\tlsize=$$(stat -c%s \"$$file\" 2>/dev/null || stat -f%z \"$$file\" 2>/dev/null); \\\n\t\tlcount=$$(grep -c \"[^[:space:]]\" \"$$file\" 2>/dev/null || echo 0); \\\n\t\techo \"  Size: $$lsize bytes, Lines: $$lcount\"; \\\n\tdone\n\n# List output files\nlist-outputs:\n\t@echo \"Output Files:\"\n\t@ls -la $(OUTPUT_DIR)/ 2>/dev/null || echo \"No output files found\"\n\n# Clean generated files\nclean:\n\t@echo \"Cleaning up generated files...\"\n\t@rm -f $(OUTPUT_DIR)/*.json $(OUTPUT_DIR)/*.txt\n\t@rm -f /workspace/pipeline/legal_training_data_pipeline/data/pipeline_checkpoint.json\n\t@echo \"Clean complete.\"\n\n# Show help\nhelp:\n\t@echo \"Legal Training Data Pipeline\"\n\t@echo \"\"\n\t@echo \"Usage: make [target]\"\n\t@echo \"\"\n\t@echo \"Targets:\"\n\t@echo \"  all        - Run the pipeline (default)\"\n\t@echo \"  run        - Run the pipeline\"\n\t@echo \"  run-resume - Continue from last checkpoint\"\n\t@echo \"  test       - Run smoke tests\"\n\t@echo \"  validate   - Validate source files\"\n\t@echo \"  clean      - Clean up generated files\"\n\t@echo \"  help       - Show this help message\"\n\t@echo \"\"\n\t@echo \"Examples:\"\n\t@echo \"  make run                           # Run pipeline from scratch\"\n\t@echo \"  make run-resume                    # Continue where last run left off\"\n\t@echo \"  make validate                      # Check source files\"\n\t@echo \"  make clean                         # Remove generated files\"\n\t@echo \"  make test                          # Run smoke tests\"\n\t@echo \"\"\n\t@echo \"Environment Variables:\"\n\t@echo \"  PIPELINE_API_BASE  - LLM API base URL\"\n\t@echo \"  PIPELINE_API_KEY   - LLM API key\"\n\t@echo \"  PIPELINE_MODEL     - LLM model name\"\n\t@echo \"\"\n",
+    "kind": "FileEditorObservation"
+  },
+  "action_id": "5095c82e-f826-4d42-b4f8-567b55ee00ed",
+  "kind": "ObservationEvent"
+}

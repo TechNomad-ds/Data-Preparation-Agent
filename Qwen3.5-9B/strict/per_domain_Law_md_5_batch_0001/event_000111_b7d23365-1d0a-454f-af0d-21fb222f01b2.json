@@ -1,0 +1,25 @@
+{
+  "id": "b7d23365-1d0a-454f-af0d-21fb222f01b2",
+  "timestamp": "2026-06-17T17:12:40.965183",
+  "source": "environment",
+  "tool_name": "file_editor",
+  "tool_call_id": "chatcmpl-tool-8ddd2e41868826a2",
+  "observation": {
+    "content": [
+      {
+        "cache_prompt": false,
+        "type": "text",
+        "text": "File created successfully at: /workspace/pipeline/README.md"
+      }
+    ],
+    "is_error": false,
+    "command": "create",
+    "path": "/workspace/pipeline/README.md",
+    "prev_exist": false,
+    "old_content": null,
+    "new_content": "# Legal Training Data Pipeline\n\nA production-ready pipeline for generating legal training data from source documents via batch API calls.\n\n## Overview\n\nThis pipeline analyzes legal source data and produces diverse training data formats:\n- **QA Pairs**: Question-answer pairs about legal concepts\n- **Multiple Choice Questions (MCQ)**: Assessment questions with answers and explanations\n- **Flashcards**: Study cards with front/back legal definitions\n- **Scenario Analysis**: Case study scenarios with analysis recommendations\n- **Definitions**: Legal term definitions with context\n\n## Features\n\n- **Structure-aware chunking**: Respects document hierarchy (articles, sections, chapters)\n- **Mock LLM support**: Safe smoke testing without real API calls\n- **Comprehensive validation**: Content relevance, deduplication, anti-pattern detection\n- **Progress tracking**: Checkpoint/resume capability\n- **Coverage reporting**: Track which source chunks were processed\n\n## Quick Start\n\n### Prerequisites\n- Python 3.8+\n- Environment variables:\n  - `PIPELINE_API_BASE`: Base URL for LLM API (or use mock)\n  - `PIPELINE_API_KEY`: API key for authentication\n\n### Installation\n\n```bash\ncd /workspace/pipeline\npip install -r requirements.txt\n```\n\n### Run the Pipeline\n\n#### Basic run (all source documents):\n```bash\nmake all\n```\n\n#### Process specific number of chunks:\n```bash\nPIPELINE_CHUNK_COUNT=100 make run\n```\n\n#### Generate only specific data types:\n```bash\nPIPELINE_TYPES=\"qa_pairs,mcq\" make run\n```\n\n## Configuration\n\nEdit `config.py` to customize:\n\n- **Source/Output paths**\n- **Chunking parameters** (size, overlap)\n- **Data types** to generate\n- **Validation thresholds**\n- **Retry behavior**\n\n## Output Structure\n\n```\n./output/\n\u251c\u2500\u2500 chunks/              # Chunked source documents (JSON)\n\u251c\u2500\u2500 generated_data/\n\u2502   \u251c\u2500\u2500 all_training_data.json    # All generated samples\n\u2502   \u251c\u2500\u2500 data_by_type.json         # Count by sample type\n\u2502   \u251c\u2500\u2500 validated_training_data.json    # After validation\n\u2502   \u251c\u2500\u2500 validation_summary.json    # Validation metrics\n\u2502   \u2514\u2500\u2500 final_training_data.json   # After deduplication\n\u251c\u2500\u2500 progress.json        # Resume state\n\u2514\u2500\u2500 statistics.json      # Final stats\n```\n\n## Modules\n\n- **config.py**: Pipeline configuration\n- **chunk.py**: Document chunking logic\n- **generator.py**: Training data generation\n- **validator.py**: Content validation and deduplication\n- **pipeline.py**: Main orchestrator\n- **mock_llm.py**: Mock LLM client for safe testing\n- **run_pipeline.py**: Entry point script\n\n## Validation Rules\n\nSamples are filtered for:\n- **Content relevance**: Keyword overlap with source chunk\n- **Deduplication**: Remove near-duplicates\n- **Anti-patterns**: Reject source-anchored questions, meta-commentary\n- **Basic format**: Minimum length checks\n\n## Extending\n\n### Adding new data types\n1. Add to `config.DATA_TYPES`\n2. Implement `_generate_newtype()` in `generator.py`\n3. Add validation logic in `validator.py`\n\n### Custom prompts\nModify the prompt templates in the generation methods in `generator.py`.\n\n## Troubleshooting\n\n### Resume from interrupted run\n```bash\npip install -r requirements.txt\nmake run  # Resumes from progress.json\n```\n\n### Check what was processed\n```bash\ncat output/progress.json\n```\n\n### Run smoke test only\n```bash\nmake smoke-test\n```\n\n## License\n\nInternal use only.\n",
+    "kind": "FileEditorObservation"
+  },
+  "action_id": "3051a2f7-6ca2-411d-85a6-454229191c86",
+  "kind": "ObservationEvent"
+}

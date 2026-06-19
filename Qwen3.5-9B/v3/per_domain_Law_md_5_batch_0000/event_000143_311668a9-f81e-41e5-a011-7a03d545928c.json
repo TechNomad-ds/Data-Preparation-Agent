@@ -1,0 +1,25 @@
+{
+  "id": "311668a9-f81e-41e5-a011-7a03d545928c",
+  "timestamp": "2026-06-17T14:32:51.664957",
+  "source": "environment",
+  "tool_name": "file_editor",
+  "tool_call_id": "chatcmpl-tool-aa2ff536f1f475de",
+  "observation": {
+    "content": [
+      {
+        "cache_prompt": false,
+        "type": "text",
+        "text": "No replacement was performed, old_str `#!/usr/bin/env python3\n\"\"\"\nMain entry point for the Legal Domain Post-Training Data Pipeline\n\"\"\"\n\nimport sys\nfrom generate_training_data import main, PipelineConfig, run_<secret-hidden>\n\nif __name__ == \"__main__\":\n    try:\n        results = main()\n        print(\"\\n\" + \"=\" * 60)\n        print(\"Pipeline Summary:\")\n        print(\"=\" * 60)\n        print(f\"Documents processed: {results['totals']['documents_processed']}\")\n        print(f\"Chunks processed: {results['totals']['chunks_processed']}\")\n        print(f\"Total QA generated: {results['totals']['total_qa_generated']}\")\n        print(f\"Validated: {results['totals']['validation_passed']}\")\n        print(f\"Failed: {results['totals']['validation_failed']}\")\n        print(\"=\" * 60)\n        sys.exit(0)\n    except KeyboardInterrupt:\n        print(\"\\nPipeline interrupted by user\")\n        sys.exit(130)\n    except Exception as e:\n        print(f\"\\nPipeline failed: {e}\", file=sys.stderr)\n        sys.exit(1)` did not appear verbatim in /workspace/post_training_data_pipeline/run.py."
+      }
+    ],
+    "is_error": true,
+    "command": "str_replace",
+    "path": null,
+    "prev_exist": true,
+    "old_content": null,
+    "new_content": null,
+    "kind": "FileEditorObservation"
+  },
+  "action_id": "543080da-1fa4-4f8b-a9ce-cead7ed6ba6a",
+  "kind": "ObservationEvent"
+}

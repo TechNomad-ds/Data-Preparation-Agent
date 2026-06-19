@@ -1,0 +1,34 @@
+{
+  "id": "2b80f4ee-0f01-4544-84c0-379c7ccf0fca",
+  "timestamp": "2026-06-18T05:11:34.292224",
+  "source": "environment",
+  "tool_name": "terminal",
+  "tool_call_id": "chatcmpl-tool-b101567f8188ecab",
+  "observation": {
+    "content": [
+      {
+        "cache_prompt": false,
+        "type": "text",
+        "text": "{\"detail\":\"Not Found\"}"
+      }
+    ],
+    "is_error": false,
+    "command": "curl -s -X POST http://host.docker.internal:3000/generate -H \"Content-Type: application/json\" -H \"x-api-key: PIPELINE_API_KEY\" -d '{\"prompt\": \"test\"}' 2>&1 | head -100",
+    "exit_code": 0,
+    "timeout": false,
+    "metadata": {
+      "exit_code": 0,
+      "pid": -1,
+      "username": "openhands",
+      "hostname": "b732c288104f",
+      "working_dir": "/workspace",
+      "py_interpreter_path": "/usr/local/bin/python",
+      "prefix": "",
+      "suffix": "\n[The command completed with exit code 0.]"
+    },
+    "full_output_save_dir": "/workspace/conversations/cecabd4f4c484d60b4ad97219eee59b2/observations",
+    "kind": "TerminalObservation"
+  },
+  "action_id": "51417866-ec67-4a25-81cb-eb2fdd756620",
+  "kind": "ObservationEvent"
+}

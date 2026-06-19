@@ -1,0 +1,34 @@
+{
+  "id": "2cf0f3db-b33f-4702-946c-4bd7f1c4b755",
+  "timestamp": "2026-06-17T15:46:42.717231",
+  "source": "environment",
+  "tool_name": "terminal",
+  "tool_call_id": "chatcmpl-tool-a02218efabb09907",
+  "observation": {
+    "content": [
+      {
+        "cache_prompt": false,
+        "type": "text",
+        "text": "% Total    % Received % Xferd  Average Speed   Time    Time     Time  Current\n                                 Dload  Upload   Total   Spent    Left  Speed\n  0     0    0     0    0     0      0      0 --:--:--  0:00:10 --:--:--     0\ncurl: (28) Connection timed out after 10002 milliseconds"
+      }
+    ],
+    "is_error": false,
+    "command": "curl --connect-timeout 10 http://google.com 2>&1 | head -10",
+    "exit_code": 0,
+    "timeout": false,
+    "metadata": {
+      "exit_code": 0,
+      "pid": -1,
+      "username": "openhands",
+      "hostname": "0cf355e250db",
+      "working_dir": "/workspace/project",
+      "py_interpreter_path": "/usr/local/bin/python",
+      "prefix": "",
+      "suffix": "\n[The command completed with exit code 0.]"
+    },
+    "full_output_save_dir": "/workspace/conversations/865fa3e9aa15435282116c07f9cf40db/observations",
+    "kind": "TerminalObservation"
+  },
+  "action_id": "f365a6a9-d680-4cfb-951c-bbaa63c3a108",
+  "kind": "ObservationEvent"
+}

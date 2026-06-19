@@ -1,0 +1,34 @@
+{
+  "id": "af57c9bf-b95f-41ff-bd09-26d308c36718",
+  "timestamp": "2026-06-17T22:40:14.630708",
+  "source": "environment",
+  "tool_name": "terminal",
+  "tool_call_id": "chatcmpl-tool-b009f716e3937c22",
+  "observation": {
+    "content": [
+      {
+        "cache_prompt": false,
+        "type": "text",
+        "text": "Chunker content:\n  1: \"\"\"\n  2: Semantic Chunker for Legal Document Processing\n  3: Splits documents into coherent semantic chunks based on structure markers.\n  4: \"\"\"\n  5:\n  6: import re\n  7: from typing import List, Dict, Any\n  8: from dataclasses import dataclass, asdict\n  9: from datetime import datetime\n 10:\n 11:\n 12: @dataclass\n 13: class Chunk:\n 14:     \"\"\"Represents a semantic chunk of text from source documents.\"\"\"\n 15:     chunk_id: str\n 16:     original_filename: str\n 17:     section_title: str\n 18:     section_level: int  # 0 = main title, 1 = header, 2 = subheader, etc.\n 19:     content: str\n 20:     start_line: int\n 21:     end_line: int\n 22:     word_count: int\n 23:     metadata: Dict[str, Any]\n 24:\n 25:\n 26: class LegalDocumentChunker:\n 27:     \"\"\"\n 28:     Chunker that splits legal documents into semantically meaningful chunks\n 29:     based on markdown structure and section headers.\n 30:     \"\"\"\n 31:\n 32:     # Patterns for identifying different hierarchy levels\n 33:     PATTERNS = {\n 34:         0: re.compile(r'^#\\s+(.+)$'),  # H1 - Main title\n 35:         1: re.compile(r'^#{1,2}\\s+(.+)$'),  # H1-2 - Chapter/Unit titles\n 36:         2: re.compile(r'^#{2,3}\\s+(.+)$'),  # H2-H3 - Section titles\n 37:         3: re.compile(r'^#{3,4}\\s+(.+)$'),  # H3-H4 - Subsection titles\n 38:         4: re.compile(r'^#{4,5}\\s+(.+)$'),  # H4-H5 - Minor sections\n 39:     }\n 40:\n 41:     def __init__(self):\n 42:         self.chunks: List[Chunk] = []\n 43:         self.chunk_counter = 0\n 44:\n 45:     def chunk_document(self, content: str, filename: str) -> List[Chunk]:\n 46:         \"\"\"\n 47:         Split a document into semantic chunks.\n 48:\n 49:         Args:\n 50:             content: Full document text\n 51:             filename: Original filename of the document\n 52:\n 53:         Returns:\n 54:             List of Chunk objects\n 55:         \"\"\"\n 56:         self.chunk_counter = 0\n 57:         lines = content.split('\\n')\n 58:         chunks = []\n 59:\n 60:         current_chunk_content = []\n 61:         current_section = \"\"\n 62:         current_section_level = 0\n 63:         current_start_line = 0\n 64:\n 65:         for line_num, line in enumerate(lines, 1):\n 66:             section = self._find_section(line)\n 67:             section_header = self._get_section_header(line)\n 68:             section_level = self._get_section_level(line)\n 69:\n 70:             # If this line is a section header\n 71:             if section is not None and section_header:\n 72:                 # If we have accumulated content, save the previous chunk\n 73:                 if current_chunk_content:\n 74:                     chunk = self._create_chunk(current_chunk_content, current_section,\n 75:                                               current_section_level, filename, current_start_line, line_num - 1)\n 76:                     chunks.append(chunk)\n 77:                     current_chunk_content = []\n 78:\n 79:                 # Start new chunk with this section\n 80:                 current_section = section_header"
+      }
+    ],
+    "is_error": false,
+    "command": "python3 -c \"\n# Read the chunker code to understand document loading\nwith open('chunker.py') as f:\n    content = f.read()\nprint('Chunker content:')\n# Find document loading logic\nlines = content.split('\\\\n')\nfor i, line in enumerate(lines[:80]):\n    print(f'{i+1:3d}: {line}')\n\"",
+    "exit_code": 0,
+    "timeout": false,
+    "metadata": {
+      "exit_code": 0,
+      "pid": -1,
+      "username": "openhands",
+      "hostname": "e58902ca1ea5",
+      "working_dir": "/workspace/project",
+      "py_interpreter_path": "/usr/local/bin/python",
+      "prefix": "",
+      "suffix": "\n[The command completed with exit code 0.]"
+    },
+    "full_output_save_dir": "/workspace/conversations/97212cf060ca45d48ea757c2c725c003/observations",
+    "kind": "TerminalObservation"
+  },
+  "action_id": "c899e94a-f555-4e71-bf83-f3928bef6410",
+  "kind": "ObservationEvent"
+}

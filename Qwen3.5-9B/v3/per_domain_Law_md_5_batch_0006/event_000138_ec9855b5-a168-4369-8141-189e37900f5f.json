@@ -1,0 +1,20 @@
+{
+  "id": "ec9855b5-a168-4369-8141-189e37900f5f",
+  "timestamp": "2026-06-18T02:54:19.877896",
+  "source": "environment",
+  "tool_name": "finish",
+  "tool_call_id": "chatcmpl-tool-a5ed8ad1d6101faf",
+  "observation": {
+    "content": [
+      {
+        "cache_prompt": false,
+        "type": "text",
+        "text": "## Training Data Generation Pipeline Complete\n\nI've built a complete pipeline to generate high-quality post-training data from legal documents.\n\n### Files Created\n\n1. **`/workspace/generate_training_data.py`** (591 lines) - Main pipeline code with:\n   - `MarkdownChunker`: Splits documents by semantic headers\n   - `LegalQAGenerator`: Generates MCQ, open-ended, and multi-hop questions via LLM API\n   - `TrainingDataProcessor`: Formats and saves QA pairs\n   - `process_chunk`: Core generation function\n   - `main()`: Command-line interface\n\n2. **`/workspace/README.md`** (233 lines) - Complete documentation\n\n### Source Data\n\n5 legal documents totaling ~5.1 MB:\n- Commercial_Law_and_Company_Law (568KB)\n- Law_of_Intellectual_property (203KB)\n- Law_of_Torts_... (957KB)\n- Property_Law_by_University_of_Delhi (734KB)\n- The_Civil_Code_of_the_Azerbaijan_Republic (1.1MB)\n\n### Usage\n\n```bash\n# Test help\npython3 generate_training_data.py --help\n\n# Generate training data\nPIPELINE_API_KEY=\"your-api-key\" \\\nPIPELINE_API_BASE=\"http://host.docker.internal:3000\" \\\npython3 generate_training_data.py \\\n  --source-dir /workspace/source/Law_md \\\n  --min-chunk-size 300 \\\n  --model gpt-3.5-turbo\n```\n\n### Output\n\n- One JSON file per document with structured QA pairs\n- `statistics.json` with processing metrics\n- Support for MCQ, open-ended, and multi-hop reasoning questions\n\n### Note on API Connectivity\n\nThe pipeline tested successfully for chunking (843 chunks/5 docs) and code structure. API calls require:\n- Working LLM API endpoint at configured URL\n- Valid API key\n\nThe default host `http://host.docker.internal:3000` may need adjustment based on your setup.\n\n### Quality Features\n\n- Semantically-chunked content by document sections\n- Non-trivial questions requiring understanding\n- Detailed explanations included\n- Confidence scoring and statistics tracking"
+      }
+    ],
+    "is_error": false,
+    "kind": "FinishObservation"
+  },
+  "action_id": "4beb37df-0640-4459-96df-adc45b95cb51",
+  "kind": "ObservationEvent"
+}

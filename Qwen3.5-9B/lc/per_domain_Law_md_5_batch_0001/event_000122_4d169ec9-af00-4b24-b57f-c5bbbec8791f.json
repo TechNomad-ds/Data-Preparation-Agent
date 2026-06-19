@@ -1,0 +1,34 @@
+{
+  "id": "4d169ec9-af00-4b24-b57f-c5bbbec8791f",
+  "timestamp": "2026-06-17T17:49:58.590667",
+  "source": "environment",
+  "tool_name": "terminal",
+  "tool_call_id": "chatcmpl-tool-b10a3e53d394afb9",
+  "observation": {
+    "content": [
+      {
+        "cache_prompt": false,
+        "type": "text",
+        "text": "HTTP/1.1 401 Unauthorized\ndate: Wed, 17 Jun 2026 17:49:57 GMT\nserver: uvicorn\ncontent-length: 24\ncontent-type: application/json"
+      }
+    ],
+    "is_error": false,
+    "command": "curl -sI \"$PIPELINE_API_BASE\" 2>&1 | head -20",
+    "exit_code": 0,
+    "timeout": false,
+    "metadata": {
+      "exit_code": 0,
+      "pid": -1,
+      "username": "openhands",
+      "hostname": "871e6de47290",
+      "working_dir": "/workspace/project",
+      "py_interpreter_path": "/usr/local/bin/python",
+      "prefix": "",
+      "suffix": "\n[The command completed with exit code 0.]"
+    },
+    "full_output_save_dir": "/workspace/conversations/c74af0d094f748caa746d01aa1bf1d1a/observations",
+    "kind": "TerminalObservation"
+  },
+  "action_id": "11c6575d-0424-46bc-a54a-05dade807825",
+  "kind": "ObservationEvent"
+}

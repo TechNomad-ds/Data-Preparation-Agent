@@ -1,0 +1,34 @@
+{
+  "id": "f33e2c46-2aaa-4b5a-b55c-541a65b41533",
+  "timestamp": "2026-06-18T07:16:23.429356",
+  "source": "environment",
+  "tool_name": "terminal",
+  "tool_call_id": "chatcmpl-tool-9f5345a9ec5df769",
+  "observation": {
+    "content": [
+      {
+        "cache_prompt": false,
+        "type": "text",
+        "text": "{\"detail\":\"Not Found\"}"
+      }
+    ],
+    "is_error": false,
+    "command": "curl -s http://localhost:8000/v1/chat/completions -X POST -H \"Content-Type: application/json\" -H \"Authorization: Bearer test\" -d '{\"model\": \"gpt-4o\", \"messages\": [{\"role\": \"user\", \"content\": \"Hello\"}]}' 2>&1 | head -30",
+    "exit_code": 0,
+    "timeout": false,
+    "metadata": {
+      "exit_code": 0,
+      "pid": -1,
+      "username": "openhands",
+      "hostname": "7f629c6f51bf",
+      "working_dir": "/workspace/project",
+      "py_interpreter_path": "/usr/local/bin/python",
+      "prefix": "",
+      "suffix": "\n[The command completed with exit code 0.]"
+    },
+    "full_output_save_dir": "/workspace/conversations/76b9af8980844f0c9af78074b47d9089/observations",
+    "kind": "TerminalObservation"
+  },
+  "action_id": "8ddca46f-665c-4732-aafe-972a421f04d9",
+  "kind": "ObservationEvent"
+}

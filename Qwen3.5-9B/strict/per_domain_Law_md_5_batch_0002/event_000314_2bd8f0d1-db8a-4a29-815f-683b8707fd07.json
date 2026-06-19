@@ -1,0 +1,25 @@
+{
+  "id": "2bd8f0d1-db8a-4a29-815f-683b8707fd07",
+  "timestamp": "2026-06-17T18:32:08.519513",
+  "source": "environment",
+  "tool_name": "file_editor",
+  "tool_call_id": "chatcmpl-tool-850ef014a1ba9148",
+  "observation": {
+    "content": [
+      {
+        "cache_prompt": false,
+        "type": "text",
+        "text": "File created successfully at: /workspace/pipeline/legal_training_data_pipeline/run_pipeline.py"
+      }
+    ],
+    "is_error": false,
+    "command": "create",
+    "path": "/workspace/pipeline/legal_training_data_pipeline/run_pipeline.py",
+    "prev_exist": false,
+    "old_content": null,
+    "new_content": "#!/usr/bin/env python3\n\"\"\"Run the legal training data pipeline\"\"\"\n\nimport sys\nimport os\nfrom pathlib import Path\n\nsys.path.insert(0, str(Path(__file__).parent))\n\nfrom pipeline import DataPipeline, load_config\n\ndef main():\n    config = load_config()\n    \n    print(\"Configuration loaded:\")\n    if 'validation' in config:\n        print(f\"  Validation: {list(config['validation'].keys())}\")\n    if 'generative' in config:\n        print(f\"  Model: {config['generative'].get('model')}\")\n    \n    input_dir = os.environ.get(\"PIPELINE_INPUT_DIR\", \"/workspace/source\")\n    output_dir = os.environ.get(\"PIPELINE_OUTPUT_DIR\", \"/workspace/pipeline/legal_training_data_pipeline/output\")\n    \n    print(f\"\\nDirectories:\")\n    print(f\"  Input: {input_dir}\")\n    print(f\"  Output: {output_dir}\")\n    \n    input_path = Path(input_dir)\n    if not input_path.exists():\n        print(f\"ERROR: Input directory not found: {input_dir}\")\n        sys.exit(1)\n    \n    source_files = list(input_path.glob(\"**/*.md\"))\n    print(f\"\\nSource files found: {len(source_files)}\")\n    \n    if not source_files:\n        source_files = list(input_path.glob(\"**/*.py\"))\n        print(f\"Using Python files: {len(source_files)}\")\n    \n    print(f\"\\nRunning pipeline...\")\n    pipeline = DataPipeline(config)\n    progress = pipeline.run(input_dir, output_dir)\n    \n    print(\"\\n\" + \"=\" * 60)\n    print(\"PIPELINE COMPLETED\")\n    print(\"=\" * 60)\n    print(f\"Files processed: {progress.source_files_processed}\")\n    print(f\"Chunks: {progress.total_chunks} total, {progress.chunks_processed} processed\")\n    print(f\"Samples: {progress.samples_generated} generated, {progress.samples_validated} validated\")\n    print(f\"Valid: {progress.valid_samples} ({progress.valid_rate:.0%})\")\n    \n    output_path = Path(output_dir)\n    if output_path.exists():\n        print(f\"\\nOutput files:\")\n        for f in output_path.glob(\"*\"):\n            if f.is_file():\n                print(f\"  {f.name} ({f.stat().st_size} bytes)\")\n    \n    return 0\n\nif __name__ == \"__main__\":\n    try:\n        sys.exit(main())\n    except KeyboardInterrupt:\n        print(\"\\nInterrupted by user.\")\n        sys.exit(1)\n    except Exception as e:\n        print(f\"\\nFailed: {e}\")\n        import traceback\n        traceback.print_exc()\n        sys.exit(1)\n",
+    "kind": "FileEditorObservation"
+  },
+  "action_id": "38c043d8-408e-42da-829c-6951b3bd3584",
+  "kind": "ObservationEvent"
+}

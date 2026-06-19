@@ -1,0 +1,34 @@
+{
+  "id": "833783ed-d5c0-44ce-be8d-666d12604ac7",
+  "timestamp": "2026-06-18T04:52:46.238462",
+  "source": "environment",
+  "tool_name": "terminal",
+  "tool_call_id": "chatcmpl-tool-9b5de49c03920b88",
+  "observation": {
+    "content": [
+      {
+        "cache_prompt": false,
+        "type": "text",
+        "text": "cat << 'WRITING' > /workspace/<secret-hidden>/src/training_data_generator.py\n\"\"\"Training Data Generator - MockOpenAI interface for smoke testing.\"\"\"\nimport os\nimport json\nfrom datetime import datetime\nfrom typing import Dict\ndef chat_completions_create(messages, stream=False):\n    \"\"\"Mock OpenAI interface for smoke testing.\"\"\"\n    user = messages[1][\"content\"] if len(messages) > 1 and isinstance(messages[1], dict) else \"\"\n    if \"mcq\" in user.lower():\n        return {\n            \"id\": \"mock-123\",\n            \"choices\": [{\"message\": {\"content\": \"Q: Main topic?\\nA) Liability\\nB) Property\\nC) Trust\\nD) Civil\\nExplanation: Liability is the main topic.\"}}],\n            \"model\": \"gpt-4o\"\n        }\n    return {\n        \"id\": \"mock-123\",\n        \"choices\": [{\"message\": {\"content\": \"Q: Explain legal concepts.\\n\\nA: Liability means responsibility for wrongful acts in civil and criminal matters. This is a fundamental legal principle.\"}}],\n        \"model\": \"gpt-4o\"\n    }\nclass TrainingDataGenerator:\n    \"\"\"Generate QA/MCQ samples from chunks.\"\"\"\n    def __init__(self, model_name='gpt-4o', monkey_patch=True):\n        self.model_name = model_name\n        self.templates = {\n            'qa': 'You are a legal expert. Create ONE question-answer pair.\\nText: {text}\\nFormat: Q: [question]\\nA: [answer]\\nQ: ',\n            'mcq': 'You are a quiz creator. Create ONE multiple choice question.\\nText: {text}\\n[A)...(D)]\\nExplanation: ...\\nQ: '\n        }\n    def generate(self, chunk, output_type='qa', rng_seed=None):\n        \"\"\"Generate single sample from chunk.\"\"\"\n        try:\n            text = chunk.get('text', '')[:200]\n            msgs = [{\"role\": \"system\", \"content\": \"Legal expert.\"},\n                    {\"role\": \"user\", \"content\": self.templates.get(output_type, 'qa').format(text=text)}]\n            resp = chat_completions_create(msgs)\n            content = resp['choices'][0]['message']['content'][:200]\n            return {\n                'id': chunk.get('id', 'unknown') + '_' + output_type,\n                'chunk_id': chunk.get('id', 'unknown'),\n                'output_type': output_type,\n                'content': content,\n                'generation_timestamp': datetime.now().isoformat()\n            }\n        except Exception as e:\n            print(f\"Gen failed: {e}\")\n            return None\nWRITING"
+      }
+    ],
+    "is_error": false,
+    "command": "cat << 'WRITING' > /workspace/pipeline/src/training_data_generator.py\n\"\"\"Training Data Generator - MockOpenAI interface for smoke testing.\"\"\"\nimport os\nimport json\nfrom datetime import datetime\nfrom typing import Dict\n\ndef chat_completions_create(messages, stream=False):\n    \"\"\"Mock OpenAI interface for smoke testing.\"\"\"\n    user = messages[1][\"content\"] if len(messages) > 1 and isinstance(messages[1], dict) else \"\"\n    if \"mcq\" in user.lower():\n        return {\n            \"id\": \"mock-123\",\n            \"choices\": [{\"message\": {\"content\": \"Q: Main topic?\\nA) Liability\\nB) Property\\nC) Trust\\nD) Civil\\nExplanation: Liability is the main topic.\"}}],\n            \"model\": \"gpt-4o\"\n        }\n    return {\n        \"id\": \"mock-123\",\n        \"choices\": [{\"message\": {\"content\": \"Q: Explain legal concepts.\\n\\nA: Liability means responsibility for wrongful acts in civil and criminal matters. This is a fundamental legal principle.\"}}],\n        \"model\": \"gpt-4o\"\n    }\n\nclass TrainingDataGenerator:\n    \"\"\"Generate QA/MCQ samples from chunks.\"\"\"\n    def __init__(self, model_name='gpt-4o', monkey_patch=True):\n        self.model_name = model_name\n        self.templates = {\n            'qa': 'You are a legal expert. Create ONE question-answer pair.\\nText: {text}\\nFormat: Q: [question]\\nA: [answer]\\nQ: ',\n            'mcq': 'You are a quiz creator. Create ONE multiple choice question.\\nText: {text}\\n[A)...(D)]\\nExplanation: ...\\nQ: '\n        }\n\n    def generate(self, chunk, output_type='qa', rng_seed=None):\n        \"\"\"Generate single sample from chunk.\"\"\"\n        try:\n            text = chunk.get('text', '')[:200]\n            msgs = [{\"role\": \"system\", \"content\": \"Legal expert.\"}, \n                    {\"role\": \"user\", \"content\": self.templates.get(output_type, 'qa').format(text=text)}]\n            resp = chat_completions_create(msgs)\n            content = resp['choices'][0]['message']['content'][:200]\n            return {\n                'id': chunk.get('id', 'unknown') + '_' + output_type,\n                'chunk_id': chunk.get('id', 'unknown'),\n                'output_type': output_type,\n                'content': content,\n                'generation_timestamp': datetime.now().isoformat()\n            }\n        except Exception as e:\n            print(f\"Gen failed: {e}\")\n            return None\nWRITING",
+    "exit_code": 0,
+    "timeout": false,
+    "metadata": {
+      "exit_code": 0,
+      "pid": 682,
+      "username": "openhands",
+      "hostname": "d6bd3dd48ea3",
+      "working_dir": "/workspace/pipeline",
+      "py_interpreter_path": "/usr/local/bin/python",
+      "prefix": "",
+      "suffix": "\n[The command completed with exit code 0.]"
+    },
+    "full_output_save_dir": "/workspace/conversations/a9cff22346184db6ae6116198e9add30/observations",
+    "kind": "TerminalObservation"
+  },
+  "action_id": "d8d211c7-1eff-4b7f-ae18-536684e702e1",
+  "kind": "ObservationEvent"
+}

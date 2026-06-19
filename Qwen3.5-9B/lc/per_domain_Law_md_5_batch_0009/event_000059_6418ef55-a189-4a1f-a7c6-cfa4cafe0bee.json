@@ -1,0 +1,34 @@
+{
+  "id": "6418ef55-a189-4a1f-a7c6-cfa4cafe0bee",
+  "timestamp": "2026-06-18T07:16:29.152885",
+  "source": "environment",
+  "tool_name": "terminal",
+  "tool_call_id": "chatcmpl-tool-9725313c83e350ef",
+  "observation": {
+    "content": [
+      {
+        "cache_prompt": false,
+        "type": "text",
+        "text": "{\"uptime\":687.0,\"idle_time\":0.0,\"title\":\"OpenHands Agent Server\",\"version\":\"1.26.0\",\"sdk_version\":\"1.26.0\",\"tools_version\":\"1.26.0\",\"workspace_version\":\"1.26.0\",\"build_git_sha\":\"075db74d7a0498607ae428287f8b7fcded32872e\",\"build_git_ref\":\"refs/tags/v1.26.0\",\"python_version\":\"3.13.13 (main, Apr  7 2026, 20:49:46) [Clang 22.1.1 ]\",\"usable_tools\":[\"file_editor\",\"task_tool_set\",\"task\",\"task_tracker\",\"terminal\",\"browser_tool_set\",\"edit\",\"list_directory\",\"read_file\",\"write_file\",\"glob\",\"grep\",\"planning_file_editor\"],\"runtime_idle_timeout_seconds\":null,\"max_foreground_terminal_timeout_seconds\":null,\"docs\":\"/docs\",\"redoc\":\"/redoc\"}"
+      }
+    ],
+    "is_error": false,
+    "command": "curl -s http://localhost:8000/ 2>&1 || curl -s http://localhost:8000/ -v 2>&1 | head -50",
+    "exit_code": 0,
+    "timeout": false,
+    "metadata": {
+      "exit_code": 0,
+      "pid": -1,
+      "username": "openhands",
+      "hostname": "7f629c6f51bf",
+      "working_dir": "/workspace/project",
+      "py_interpreter_path": "/usr/local/bin/python",
+      "prefix": "",
+      "suffix": "\n[The command completed with exit code 0.]"
+    },
+    "full_output_save_dir": "/workspace/conversations/76b9af8980844f0c9af78074b47d9089/observations",
+    "kind": "TerminalObservation"
+  },
+  "action_id": "ee68f5b0-a8c7-4c1e-acd5-5709249b7905",
+  "kind": "ObservationEvent"
+}

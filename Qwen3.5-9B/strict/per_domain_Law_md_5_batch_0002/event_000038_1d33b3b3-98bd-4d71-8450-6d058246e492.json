@@ -1,0 +1,25 @@
+{
+  "id": "1d33b3b3-98bd-4d71-8450-6d058246e492",
+  "timestamp": "2026-06-17T18:06:36.325687",
+  "source": "environment",
+  "tool_name": "file_editor",
+  "tool_call_id": "chatcmpl-tool-a7bacc4b17e03cec",
+  "observation": {
+    "content": [
+      {
+        "cache_prompt": false,
+        "type": "text",
+        "text": "File created successfully at: /workspace/pipeline/legal_training_data_pipeline/config/config.py"
+      }
+    ],
+    "is_error": false,
+    "command": "create",
+    "path": "/workspace/pipeline/legal_training_data_pipeline/config/config.py",
+    "prev_exist": false,
+    "old_content": null,
+    "new_content": "\"\"\"\nLegal Domain Training Data Pipeline Configuration\n\"\"\"\nimport json\nfrom dataclasses import dataclass\nfrom typing import List, Dict, Any\n\n@dataclass\nclass GenerationConfig:\n    \"\"\"Configuration for data generation\"\"\"\n    # LLM Settings\n    model: str = \"gpt-4o\"  # Configurable via env var PIPELINE_MODEL\n    temperature: float = 0.7\n    max_tokens: int = 4096\n    \n    # Chunking\n    chunk_size: int = 1000  # Max tokens per chunk\n    chunk_overlap: int = 100\n    \n    # Output formats\n    qa_pairs: bool = True\n    mcqs: bool = True\n    flashcards: bool = True\n    scenario_fqa: bool = True\n    \n    # Numbers of outputs per chunk\n    num_qa_per_chunk: int = 2\n    num_mcq_per_chunk: int = 2\n    num_flashcards_per_chunk: int = 3\n    num_scenario_fqa_per_chunk: int = 1\n\n@dataclass\nclass ValidationConfig:\n    \"\"\"Configuration for quality validation\"\"\"\n    # Minimum lengths\n    min_qa_length: int = 50\n    min_mcq_length: int = 100\n    min_flashcard_q_a_length: int = 20\n    min_scenario_fqa_length: int = 200\n    \n    # Content relevance threshold (keyword overlap ratio)\n    content_relevance_threshold: float = 0.3\n    \n    # Anti-patterns to filter out\n    forbidden_patterns = [\n        \"section \",\n        \" chapter\", \n        \"figure \",\n        \"article reference\",\n        \"see also\",\n        \"see this\",\n        \"in paragraph\",\n        \"in clause\",\n        \"in article\",\n    ]\n    \n    # Keywords for relevance check (domain-specific)\n    legal_keywords = [\n        \"obligation\", \"right\", \"court\", \"law\", \"statute\", \"provision\", \n        \"rule\", \"procedure\", \"liability\", \"breach\", \"contract\", \"party\",\n        \"evidence\", \"jurisdiction\", \"dispute\", \"remedy\", \"claim\", \"defendant\",\n        \"plaintiff\", \"suit\", \"action\", \"prosecution\", \"conviction\", \"innocent\",\n        \"guilty\", \"verdict\", \"judgment\", \"decree\", \"order\", \"appeal\", \" Appeal\",\n        \"appeals\", \"review\", \"appeal\" \n    ]\n\n# Load config from file\ndef load_config():\n    \"\"\"Load configuration from JSON file with environment variable overrides\"\"\"\n    config_path = \"/workspace/pipeline/legal_training_data_pipeline/config/pipeline_config.json\"\n    \n    try:\n        with open(config_path, 'r') as f:\n            config = json.load(f)\n    except FileNotFoundError:\n        print(f\"Config file not found: {config_path}\")\n        print(\"Using default configuration.\")\n        config = {}\n    \n    # Apply environment variable overrides (takes precedence)\n    model = config.get(\"model\")\n    if model:\n        config[\"model\"] = model\n    \n    return config\n\ndef main():\n    config = load_config()\n    gen_config = GenerationConfig(**config)  \n    val_config = ValidationConfig()\n    \n    # Register validation logic that uses val_config\n    config[\"validation\"] = {\n        \"min_qa_length\": val_config.min_qa_length,\n        \"min_mcq_length\": val_config.min_mcq_length,\n        \"min_flashcard_q_a_length\": val_config.min_flashcard_q_a_length,\n        \"min_scenario_fqa_length\": val_config.min_scenario_fqa_length,\n        \"content_relevance_threshold\": val_config.content_relevance_threshold,\n        \"forbidden_patterns\": val_config.forbidden_patterns,\n        \"legal_keywords\": val_config.legal_keywords,\n    }\n    \n    return config\n\nif __name__ == \"__main__\":\n    config = main()\n    print(json.dumps(config, indent=2))\n",
+    "kind": "FileEditorObservation"
+  },
+  "action_id": "50c28b53-d6f9-4755-93dc-2a4fee17691d",
+  "kind": "ObservationEvent"
+}

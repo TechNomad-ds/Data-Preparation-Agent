@@ -1,0 +1,34 @@
+{
+  "id": "aa98ce95-fd17-41dd-9cd7-3456d0cd7466",
+  "timestamp": "2026-06-18T00:42:35.599734",
+  "source": "environment",
+  "tool_name": "terminal",
+  "tool_call_id": "chatcmpl-tool-a39af773c173e141",
+  "observation": {
+    "content": [
+      {
+        "cache_prompt": false,
+        "type": "text",
+        "text": "}\n        }\n\n        legal_terms = ['according to', 'established', 'provided', 'demonstrates', 'indicates',\n                       'significant', 'important', 'article', 'section', 'right', 'obligation',\n                       'duty', 'liability', 'remedy', 'principle', 'interpretation']\n\n        for qa in sample:\n            topic = qa.get('section_info', {}).get('topic', 'Unknown')\n            stats['topics'][topic] = stats['topics'].get(topic, 0) + 1\n\n            # Count QA characteristics\n            question = qa.get('question', '')\n            answer = qa.get('answer', '')\n\n            # Count legal terms in question\n            question_lower = question.lower()\n            if any(term in question_lower for term in legal_terms):\n                stats['keyword_coverage']['legal_terms'] += 1\n\n            # Check for reasoning indicators\n            reasoning_terms = ['therefore', 'thus', 'consequently', 'because', 'since', 'accordingly']\n            if any(term in question_lower for term in reasoning_terms):\n                stats['keyword_coverage']['reasoning_tests'] += 1\n\n            # Check answer quality (n>30 chars)\n            if len(answer) > 30:\n                stats['keyword_coverage']['comprehensive_answers'] += 1\n\n        log(f\"Quality stats: {json.dumps(stats, indent=2)}\")\n        return stats\n\n    def save_results(self) -> None:\n        \"\"\"Save all processed results.\"\"\"\n        log(\"Saving results...\")\n\n        os.makedirs(self.config['output_dir'], exist_ok=True)\n\n        # Save classification report\n        report_path = os.path.join(self.config['output_dir'], \"generation_report.json\")\n        report = {\n            'total_sections_processed': len(self.sections),\n            'total_qa_pairs_generated': len(self.qa_pairs),\n            'unique_documents': len(set(qa['section_info']['document'] for qa in self.qa_pairs)),\n            'topics_breakdown': {},\n            'quality_sample_stats': self.validate_quality(20),\n            'configuration': self.config\n        }\n\n        for qa in self.qa_pairs:\n            topic = qa.get('section_info', {}).get('topic', 'Unknown')\n            report['topics_breakdown'][topic] = report['topics_breakdown'].get(topic, 0) + 1\n\n        save_json(report, report_path)\n\n        # Save QA pairs\n        qa_file = os.path.join(self.config['output_dir'], \"qa_pairs.json\")\n        save_json(self.qa_pairs, qa_file)\n\n        # Save individual results\n        os.makedirs(os.path.join(self.config['output_dir'], \"qa_pairs\"), exist_ok=True)"
+      }
+    ],
+    "is_error": false,
+    "command": "sed -n '520,580p' /workspace/pipeline.py",
+    "exit_code": 0,
+    "timeout": false,
+    "metadata": {
+      "exit_code": 0,
+      "pid": -1,
+      "username": "openhands",
+      "hostname": "d5f228fbdf42",
+      "working_dir": "/workspace",
+      "py_interpreter_path": "/usr/local/bin/python",
+      "prefix": "",
+      "suffix": "\n[The command completed with exit code 0.]"
+    },
+    "full_output_save_dir": "/workspace/conversations/8df46ceaec3b44fbb4e9670c7f5a158c/observations",
+    "kind": "TerminalObservation"
+  },
+  "action_id": "e1edae70-b839-4df0-aab5-aa7d9b3aaace",
+  "kind": "ObservationEvent"
+}

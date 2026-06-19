@@ -1,0 +1,34 @@
+{
+  "id": "1c38bbd4-37ed-4e4c-8a22-c3f88d950065",
+  "timestamp": "2026-06-17T18:45:47.364182",
+  "source": "environment",
+  "tool_name": "terminal",
+  "tool_call_id": "chatcmpl-tool-a9ccd60abe44080c",
+  "observation": {
+    "content": [
+      {
+        "cache_prompt": false,
+        "type": "text",
+        "text": "{\"detail\":\"Not Found\"}"
+      }
+    ],
+    "is_error": false,
+    "command": "curl -s http://host.docker.internal:3000/ 2>/dev/null | head -20 || echo \"Cannot get root\"",
+    "exit_code": 0,
+    "timeout": false,
+    "metadata": {
+      "exit_code": 0,
+      "pid": -1,
+      "username": "openhands",
+      "hostname": "753ee9a1f180",
+      "working_dir": "/workspace",
+      "py_interpreter_path": "/usr/local/bin/python",
+      "prefix": "",
+      "suffix": "\n[The command completed with exit code 0.]"
+    },
+    "full_output_save_dir": "/workspace/conversations/030ac3e63a27499b92dc7961a758d990/observations",
+    "kind": "TerminalObservation"
+  },
+  "action_id": "60bb6e4c-09ae-4b5b-80ae-f6c1addfded2",
+  "kind": "ObservationEvent"
+}

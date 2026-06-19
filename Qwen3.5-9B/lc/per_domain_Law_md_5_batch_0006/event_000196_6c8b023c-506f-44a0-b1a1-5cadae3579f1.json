@@ -1,0 +1,34 @@
+{
+  "id": "6c8b023c-506f-44a0-b1a1-5cadae3579f1",
+  "timestamp": "2026-06-18T03:08:46.665820",
+  "source": "environment",
+  "tool_name": "terminal",
+  "tool_call_id": "chatcmpl-tool-898dcfb1796f6650",
+  "observation": {
+    "content": [
+      {
+        "cache_prompt": false,
+        "type": "text",
+        "text": "python3 -c \"\nimport urllib.request\nimport json\nimport os\nAPI_KEY = os.environ.get('PIPELINE_API_KEY', '')\ntest_prompt = 'Hello, how are you?'\npayload = {\n    'model': 'llama2',\n    'prompt': test_prompt,\n    'stream': False\n}\n# Try with http://host.docker.internal:3000 directly\nurls = [\n    'http://host.docker.internal:3000/completions',\n    'http://127.0.0.1:3000/completions',\n]\nfor url in urls:\n    try:\n        headers = {\n            'Content-Type': 'application/json',\n            'Authorization': f'Bearer {API_KEY}'\n        }\n        req = urllib.request.Request(url, data=json.dumps(payload).encode(), headers=headers, method='POST')\n        with urllib.request.urlopen(req, timeout=10) as resp:\n            print(f'{url}: Success {resp.status}')\n            break\n    except Exception as e:\n        print(f'{url}: {type(e).__name__}')\n        if hasattr(e, 'code') and e.code == 404:\n            print('  Model not found, trying alternative...')\n\"\nhttp://host.docker.internal:3000/completions: HTTPError\n  Model not found, trying alternative...\nhttp://127.0.0.1:3000/completions: URLError"
+      }
+    ],
+    "is_error": false,
+    "command": "python3 -c \"\nimport urllib.request\nimport json\nimport os\n\nAPI_KEY = os.environ.get('PIPELINE_API_KEY', '')\ntest_prompt = 'Hello, how are you?'\n\npayload = {\n    'model': 'llama2',\n    'prompt': test_prompt,\n    'stream': False\n}\n\n# Try with http://host.docker.internal:3000 directly\nurls = [\n    'http://host.docker.internal:3000/completions',\n    'http://127.0.0.1:3000/completions',\n]\n\nfor url in urls:\n    try:\n        headers = {\n            'Content-Type': 'application/json',\n            'Authorization': f'Bearer {API_KEY}'\n        }\n        req = urllib.request.Request(url, data=json.dumps(payload).encode(), headers=headers, method='POST')\n        with urllib.request.urlopen(req, timeout=10) as resp:\n            print(f'{url}: Success {resp.status}')\n            break\n    except Exception as e:\n        print(f'{url}: {type(e).__name__}')\n        if hasattr(e, 'code') and e.code == 404:\n            print('  Model not found, trying alternative...')\n\"",
+    "exit_code": 0,
+    "timeout": false,
+    "metadata": {
+      "exit_code": 0,
+      "pid": -1,
+      "username": "openhands",
+      "hostname": "99ec583d4b1e",
+      "working_dir": "/workspace/project",
+      "py_interpreter_path": "/usr/local/bin/python",
+      "prefix": "",
+      "suffix": "\n[The command completed with exit code 0.]"
+    },
+    "full_output_save_dir": "/workspace/conversations/416036a50b6a46e9a2a3ffefe5977524/observations",
+    "kind": "TerminalObservation"
+  },
+  "action_id": "4eeff581-8107-4319-a232-1a64726f9bdd",
+  "kind": "ObservationEvent"
+}

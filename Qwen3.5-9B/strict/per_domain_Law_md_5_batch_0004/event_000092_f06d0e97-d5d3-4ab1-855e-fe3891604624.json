@@ -1,0 +1,34 @@
+{
+  "id": "f06d0e97-d5d3-4ab1-855e-fe3891604624",
+  "timestamp": "2026-06-17T21:08:29.706343",
+  "source": "environment",
+  "tool_name": "terminal",
+  "tool_call_id": "chatcmpl-tool-975fc5447bb00b27",
+  "observation": {
+    "content": [
+      {
+        "cache_prompt": false,
+        "type": "text",
+        "text": "test_chunk_document_metadata (__main__.TestChunkerIntegration.test_chunk_document_metadata)\nTest that chunks include proper metadata. ... ok\ntest_get_stats_calculates_correctly (__main__.TestContentValidator.test_get_stats_calculates_correctly)\nTest that validation statistics are calculated correctly. ... ERROR\ntest_validate_batch_works (__main__.TestContentValidator.test_validate_batch_works)\nTest batch validation returns all results. ... ERROR\ntest_validate_meta_commentary_fails (__main__.TestContentValidator.test_validate_meta_commentary_fails)\nTest that meta-commentary in answers is detected. ... ERROR\ntest_validate_placeholder_content_fails (__main__.TestContentValidator.test_validate_placeholder_content_fails)\nTest that placeholder content is detected. ... ERROR\ntest_validate_short_content_fails (__main__.TestContentValidator.test_validate_short_content_fails)\nTest that content below minimum word count is rejected. ... ERROR\ntest_validate_source_anchored_question_fails (__main__.TestContentValidator.test_validate_source_anchored_question_fails)\nTest that source-anchored questions are correctly rejected. ... ERROR\ntest_validate_valid_sample (__main__.TestContentValidator.test_validate_valid_sample)\nTest validation of a valid sample passes. ... ERROR\ntest_detect_identical_duplicates (__main__.TestDuplicateDetection.test_detect_identical_duplicates)\nTest that identical samples are detected. ... ok\ntest_detect_similar_but_different (__main__.TestDuplicateDetection.test_detect_similar_but_different)\nTest that semantically similar but text-different samples are not flagged. ... ok\ntest_no_duplicates_in_varied_set (__main__.TestDuplicateDetection.test_no_duplicates_in_varied_set)\nTest that varied samples don't trigger duplicate detection. ... ok\ntest_chunk_content_structure_correct (__main__.TestLegalDocumentChunker.test_chunk_content_structure_correct)\nTest that each chunk has the correct structure. ... ok\ntest_chunk_document_creates_proper_chunks (__main__.TestLegalDocumentChunker.test_chunk_document_creates_proper_chunks)\nTest that document splitting creates appropriate chunks. ... ERROR\ntest_extract_all_numbered_sections_creates_separated_chunks (__main__.TestLegalDocumentChunker.test_extract_all_numbered_sections_creates_separated_chunks)\nTest that numbered sections create separate chunks. ... ERROR\ntest_empty_source_directory (__main__.TestPipeline.test_empty_source_directory)\nTest that pipeline handles empty source gracefully. ... ERROR\ntest_output_file_created (__main__.TestPipeline.test_output_file_created)\nTest that output file is created in dry run. ... ============================================================\nTRAINING DATA GENERATION PIPELINE\n============================================================\nSource directory: /tmp/tmpzu5pb_hr/source\nOutput directory: /tmp/tmpzu5pb_hr/output\nModel: gpt-4-turbo\nDry run: True\n\n[Step 1] Loading checkpoint...\n  No checkpoint found, starting fresh\n\n[Step 2] Loading source documents...\nLoaded 1 source documents\n  Loaded 1 documents\n\n[Step 3] Chunking source documents...\n  Generated 3 total chunks\n  Remaining to process: -3"
+      }
+    ],
+    "is_error": false,
+    "command": "cd /workspace/project && python3 tests/smoke_test.py 2>&1 | head -50",
+    "exit_code": 0,
+    "timeout": false,
+    "metadata": {
+      "exit_code": 0,
+      "pid": -1,
+      "username": "openhands",
+      "hostname": "e58902ca1ea5",
+      "working_dir": "/workspace/project",
+      "py_interpreter_path": "/usr/local/bin/python",
+      "prefix": "",
+      "suffix": "\n[The command completed with exit code 0.]"
+    },
+    "full_output_save_dir": "/workspace/conversations/97212cf060ca45d48ea757c2c725c003/observations",
+    "kind": "TerminalObservation"
+  },
+  "action_id": "efc25e50-433e-4953-8eb8-6a896b0afea5",
+  "kind": "ObservationEvent"
+}

@@ -1,0 +1,34 @@
+{
+  "id": "57998fa8-1441-4580-80ae-6ab153005a6d",
+  "timestamp": "2026-06-18T00:30:28.787605",
+  "source": "environment",
+  "tool_name": "terminal",
+  "tool_call_id": "chatcmpl-tool-a5f6e5c84c6092c0",
+  "observation": {
+    "content": [
+      {
+        "cache_prompt": false,
+        "type": "text",
+        "text": "\"\"\"\nConfiguration file for the Legal Domain Training Data Pipeline.\nAll paths and settings are configurable via environment variables or CLI args.\n\"\"\"\n\nimport os\nfrom pathlib import Path\n\n# Base directories\nSOURCE_DIR = Path(os.environ.get(\"SOURCE_DIR\", \"/workspace/source\"))\nOUTPUT_DIR = Path(os.environ.get(\"OUTPUT_DIR\", \"/workspace/output\"))\nCHECKPOINT_DIR = Path(os.environ.get(\"CHECKPOINT_DIR\", \"/workspace/checkpoints\"))\nLOG_DIR = Path(os.environ.get(\"LOG_DIR\", \"/workspace/logs\"))\n\n# Ensure directories exist\nSOURCE_DIR.mkdir(parents=True, exist_ok=True)\nOUTPUT_DIR.mkdir(parents=True, exist_ok=True)\nCHECKPOINT_DIR.mkdir(parents=True, exist_ok=True)\nLOG_DIR.mkdir(parents=True, exist_ok=True)"
+      }
+    ],
+    "is_error": false,
+    "command": "head -20 /workspace/pipeline/config.py",
+    "exit_code": 0,
+    "timeout": false,
+    "metadata": {
+      "exit_code": 0,
+      "pid": -1,
+      "username": "openhands",
+      "hostname": "d611919f3425",
+      "working_dir": "/workspace/pipeline",
+      "py_interpreter_path": "/usr/local/bin/python",
+      "prefix": "",
+      "suffix": "\n[The command completed with exit code 0.]"
+    },
+    "full_output_save_dir": "/workspace/conversations/64388203573d4aa1a75b9c5aee4ad730/observations",
+    "kind": "TerminalObservation"
+  },
+  "action_id": "c6d6260d-76d9-4a4c-bf88-28976033b03b",
+  "kind": "ObservationEvent"
+}

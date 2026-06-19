@@ -1,0 +1,34 @@
+{
+  "id": "0e515c86-7a3d-4e4e-a24b-407c8cfb74c1",
+  "timestamp": "2026-06-17T14:05:27.072105",
+  "source": "environment",
+  "tool_name": "terminal",
+  "tool_call_id": "chatcmpl-tool-a56b815f266e0073",
+  "observation": {
+    "content": [
+      {
+        "cache_prompt": false,
+        "type": "text",
+        "text": "python3 << 'PYEOF'\n# Test the exact validation path as <secret-hidden> does\nimport os\nos.environ['PIPELINE_API_BASE'] = 'http://test'\nos.environ['PIPELINE_API_KEY'] = 'test'\nfrom <secret-hidden>.llm_<secret-hidden> import create_training_samples, Validator, Deduplicator\nclass MockTracker:\n    def record_processed(self, chunk):\n        pass\nclass MockGenerator:\n    def generate_qa(self, chunk, num_questions=2):\n        return [\n            {\n                \"question\": f\"Generated question about chunk {chunk.chunk_id}\",\n                \"answer\": f\"This is a test answer with enough length to pass the validation checks for all mock samples\",\n                \"rationale\": \"Mock\"\n            }\n        ]\n# Parse and create samples\noutput_dir = '/workspace/test_output5'\nos.makedirs(output_dir, exist_ok=True)\nparser = __import__('<secret-hidden>.llm_<secret-hidden>', fromlist=['SourceParser']).SourceParser(output_dir)\nchunks = parser.parse_files()\nprint(f\"Chunks: {len(chunks)}\")\n# Validate all samples\ntracker = MockTracker()\ngenerator = MockGenerator()\nsamples = create_training_samples(chunks, generator, 2, 'qna', tracker)\nprint(f\"Samples: {len(samples)}\")\n# Validate\ndedup = Deduplicator()\ndeduped_samples = dedup.deduplicate(samples)\nprint(f\"After dedup: {len(deduped_samples)}\")\n# Test length - what's the minimum?\nvalid_samples = []\ninvalid_count = 0\nvalidator = Validator()\nfor sample in deduped_samples[:20]:\n    length_passed = validator.validate_length(sample.answer).passed\n    format_passed = validator.validate_format(sample).passed\n    overall_passed = length_passed and format_passed\n\n    print(f\"  Sample {sample.source_file.split('/')[-1].split('_')[1]:>3}: len_ok={length_passed}, fmt_ok={format_passed}\")\nprint(f\"\\nWithin 20 samples: all should pass since length=90+, format OK\")\nPYEOF\nChunks: 0\nSamples: 0\nAfter dedup: 0\n\nWithin 20 samples: all should pass since length=90+, format OK"
+      }
+    ],
+    "is_error": false,
+    "command": "python3 << 'PYEOF'\n# Test the exact validation path as pipeline does\n\nimport os\nos.environ['PIPELINE_API_BASE'] = 'http://test'\nos.environ['PIPELINE_API_KEY'] = 'test'\n\nfrom pipeline.llm_pipeline import create_training_samples, Validator, Deduplicator\n\nclass MockTracker:\n    def record_processed(self, chunk):\n        pass\n\nclass MockGenerator:\n    def generate_qa(self, chunk, num_questions=2):\n        return [\n            {\n                \"question\": f\"Generated question about chunk {chunk.chunk_id}\",\n                \"answer\": f\"This is a test answer with enough length to pass the validation checks for all mock samples\",\n                \"rationale\": \"Mock\"\n            }\n        ]\n\n# Parse and create samples\noutput_dir = '/workspace/test_output5'\nos.makedirs(output_dir, exist_ok=True)\n\nparser = __import__('pipeline.llm_pipeline', fromlist=['SourceParser']).SourceParser(output_dir)\nchunks = parser.parse_files()\nprint(f\"Chunks: {len(chunks)}\")\n\n# Validate all samples\ntracker = MockTracker()\ngenerator = MockGenerator()\nsamples = create_training_samples(chunks, generator, 2, 'qna', tracker)\nprint(f\"Samples: {len(samples)}\")\n\n# Validate\ndedup = Deduplicator()\ndeduped_samples = dedup.deduplicate(samples)\nprint(f\"After dedup: {len(deduped_samples)}\")\n\n# Test length - what's the minimum?\nvalid_samples = []\ninvalid_count = 0\nvalidator = Validator()\n\nfor sample in deduped_samples[:20]:\n    length_passed = validator.validate_length(sample.answer).passed\n    format_passed = validator.validate_format(sample).passed\n    overall_passed = length_passed and format_passed\n    \n    print(f\"  Sample {sample.source_file.split('/')[-1].split('_')[1]:>3}: len_ok={length_passed}, fmt_ok={format_passed}\")\n\nprint(f\"\\nWithin 20 samples: all should pass since length=90+, format OK\")\nPYEOF",
+    "exit_code": 0,
+    "timeout": false,
+    "metadata": {
+      "exit_code": 0,
+      "pid": -1,
+      "username": "openhands",
+      "hostname": "8add7672cc09",
+      "working_dir": "/workspace",
+      "py_interpreter_path": "/usr/local/bin/python",
+      "prefix": "",
+      "suffix": "\n[The command completed with exit code 0.]"
+    },
+    "full_output_save_dir": "/workspace/conversations/04136259866e47f0924c71d64437ea7f/observations",
+    "kind": "TerminalObservation"
+  },
+  "action_id": "c013928e-b930-4501-af92-58cc15251157",
+  "kind": "ObservationEvent"
+}

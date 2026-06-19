@@ -1,0 +1,34 @@
+{
+  "id": "2da73846-0636-4038-bc6c-33f9e2df2dd3",
+  "timestamp": "2026-06-18T03:05:58.481692",
+  "source": "environment",
+  "tool_name": "terminal",
+  "tool_call_id": "chatcmpl-tool-bac8c53be5580066",
+  "observation": {
+    "content": [
+      {
+        "cache_prompt": false,
+        "type": "text",
+        "text": "python3 -c \"\nimport urllib.request\nimport json\nimport os\napi_base = os.environ.get('PIPELINE_API_BASE', '')\napi_key = os.environ.get('PIPELINE_API_KEY', '')\nheaders = {\n    'Content-Type': 'application/json',\n    'Authorization': f'Bearer {api_key}'\n}\npayload = {\n    'model': 'generate',\n    'messages': [\n        {'role': 'system', 'content': 'You are a helpful assistant.'},\n        {'role': 'user', 'content': 'Hello, how are you?'}\n    ]\n}\n# Test different endpoint paths\ntest_paths = [\n    (api_base + '/chat/completions'),\n    (api_base + '/v1/chat/completions'),\n    (api_base + '/completions'),\n    (api_base.rstrip('/') + '/?model=generate'),\n]\nfor path in test_paths:\n    try:\n        req = urllib.request.Request(\n            path,\n            data=json.dumps(payload).encode(),\n            headers=headers,\n            method='POST'\n        )\n        with urllib.request.urlopen(req, timeout=10) as response:\n            print(f'{path.split(\\\"/\\\")[-1] if \\\"/\\\" in path else path}: OK - {response.status}')\n    except Exception as e:\n        print(f'{path.split(\\\"/\\\")[-1] if \\\"/\\\" in path else path}: {type(e).__name__}')\n\"\ncompletions: HTTPError\ncompletions: HTTPError\ncompletions: HTTPError\n?model=generate: HTTPError"
+      }
+    ],
+    "is_error": false,
+    "command": "python3 -c \"\nimport urllib.request\nimport json\nimport os\n\napi_base = os.environ.get('PIPELINE_API_BASE', '')\napi_key = os.environ.get('PIPELINE_API_KEY', '')\n\nheaders = {\n    'Content-Type': 'application/json',\n    'Authorization': f'Bearer {api_key}'\n}\n\npayload = {\n    'model': 'generate',\n    'messages': [\n        {'role': 'system', 'content': 'You are a helpful assistant.'},\n        {'role': 'user', 'content': 'Hello, how are you?'}\n    ]\n}\n\n# Test different endpoint paths\ntest_paths = [\n    (api_base + '/chat/completions'),\n    (api_base + '/v1/chat/completions'),\n    (api_base + '/completions'),\n    (api_base.rstrip('/') + '/?model=generate'),\n]\n\nfor path in test_paths:\n    try:\n        req = urllib.request.Request(\n            path,\n            data=json.dumps(payload).encode(),\n            headers=headers,\n            method='POST'\n        )\n        with urllib.request.urlopen(req, timeout=10) as response:\n            print(f'{path.split(\\\"/\\\")[-1] if \\\"/\\\" in path else path}: OK - {response.status}')\n    except Exception as e:\n        print(f'{path.split(\\\"/\\\")[-1] if \\\"/\\\" in path else path}: {type(e).__name__}')\n\"",
+    "exit_code": 0,
+    "timeout": false,
+    "metadata": {
+      "exit_code": 0,
+      "pid": -1,
+      "username": "openhands",
+      "hostname": "99ec583d4b1e",
+      "working_dir": "/workspace/project",
+      "py_interpreter_path": "/usr/local/bin/python",
+      "prefix": "",
+      "suffix": "\n[The command completed with exit code 0.]"
+    },
+    "full_output_save_dir": "/workspace/conversations/416036a50b6a46e9a2a3ffefe5977524/observations",
+    "kind": "TerminalObservation"
+  },
+  "action_id": "f6814489-a17b-473a-8a39-034dd00b9f72",
+  "kind": "ObservationEvent"
+}

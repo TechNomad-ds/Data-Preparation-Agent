@@ -1,0 +1,25 @@
+{
+  "id": "a2b6f0e2-2ade-454d-8f0b-c319d2a75fea",
+  "timestamp": "2026-06-17T18:27:37.880052",
+  "source": "environment",
+  "tool_name": "file_editor",
+  "tool_call_id": "chatcmpl-tool-b771992fe12bf72f",
+  "observation": {
+    "content": [
+      {
+        "cache_prompt": false,
+        "type": "text",
+        "text": "Here's the result of running `cat -n` on /workspace/pipeline/legal_training_data_pipeline/smoke_test.py:\n    14\tfrom pipeline import (\n    15\t    MockLLMClient,\n    16\t    LegalChunker,\n    17\t    QualityValidator,\n    18\t    SampleDeduplicator,\n    19\tfrom pipeline import\n    20\t)\n    21\tfrom config.config import load_config\n    22\t\n    23\t\n    24\tdef test_mock_llm_client():\n    25\t    \"\"\"Test the mock LLM client\"\"\"\n    26\t    print(\"Testing MockLLMClient...\")\n    27\t    \n    28\t    client = MockLLMClient()\n    29\t    \n    30\t    # Test chat completion\n    31\t    response = client.chat([\n    32\t        {\n    33\t            \"role\": \"user\",\n    34\t            \"content\": \"Generate a sample QA pair about civil procedure law.\"\n    35\t        }\n    36\t    ])\n    37\t    \n    38\t    assert response is not None, \"Mock LLM should return a response\"\n    39\t    assert \"choices\" in response or \"content\" in response, \"Response should have choices or content\"\n    40\t    assert isinstance(response, dict), \"Response should be a dictionary\"\n    41\t    \n    42\t    print(f\"  - Call count: {client.call_count}\")\n    43\t    print(f\"  - Response type: {type(response).__name__}\")\n    44\t    \n    45\t    # Verify mock responses are diverse\n    46\t    assert response.get(\"id\", \"\").startswith(\"mock_gen_\"), \"Mock response should have correct ID format\"\n    47\t    \n    48\t    print(\"  \u2713 MockLLMClient tests passed\")\n    49\t\n    50\t\n    51\tdef test_legal_chunker():\n    52\t    \"\"\"Test the legal document chunker\"\"\"\n    53\t    print(\"\\nTesting LegalChunker...\")\n    54\t    \n    55\t    chunker = LegalChunker(chunk_size=500, chunk_overlap=50)\n    56\t    \n    57\t    # Test chunking with sample legal text\n    58\t    sample_text = \"\"\"\n    59\tThis is a test of the legal document chunker. It needs to handle\n    60\tdifferent structures and preserve important legal concepts while\n    61\tsplitting into manageable chunks.\n    62\t\n    63\tThe system should recognize section markers and create appropriate boundaries.\n    64\t\n    65\tKey legal principles include: obligations, rights, and procedural rules.\n    66\tThese are fundamental to any legal system.\n    67\t\"\"\"\n    68\t    \n    69\t    chunks = chunker.chunk_file(\"test_file\", sample_text)\n    70\t    \n    71\t    assert len(chunks) > 0, \"Should create at least one chunk\"\n    72\t    \n    73\t    for chunk in chunks:\n    74\t        assert chunk.chunk_id is not None, \"Chunk should have ID\"\n    75\t        assert len(chunk.content) > 0, \"Chunk should have content\"\n    76\t        assert chunk.start_line is not None, \"Chunk should have start line\"\n    77\t    \n    78\t    print(f\"  - Created {len(chunks)} chunks from sample text\")\n    79\t    for i, chunk in enumerate(chunks[:5], 1):\n    80\t        print(f\"    Chunk {i}: {len(chunk.content)} chars, lines {chunk.start_line}-{chunk.end_line}\")\n"
+      }
+    ],
+    "is_error": false,
+    "command": "view",
+    "path": "/workspace/pipeline/legal_training_data_pipeline/smoke_test.py",
+    "prev_exist": true,
+    "old_content": null,
+    "new_content": null,
+    "kind": "FileEditorObservation"
+  },
+  "action_id": "55ebf6c9-1ce1-4340-b53c-4a7cda41ec73",
+  "kind": "ObservationEvent"
+}

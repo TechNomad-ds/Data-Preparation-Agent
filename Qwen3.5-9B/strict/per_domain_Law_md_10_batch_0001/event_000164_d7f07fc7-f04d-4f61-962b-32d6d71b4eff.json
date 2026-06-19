@@ -1,0 +1,34 @@
+{
+  "id": "d7f07fc7-f04d-4f61-962b-32d6d71b4eff",
+  "timestamp": "2026-06-18T10:16:34.200819",
+  "source": "environment",
+  "tool_name": "terminal",
+  "tool_call_id": "chatcmpl-tool-94e979a7993a292c",
+  "observation": {
+    "content": [
+      {
+        "cache_prompt": false,
+        "type": "text",
+        "text": "print(f\"Failed: {failed}/{len(tests)}\")\n\n    if failed == 0:\n        print(\"\\n\u2713 All smoke tests PASSED - Pipeline is ready\")\n        print(\"\\nTo run the full <secret-hidden>:\")\n        print(\"  PIPELINE_API_BASE=http://127.0.0.1:40511_PIPE\", \"e\"\n        print(\"  PIPELINE_API_KEY=your_key_here\", \"e  sm"
+      }
+    ],
+    "is_error": false,
+    "command": "cd /workspace/project && sed -n '315,321p' test_smoke.py",
+    "exit_code": 0,
+    "timeout": false,
+    "metadata": {
+      "exit_code": 0,
+      "pid": -1,
+      "username": "openhands",
+      "hostname": "c4318ec095e7",
+      "working_dir": "/workspace/project",
+      "py_interpreter_path": "/usr/local/bin/python",
+      "prefix": "",
+      "suffix": "\n[The command completed with exit code 0.]"
+    },
+    "full_output_save_dir": "/workspace/conversations/0f0322833a3f4344ad9f57c465841016/observations",
+    "kind": "TerminalObservation"
+  },
+  "action_id": "4fcef109-dca1-48bf-8e73-8306ae385e2d",
+  "kind": "ObservationEvent"
+}

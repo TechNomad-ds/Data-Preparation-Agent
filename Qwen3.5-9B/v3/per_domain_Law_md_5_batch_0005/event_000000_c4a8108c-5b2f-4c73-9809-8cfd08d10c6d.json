@@ -1,0 +1,170 @@
+{
+  "id": "c4a8108c-5b2f-4c73-9809-8cfd08d10c6d",
+  "timestamp": "2026-06-18T00:35:35.885468",
+  "source": "environment",
+  "key": "full_state",
+  "value": {
+    "id": "8df46cea-ec3b-44fb-b4e9-670c7f5a158c",
+    "agent": {
+      "llm": {
+        "model": "openai/Qwen3.5-9B",
+        "api_key": "**********",
+        "base_url": "http://host.docker.internal:8000/v1",
+        "openrouter_site_url": "https://docs.all-hands.dev/",
+        "openrouter_app_name": "OpenHands",
+        "num_retries": 5,
+        "retry_multiplier": 8.0,
+        "retry_min_wait": 8,
+        "retry_max_wait": 64,
+        "timeout": 300,
+        "max_message_chars": 30000,
+        "stream": false,
+        "drop_params": true,
+        "modify_params": true,
+        "disable_stop_word": false,
+        "caching_prompt": true,
+        "log_completions": false,
+        "log_completions_folder": "logs/completions",
+        "native_tool_calling": true,
+        "reasoning_effort": "high",
+        "enable_encrypted_reasoning": true,
+        "prompt_cache_retention": "24h",
+        "extended_thinking_budget": 200000,
+        "usage_id": "agent",
+        "litellm_extra_body": {}
+      },
+      "tools": [
+        {
+          "name": "terminal",
+          "params": {}
+        },
+        {
+          "name": "file_editor",
+          "params": {}
+        },
+        {
+          "name": "task_tracker",
+          "params": {}
+        },
+        {
+          "name": "browser_tool_set",
+          "params": {}
+        }
+      ],
+      "include_default_tools": [
+        "FinishTool",
+        "ThinkTool",
+        "SwitchLLMTool"
+      ],
+      "agent_context": {
+        "skills": [
+          {
+            "name": "work_hosts",
+            "content": "The user has access to the following hosts for accessing a web application, each of which has a corresponding port:\n* http://127.0.0.1:53219 (port 8011)\n* http://127.0.0.1:57565 (port 8012)",
+            "inputs": [],
+            "is_agentskills_format": false,
+            "version": "1.0.0",
+            "disable_model_invocation": false
+          }
+        ],
+        "system_message_suffix": "You are an expert at constructing post-training data for language models.\n\n## Your task\nYou will be given a directory containing source books/documents from a specific domain (e.g. Law, Medicine, Business, Science).\nYour job: build a pipeline that reads these books and produces high-quality training data (QA pairs and other formats) using an LLM API.\n\n## Quality is the top priority\nThe whole point of this pipeline is to produce training data that makes a language model better after training on it. Think carefully about what makes training data high-quality:\n- Accurate and faithful to the source material\n- Diverse \u2014 covering different topics, difficulty levels, and reasoning patterns\n- Self-contained \u2014 each sample is understandable without seeing the source\n- Non-trivial \u2014 not just surface-level facts, but also reasoning, application, and understanding\n- Free of noise \u2014 no duplicates, no meta-commentary, no source-anchored questions\n\nThe pipeline you build is only useful if the data it produces is genuinely high quality.\nQuality matters more than quantity.\n\n## What you must do\n1. Explore the source data to understand its content and structure\n2. Design a pipeline that produces high-quality training data via LLM API calls\n3. Write the pipeline code in the current working directory\n4. Include a README explaining how to run the pipeline\n5. All configurable values (API endpoint, model name, paths) must come from environment variables or command-line arguments \u2014 never hardcoded\n6. When finished, run: echo COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT\n\n## What you decide\nEverything else. How to chunk. What data types to produce. How to validate quality. How to handle errors. How to organize the code. Whether to test. All your call.\n\n\n<HOST>\nhttp://host.docker.internal:3000\n</HOST>",
+        "load_user_skills": false,
+        "load_public_skills": false,
+        "marketplace_path": "marketplaces/default.json",
+        "load_project_skills": false,
+        "secrets": {
+          "PIPELINE_API_BASE": {
+            "description": null,
+            "value": "**********",
+            "kind": "StaticSecret"
+          },
+          "PIPELINE_API_KEY": {
+            "description": null,
+            "value": "**********",
+            "kind": "StaticSecret"
+          }
+        },
+        "current_datetime": "2026-06-18T08:35:05.817875+08:00"
+      },
+      "system_prompt_filename": "system_prompt.j2",
+      "security_policy_filename": "security_policy.j2",
+      "system_prompt_kwargs": {
+        "cli_mode": false,
+        "llm_security_analyzer": true
+      },
+      "condenser": {
+        "llm": {
+          "model": "openai/Qwen3.5-9B",
+          "api_key": "**********",
+          "base_url": "http://host.docker.internal:8000/v1",
+          "openrouter_site_url": "https://docs.all-hands.dev/",
+          "openrouter_app_name": "OpenHands",
+          "num_retries": 5,
+          "retry_multiplier": 8.0,
+          "retry_min_wait": 8,
+          "retry_max_wait": 64,
+          "timeout": 300,
+          "max_message_chars": 30000,
+          "stream": false,
+          "drop_params": true,
+          "modify_params": true,
+          "disable_stop_word": false,
+          "caching_prompt": true,
+          "log_completions": false,
+          "log_completions_folder": "logs/completions",
+          "native_tool_calling": true,
+          "reasoning_effort": "high",
+          "enable_encrypted_reasoning": true,
+          "prompt_cache_retention": "24h",
+          "extended_thinking_budget": 200000,
+          "usage_id": "condenser",
+          "litellm_extra_body": {}
+        },
+        "max_size": 240,
+        "keep_first": 2,
+        "minimum_progress": 0.1,
+        "hard_context_reset_max_retries": 5,
+        "hard_context_reset_context_scaling": 0.8,
+        "kind": "LLMSummarizingCondenser"
+      },
+      "tool_concurrency_limit": 1,
+      "kind": "Agent"
+    },
+    "workspace": {
+      "working_dir": "/workspace/project",
+      "kind": "LocalWorkspace"
+    },
+    "persistence_dir": "/workspace/conversations/8df46ceaec3b44fbb4e9670c7f5a158c",
+    "max_iterations": 500,
+    "stuck_detection": true,
+    "execution_status": "idle",
+    "confirmation_policy": {
+      "kind": "NeverConfirm"
+    },
+    "security_analyzer": {
+      "kind": "LLMSecurityAnalyzer"
+    },
+    "activated_knowledge_skills": [],
+    "invoked_skills": [],
+    "blocked_actions": {},
+    "blocked_messages": {},
+    "stats": {
+      "usage_to_metrics": {}
+    },
+    "secret_registry": {
+      "secret_sources": {
+        "PIPELINE_API_BASE": {
+          "value": "**********",
+          "kind": "StaticSecret"
+        },
+        "PIPELINE_API_KEY": {
+          "value": "**********",
+          "kind": "StaticSecret"
+        }
+      }
+    },
+    "tags": {},
+    "agent_state": {}
+  },
+  "kind": "ConversationStateUpdateEvent"
+}

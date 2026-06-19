@@ -1,0 +1,34 @@
+{
+  "id": "bc77f93c-e381-493c-a987-c6f6bea12b0c",
+  "timestamp": "2026-06-18T04:25:29.940875",
+  "source": "environment",
+  "tool_name": "terminal",
+  "tool_call_id": "chatcmpl-tool-96e438a0ba906a17",
+  "observation": {
+    "content": [
+      {
+        "cache_prompt": false,
+        "type": "text",
+        "text": "# Training Data Generation Pipeline\n\nA <secret-hidden> for generating high-quality post-training data from legal domain source documents using LLM API calls.\n\n## Overview\n\nThis <secret-hidden> reads legal source documents and produces diverse, high-quality training data in multiple formats:\n\n- **Multiple Choice Questions (MCQs)** - 4 options with detailed explanations\n- **Question-Answer Pairs** - Deep conceptual understanding questions\n- **True/False Questions** - Factual and conceptual verification\n\nAll data is self-contained, non-trivial, and free of meta-commentary or source anchoring.\n\n## Features\n\n- \u2705 Configurable via environment variables or command-line arguments\n- \u2705 No hardcoded values (except defaults)\n- \u2705 Multiple file source support (recursive directory scanning)\n- \u2705 Chunk-based processing for better question quality\n- \u2705 Mock mode for testing without API keys\n- \u2705 Statistics and metadata tracking\n- \u2705 JSON output format for easy integration\n\n## Setup\n\n### Prerequisites\n\n- Python 3.8+\n- `urllib` and standard libraries (no external dependencies)\n\n### Environment Variables\n\nOptional environment variables (command-line arguments take precedence):\n\n```bash\nexport PIPELINE_API_BASE=\"http://host.docker.internal:3000\"\nexport PIPELINE_API_KEY=\"your-api-key-here\"\nexport PIPELINE_API_MODEL=\"gpt-4\"\n```\n\n### Source Data\n\nPlace your source documents in a directory structure like:\n\n```\n/workspace/source/\n\u2514\u2500\u2500 Law_md/\n    \u251c\u2500\u2500 The_Spirit_of_the_Common_Law.md\n    \u251c\u2500\u2500 Criminal_Law_Outline_by_NYU.md"
+      }
+    ],
+    "is_error": false,
+    "command": "head -50 /workspace/README.md",
+    "exit_code": 0,
+    "timeout": false,
+    "metadata": {
+      "exit_code": 0,
+      "pid": -1,
+      "username": "openhands",
+      "hostname": "c1daf8270de2",
+      "working_dir": "/workspace",
+      "py_interpreter_path": "/usr/local/bin/python",
+      "prefix": "",
+      "suffix": "\n[The command completed with exit code 0.]"
+    },
+    "full_output_save_dir": "/workspace/conversations/0df5b7005af643c1874f9fdfbdf90b5e/observations",
+    "kind": "TerminalObservation"
+  },
+  "action_id": "e3fe7517-22fe-4e3f-a817-d4fb8c6b0fa1",
+  "kind": "ObservationEvent"
+}

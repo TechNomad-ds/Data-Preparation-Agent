@@ -1,0 +1,36 @@
+{
+  "id": "d1a39265-2552-4210-bfe9-65cc77431b93",
+  "timestamp": "2026-06-17T23:50:08.645092",
+  "source": "agent",
+  "thought": [
+    {
+      "cache_prompt": false,
+      "type": "text",
+      "text": "The API might be at a different port or path. Let me check the pipeline-to-llm example or try to find more information about the API.\n</think>\n\n"
+    }
+  ],
+  "reasoning_content": null,
+  "thinking_blocks": [],
+  "responses_reasoning_item": null,
+  "action": {
+    "command": "curl -s \"http://127.0.0.1:46857/api/v1/llm/chat\" -H \"Content-Type: application/json\" -d '{\"messages\": [{\"role\": \"user\", \"content\": \"Hello\"}]}'\" 2>/dev/null | head -50",
+    "is_input": false,
+    "timeout": null,
+    "reset": false,
+    "kind": "TerminalAction"
+  },
+  "tool_name": "terminal",
+  "tool_call_id": "chatcmpl-tool-8de16239d205a24e",
+  "tool_call": {
+    "id": "chatcmpl-tool-8de16239d205a24e",
+    "responses_item_id": null,
+    "name": "terminal",
+    "arguments": "{\"command\": \"curl -s \\\"http://127.0.0.1:46857/api/v1/llm/chat\\\" -H \\\"Content-Type: application/json\\\" -d '{\\\"messages\\\": [{\\\"role\\\": \\\"user\\\", \\\"content\\\": \\\"Hello\\\"}]}'\\\" 2>/dev/null | head -50\", \"summary\": \"Test LLM chat API\"}",
+    "origin": "completion"
+  },
+  "llm_response_id": "chatcmpl-bff5099d1026e9cb",
+  "security_risk": "UNKNOWN",
+  "critic_result": null,
+  "summary": "Test LLM chat API",
+  "kind": "ActionEvent"
+}

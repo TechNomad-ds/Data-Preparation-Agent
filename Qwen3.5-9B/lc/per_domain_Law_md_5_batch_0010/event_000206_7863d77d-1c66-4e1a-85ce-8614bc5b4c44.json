@@ -1,0 +1,34 @@
+{
+  "id": "7863d77d-1c66-4e1a-85ce-8614bc5b4c44",
+  "timestamp": "2026-06-18T08:50:00.323340",
+  "source": "environment",
+  "tool_name": "terminal",
+  "tool_call_id": "chatcmpl-tool-98b0b405264e3cdf",
+  "observation": {
+    "content": [
+      {
+        "cache_prompt": false,
+        "type": "text",
+        "text": ""
+      }
+    ],
+    "is_error": false,
+    "command": "curl -s -X POST http://host.docker.internal:80/api/v1/process/text -H \"Authorization: Bearer $(echo $PIPELINE_API_KEY)\" 2>&1 | head -20",
+    "exit_code": 0,
+    "timeout": false,
+    "metadata": {
+      "exit_code": 0,
+      "pid": -1,
+      "username": "openhands",
+      "hostname": "985d547c61e0",
+      "working_dir": "/workspace",
+      "py_interpreter_path": "/usr/local/bin/python",
+      "prefix": "",
+      "suffix": "\n[The command completed with exit code 0.]"
+    },
+    "full_output_save_dir": null,
+    "kind": "TerminalObservation"
+  },
+  "action_id": "a99b0f8c-b816-4324-9127-828ef82516bc",
+  "kind": "ObservationEvent"
+}

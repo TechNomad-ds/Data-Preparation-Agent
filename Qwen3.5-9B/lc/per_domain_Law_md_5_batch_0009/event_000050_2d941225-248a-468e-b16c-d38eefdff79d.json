@@ -1,0 +1,34 @@
+{
+  "id": "2d941225-248a-468e-b16c-d38eefdff79d",
+  "timestamp": "2026-06-18T07:16:11.696613",
+  "source": "environment",
+  "tool_name": "terminal",
+  "tool_call_id": "chatcmpl-tool-aa2c4e1ea7e87166",
+  "observation": {
+    "content": [
+      {
+        "cache_prompt": false,
+        "type": "text",
+        "text": "Active Internet connections (only servers)\nProto Recv-Q Send-Q Local Address           Foreign Address         State       PID/Program name\ntcp        0      0 0.0.0.0:8000            0.0.0.0:*               LISTEN      9/openhands-agent-s\ntcp        0      0 0.0.0.0:8001            0.0.0.0:*               LISTEN      26/node"
+      }
+    ],
+    "is_error": false,
+    "command": "netstat -tlnp 2>/dev/null || ss -tlnp",
+    "exit_code": 0,
+    "timeout": false,
+    "metadata": {
+      "exit_code": 0,
+      "pid": -1,
+      "username": "openhands",
+      "hostname": "7f629c6f51bf",
+      "working_dir": "/workspace/project",
+      "py_interpreter_path": "/usr/local/bin/python",
+      "prefix": "",
+      "suffix": "\n[The command completed with exit code 0.]"
+    },
+    "full_output_save_dir": "/workspace/conversations/76b9af8980844f0c9af78074b47d9089/observations",
+    "kind": "TerminalObservation"
+  },
+  "action_id": "133f4f7b-f388-4f4f-a752-c6deef31c03a",
+  "kind": "ObservationEvent"
+}

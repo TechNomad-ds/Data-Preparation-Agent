@@ -1,0 +1,34 @@
+{
+  "id": "52fd28a1-4ab4-404a-97ba-ae679159e555",
+  "timestamp": "2026-06-17T17:56:59.153936",
+  "source": "environment",
+  "tool_name": "terminal",
+  "tool_call_id": "chatcmpl-tool-bc5e2b4e53c6d73c",
+  "observation": {
+    "content": [
+      {
+        "cache_prompt": false,
+        "type": "text",
+        "text": "python3 << 'EOF'\nimport json\nimport os\nimport urllib.request\nimport re\nfrom pathlib import Path\nAPI_BASE = os.environ['PIPELINE_API_BASE']\nAPI_KEY = os.environ['PIPELINE_API_KEY']\ndef get_api_responses(prompts, max_tokens=3000):\n    \"\"\"Batch API call and extract JSON responses.\"\"\"\n    responses = []\n    for prompt in prompts:\n        data = json.dumps({\n            \"model\": \"Qwen3.5-9B\",\n            \"messages\": [{\"role\": \"user\", \"content\": prompt}],\n            \"temperature\": 0.2,\n            \"max_tokens\": max_tokens\n        }).encode()\n\n        req = urllib.request.Request(\n            f\"{API_BASE}/chat/completions\",\n            data=data,\n            headers={\"Content-Type\": \"application/json\", \"Authorization\": f\"Bearer {API_KEY}\"}\n        )\n\n        try:\n            with urllib.request.urlopen(req, timeout=90) as resp:\n                raw = resp.read().decode('utf-8')\n                root = json.loads(raw)\n                content = root['choices'][0]['message']['content']\n\n                # Extract JSON from code block\n                matches = re.findall(r'```json\\n([\\s\\S]*?)\\n```', content, re.DOTALL)\n                for match in matches:\n                    try:\n                        data = json.loads(match.strip())\n                        responses.append(data)\n                    except:\n                        pass\n\n        except Exception as e:\n            print(f\"API error on {prompt[:50]}...: {e}\")\n\n    return responses\n# Test with legal content\ntest_prompts = f\"\"\"\nGenerate 5 reading comprehension QA pairs for legal training.\nreturn strict JSON array format.\nLegal content from Commercial Law Vietnam:\nArticle 1 - Governing Scope\nAll commercial activities conducted in the Socialist Republic of Vietnam are governed by this Law.\nCommercial activities conducted outside Vietnam may also be governed if parties agree.\nArticle 2 - Subjects of Application\nTraders conducting commercial activities as defined in Article 1 are within scope.\nOther organizations and individuals conducting commerce-related activities are also within scope.\nArticle 3 - Interpretation\n\"Commercial activities\" means activities for generating profits, including:\n- sale and purchase of goods\n- provision of services\n- investment\n- commercial promotion\n- other profit-oriented activities\nGenerate 5 Q&A pairs testing understanding of these provisions.\n\"\"\"\nresponses = get_api_responses([test_prompts], max_tokens=3500)\nprint(f\"Got {len(responses)} Q&A pairs\")\nif responses:\n    print(\"First pair:\")\n    print(json.dumps(responses[0], indent=2)[:1000])\nEOF\nGot 0 Q&A pairs"
+      }
+    ],
+    "is_error": false,
+    "command": "python3 << 'EOF'\nimport json\nimport os\nimport urllib.request\nimport re\nfrom pathlib import Path\n\nAPI_BASE = os.environ['PIPELINE_API_BASE']\nAPI_KEY = os.environ['PIPELINE_API_KEY']\n\ndef get_api_responses(prompts, max_tokens=3000):\n    \"\"\"Batch API call and extract JSON responses.\"\"\"\n    responses = []\n    for prompt in prompts:\n        data = json.dumps({\n            \"model\": \"Qwen3.5-9B\",\n            \"messages\": [{\"role\": \"user\", \"content\": prompt}],\n            \"temperature\": 0.2,\n            \"max_tokens\": max_tokens\n        }).encode()\n        \n        req = urllib.request.Request(\n            f\"{API_BASE}/chat/completions\",\n            data=data,\n            headers={\"Content-Type\": \"application/json\", \"Authorization\": f\"Bearer {API_KEY}\"}\n        )\n        \n        try:\n            with urllib.request.urlopen(req, timeout=90) as resp:\n                raw = resp.read().decode('utf-8')\n                root = json.loads(raw)\n                content = root['choices'][0]['message']['content']\n                \n                # Extract JSON from code block\n                matches = re.findall(r'```json\\n([\\s\\S]*?)\\n```', content, re.DOTALL)\n                for match in matches:\n                    try:\n                        data = json.loads(match.strip())\n                        responses.append(data)\n                    except:\n                        pass\n        \n        except Exception as e:\n            print(f\"API error on {prompt[:50]}...: {e}\")\n    \n    return responses\n\n\n# Test with legal content\ntest_prompts = f\"\"\"\nGenerate 5 reading comprehension QA pairs for legal training.\nreturn strict JSON array format.\n\nLegal content from Commercial Law Vietnam:\nArticle 1 - Governing Scope\nAll commercial activities conducted in the Socialist Republic of Vietnam are governed by this Law.\nCommercial activities conducted outside Vietnam may also be governed if parties agree.\n\nArticle 2 - Subjects of Application\nTraders conducting commercial activities as defined in Article 1 are within scope.\nOther organizations and individuals conducting commerce-related activities are also within scope.\n\nArticle 3 - Interpretation\n\"Commercial activities\" means activities for generating profits, including:\n- sale and purchase of goods\n- provision of services  \n- investment\n- commercial promotion\n- other profit-oriented activities\n\nGenerate 5 Q&A pairs testing understanding of these provisions.\n\"\"\"\n\nresponses = get_api_responses([test_prompts], max_tokens=3500)\nprint(f\"Got {len(responses)} Q&A pairs\")\nif responses:\n    print(\"First pair:\")\n    print(json.dumps(responses[0], indent=2)[:1000])\nEOF",
+    "exit_code": 0,
+    "timeout": false,
+    "metadata": {
+      "exit_code": 0,
+      "pid": -1,
+      "username": "openhands",
+      "hostname": "871e6de47290",
+      "working_dir": "/workspace/project",
+      "py_interpreter_path": "/usr/local/bin/python",
+      "prefix": "",
+      "suffix": "\n[The command completed with exit code 0.]"
+    },
+    "full_output_save_dir": "/workspace/conversations/c74af0d094f748caa746d01aa1bf1d1a/observations",
+    "kind": "TerminalObservation"
+  },
+  "action_id": "ebf85bed-80fb-46dc-92e5-b3aa4edc283e",
+  "kind": "ObservationEvent"
+}

@@ -1,0 +1,25 @@
+{
+  "id": "2e2ab576-9758-4df4-8680-3929072df6d0",
+  "timestamp": "2026-06-18T06:56:11.582239",
+  "source": "environment",
+  "tool_name": "file_editor",
+  "tool_call_id": "chatcmpl-tool-9fa7ab41c9734ddd",
+  "observation": {
+    "content": [
+      {
+        "cache_prompt": false,
+        "type": "text",
+        "text": "Here's the result of running `cat -n` on /workspace/project/pipeline.py:\n     1\t#!/usr/bin/env python3\n     2\t\"\"\"\n     3\tLegal Domain Post-Training Data Generation Pipeline\n     4\t\n     5\tThis pipeline reads legal law documents and generates high-quality training data:\n     6\t- Question-Answer pairs for understanding legal concepts\n     7\t- Case-scenario questions based on legal principles\n     8\t- Definition-explanation pairs for key terms\n     9\t\n    10\tUsage:\n    11\t    python pipeline.py\n    12\t\n    13\tConfigurable via environment variables:\n    14\t    - PIPELINE_API_BASE: Base URL for the LLM API\n    15\t    - PIPELINE_API_KEY: API key for authentication\n    16\t    - SOURCE_DIR: Source documents directory (default: /workspace/source)\n    17\t    - OUTPUT_DIR: Output directory for generated data (default: ./output)\n    18\t    - SAVE_OUTPUT: Set to 'false' to skip saving output (default: true)\n    19\t\"\"\"\n    20\t\n    21\timport argparse\n    22\timport hashlib\n    23\timport http.client\n    24\timport json\n    25\timport os\n    26\timport re\n    27\timport sys\n    28\tfrom dataclasses import dataclass, asdict\n    29\tfrom datetime import datetime\n    30\tfrom pathlib import Path\n    31\tfrom typing import List, Dict, Optional\n    32\t\n    33\t# Environment variables\n    34\tPIPELINE_API_BASE = os.environ.get(\"PIPELINE_API_BASE\", \"http://localhost:8080\")\n    35\tPIPELINE_API_KEY = os.environ.get(\"PIPELINE_API_KEY\", \"\")\n    36\tSOURCE_DIR = os.environ.get(\"SOURCE_DIR\", \"/workspace/source\")\n    37\tOUTPUT_DIR = os.environ.get(\"OUTPUT_DIR\", \"./output\")\n    38\tSAVE_OUTPUT = os.environ.get(\"SAVE_OUTPUT\", \"true\").lower() == \"true\"\n    39\t\n    40\t\n    41\t@dataclass\n    42\tclass TrainingSample:\n    43\t    \"\"\"Represents a single training sample.\"\"\"\n    44\t    id: str\n    45\t    source_file: str\n    46\t    chunk_id: int\n    47\t    sample_type: str  # qa, concept, scenario, definition\n    48\t    question: str\n    49\t    answer: str\n    50\t    context: str\n"
+      }
+    ],
+    "is_error": false,
+    "command": "view",
+    "path": "/workspace/project/pipeline.py",
+    "prev_exist": true,
+    "old_content": null,
+    "new_content": null,
+    "kind": "FileEditorObservation"
+  },
+  "action_id": "93947e7d-29ab-4e59-862f-8ebe96099b6b",
+  "kind": "ObservationEvent"
+}

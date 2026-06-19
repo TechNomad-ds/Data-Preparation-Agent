@@ -1,0 +1,25 @@
+{
+  "id": "6ad7972b-7153-40ec-9553-b892620fcbe0",
+  "timestamp": "2026-06-17T18:28:42.232170",
+  "source": "environment",
+  "tool_name": "file_editor",
+  "tool_call_id": "chatcmpl-tool-841eb44f0c6af939",
+  "observation": {
+    "content": [
+      {
+        "cache_prompt": false,
+        "type": "text",
+        "text": "Here's the result of running `cat -n` on /workspace/pipeline/legal_training_data_pipeline/smoke_test.py:\n     1\t#!/usr/bin/env python3\n     2\t\"\"\"Smoke tests for the Legal Training Data Pipeline - tests without real LLM API calls\"\"\"\n     3\t\n     4\timport sys\n     5\timport os\n     6\tfrom pathlib import Path\n     7\tfrom datetime import datetime\n     8\t\n     9\tsys.path.insert(0, str(Path(__file__).parent))\n    10\t\n    11\tfrom pipeline import (\n    12\t    MockLLMClient,\n    13\t    LegalChunker,\n    14\t    QualityValidator,\n    15\t    SampleDeduplicator,\n    16\t    DataGenerator,\n    17\t    SourceChunk, \n    18\t    GeneratedSample,\n    19\t    PipelineProgress\n    20\t)\n    21\tfrom config.config import load_config\n    22\t\n    23\t\n    24\tdef test_mock_llm_client():\n    25\t    \"\"\"Test the mock LLM client.\"\"\"\n    26\t    print(\"Testing MockLLMClient...\")\n    27\t    client = MockLLMClient(model=\"llama3.2\")\n    28\t    \n    29\t    # Test QA type\n    30\t    response = client.chat([{\"role\": \"user\", \"content\": \"Generate a sample QA pair.\"}])\n"
+      }
+    ],
+    "is_error": false,
+    "command": "view",
+    "path": "/workspace/pipeline/legal_training_data_pipeline/smoke_test.py",
+    "prev_exist": true,
+    "old_content": null,
+    "new_content": null,
+    "kind": "FileEditorObservation"
+  },
+  "action_id": "7e32036d-8897-494d-ac41-f41aa06eaac6",
+  "kind": "ObservationEvent"
+}

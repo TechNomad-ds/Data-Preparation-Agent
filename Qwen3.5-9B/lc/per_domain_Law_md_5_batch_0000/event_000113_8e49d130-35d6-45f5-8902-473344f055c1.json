@@ -1,0 +1,34 @@
+{
+  "id": "8e49d130-35d6-45f5-8902-473344f055c1",
+  "timestamp": "2026-06-17T15:49:03.418029",
+  "source": "environment",
+  "tool_name": "terminal",
+  "tool_call_id": "chatcmpl-tool-954d774833f41b45",
+  "observation": {
+    "content": [
+      {
+        "cache_prompt": false,
+        "type": "text",
+        "text": "Defaulting to user installation because normal site-packages is not writeable\nopenhan+    1771  1.2  0.0  50656 44092 pts/1    S    15:48   0:00 /usr/local/bin/python3.13 /usr/local/bin/pip install requests --trusted-host pypi.org --trusted-host files.pythonhosted.org\nopenhan+    1851  0.0  0.0   3936  1992 pts/1    S+   15:49   0:00 grep 1771"
+      }
+    ],
+    "is_error": false,
+    "command": "sleep 10 && ps aux | grep 1771",
+    "exit_code": 0,
+    "timeout": false,
+    "metadata": {
+      "exit_code": 0,
+      "pid": 1771,
+      "username": "openhands",
+      "hostname": "0cf355e250db",
+      "working_dir": "/workspace/project",
+      "py_interpreter_path": "/usr/local/bin/python",
+      "prefix": "",
+      "suffix": "\n[The command completed with exit code 0.]"
+    },
+    "full_output_save_dir": "/workspace/conversations/865fa3e9aa15435282116c07f9cf40db/observations",
+    "kind": "TerminalObservation"
+  },
+  "action_id": "bfad45c2-dedc-44b6-a974-18354cd04102",
+  "kind": "ObservationEvent"
+}

@@ -1,0 +1,25 @@
+{
+  "id": "71d11c10-8dac-4711-9c91-3d9426a01686",
+  "timestamp": "2026-06-18T02:51:30.236665",
+  "source": "environment",
+  "tool_name": "file_editor",
+  "tool_call_id": "chatcmpl-tool-b986218c19d63492",
+  "observation": {
+    "content": [
+      {
+        "cache_prompt": false,
+        "type": "text",
+        "text": "Here's the result of running `cat -n` on /workspace/generate_training_data.py:\n   335\t                chunk['text'],\n   336\t                \"Create a multi-hop question connecting different legal concepts or provisions.\"\n   337\t            )\n   338\t            multi_qas = self.parse_llm_response(multi_response)\n   339\t            if multi_qas and all(q['type'] != 'multiple_choice' for q in multi_qas):\n   340\t                for qa in multi_qas[:2]:\n   341\t                    qa['type'] = 'multi_hop_reasoning'\n   342\t                    qa['difficulty'] = 'hard'\n   343\t                    qa['document'] = document_name\n   344\t                    qa_pairs.append(qa)\n   345\t                    self.stats['multi_hop_count'] += 1\n   346\t            \n   347\t        except Exception as e:\n   348\t            print(f\"Error processing chunk: {e}\")\n   349\t        \n   350\t        return qa_pairs\n   351\t    \n   352\t    def save_qa(self, qa_pairs: List[Dict], filename: str):\n   353\t        \"\"\"Save QA pairs to JSON file.\"\"\"\n   354\t        filepath = self.output_dir / filename\n   355\t        \n   356\t        # Add indices and consolidate\n   357\t        for i, qa in enumerate(qa_pairs):\n   358\t            qa['id'] = i + 1\n   359\t            qa['source_chunk_heading'] = self.chunks[i]['heading'] if i < len(self.chunks) else None\n   360\t        \n   361\t        # Write with proper formatting\n   362\t        with open(filepath, 'w', encoding='utf-8') as f:\n   363\t            json.dump(qa_pairs, f, indent=2, ensure_ascii=False)\n   364\t    \n   365\t    def save_stats(self):\n   366\t        \"\"\"Save processing statistics.\"\"\"\n   367\t        stats_file = self.output_dir / 'statistics.json'\n   368\t        self.stats['quality_score'] = min(1.0, (self.stats['total_qa_pairs'] / \n   369\t                             max(1000, self.stats['total_chunks'] * 10)))\n   370\t        with open(stats_file, 'w', encoding='utf-8') as f:\n   371\t            json.dump(self.stats, f, indent=2)\n   372\t\n   373\t\n   374\tdef create_gold_answers(qa_data: List[Dict], chunk: Dict) -> List[Dict]:\n   375\t    \"\"\"Generate gold answers/hints for evaluation purposes.\"\"\"\n"
+      }
+    ],
+    "is_error": false,
+    "command": "view",
+    "path": "/workspace/generate_training_data.py",
+    "prev_exist": true,
+    "old_content": null,
+    "new_content": null,
+    "kind": "FileEditorObservation"
+  },
+  "action_id": "c2034564-8346-47d7-a953-b1baf3476e55",
+  "kind": "ObservationEvent"
+}

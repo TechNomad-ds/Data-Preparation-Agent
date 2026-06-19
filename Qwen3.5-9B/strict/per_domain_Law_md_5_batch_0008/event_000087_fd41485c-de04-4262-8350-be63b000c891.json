@@ -1,0 +1,34 @@
+{
+  "id": "fd41485c-de04-4262-8350-be63b000c891",
+  "timestamp": "2026-06-18T04:50:47.990489",
+  "source": "environment",
+  "tool_name": "terminal",
+  "tool_call_id": "chatcmpl-tool-b7fcfc775c231f4c",
+  "observation": {
+    "content": [
+      {
+        "cache_prompt": false,
+        "type": "text",
+        "text": "\"\"\"\nTraining Data Generator - Generates QA and MCQ training data from source chunks.\n\"\"\"\n\nimport os\nimport re\nimport json\nimport random\nimport hashlib\nfrom typing import List, Dict, Any, Optional\nfrom datetime import datetime\n\n\nclass MockOpenAIClient:\n    \"\"\"Mock OpenAI client for smoke testing without real API calls.\"\"\"\n\n    def __init__(self, base_url: str = None, api_key: str = None,\n                 model_name: str = 'gpt-4o'):\n        self.base_url = base_url or os.environ.get('PIPELINE_API_BASE', '')\n        self.api_key = api_key or os.environ.get('PIPELINE_API_KEY', 'mock')"
+      }
+    ],
+    "is_error": false,
+    "command": "head -20 src/training_data_generator.py",
+    "exit_code": 0,
+    "timeout": false,
+    "metadata": {
+      "exit_code": 0,
+      "pid": -1,
+      "username": "openhands",
+      "hostname": "d6bd3dd48ea3",
+      "working_dir": "/workspace/pipeline",
+      "py_interpreter_path": "/usr/local/bin/python",
+      "prefix": "",
+      "suffix": "\n[The command completed with exit code 0.]"
+    },
+    "full_output_save_dir": "/workspace/conversations/a9cff22346184db6ae6116198e9add30/observations",
+    "kind": "TerminalObservation"
+  },
+  "action_id": "294327cf-c87e-4448-8544-b62bf7ecb079",
+  "kind": "ObservationEvent"
+}

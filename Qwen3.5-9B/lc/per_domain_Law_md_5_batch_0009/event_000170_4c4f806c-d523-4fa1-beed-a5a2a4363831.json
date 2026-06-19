@@ -1,0 +1,34 @@
+{
+  "id": "4c4f806c-d523-4fa1-beed-a5a2a4363831",
+  "timestamp": "2026-06-18T07:29:46.916861",
+  "source": "environment",
+  "tool_name": "terminal",
+  "tool_call_id": "chatcmpl-tool-9cad2eae86778847",
+  "observation": {
+    "content": [
+      {
+        "cache_prompt": false,
+        "type": "text",
+        "text": "#!/usr/bin/env python3\n\"\"\"\nTraining Data Pipeline for Legal Documents\nGenerates high-quality training data from source documents using LLM API\n\nUsage:\n    python train_<secret-hidden>.py --source /workspace/source --output ./data\n\"\"\"\n\nimport os\nimport json\nimport re\nimport argparse\nimport random\nfrom pathlib import Path\nfrom typing import List, Dict, Any, Optional, Tuple\n\n# Set environment variables if not set\nif not os.getenv(\"PIPELINE_API_BASE\"):\n    os.environ[\"PIPELINE_API_BASE\"] = \"http://localhost:8000\"\n\nif not os.getenv(\"PIPELINE_API_KEY\"):\n    raise ValueError(\"PIPELINE_API_KEY environment variable is required\")\n\n\nclass LLMCaller:\n    \"\"\"\n    Wrapper for LLM API calls.\n    Supports both real API calls and mock generation for testing.\n    \"\"\"\n\n    def __init__(self, api_base: str, api_key: str, use_mock: bool = False):\n        self.api_base = api_base\n        self.api_key = api_key\n        self.use_mock = use_mock\n        self._session_count = 0\n\n    def _call_api(self, prompt: str) -> str:\n        \"\"\"\n        Make API call to LLM service.\n        Returns mock response if use_mock is True.\n        \"\"\"\n        self._session_count += 1\n\n        if self.use_mock:\n            return self._generate_mock_response(prompt)\n\n        # Real API call implementation\n        import urllib.request"
+      }
+    ],
+    "is_error": false,
+    "command": "head -50 /workspace/project/train_pipeline.py",
+    "exit_code": 0,
+    "timeout": false,
+    "metadata": {
+      "exit_code": 0,
+      "pid": 1333,
+      "username": "openhands",
+      "hostname": "7f629c6f51bf",
+      "working_dir": "/workspace/project",
+      "py_interpreter_path": "/usr/local/bin/python",
+      "prefix": "",
+      "suffix": "\n[The command completed with exit code 0.]"
+    },
+    "full_output_save_dir": "/workspace/conversations/76b9af8980844f0c9af78074b47d9089/observations",
+    "kind": "TerminalObservation"
+  },
+  "action_id": "843fc193-5889-426b-84c0-f7fc2d83536f",
+  "kind": "ObservationEvent"
+}

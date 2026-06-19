@@ -1,0 +1,34 @@
+{
+  "id": "4ead286f-9528-41e2-934f-990a86453d28",
+  "timestamp": "2026-06-18T06:13:09.336281",
+  "source": "environment",
+  "tool_name": "terminal",
+  "tool_call_id": "chatcmpl-tool-ad1aa0d30181e1b4",
+  "observation": {
+    "content": [
+      {
+        "cache_prompt": false,
+        "type": "text",
+        "text": "http://host.docker.internal:3000: Error - HTTP Error 404: Not Found\nhttp://localhost:3000: Error - <urlopen error [Errno 111] Connection refused>\nhttp://127.0.0.1:3000: Error - <urlopen error [Errno 111] Connection refused>\nhttp://127.0.0.1:35677: Error - <urlopen error [Errno 111] Connection refused>\nhttp://127.0.0.1:55343: Error - <urlopen error [Errno 111] Connection refused>"
+      }
+    ],
+    "is_error": false,
+    "command": "python3 << 'EOF'\nimport urllib.request, json, ssl\nssl._create_unverified_context()\nurls = ['http://host.docker.internal:3000', 'http://localhost:3000', 'http://127.0.0.1:3000', 'http://127.0.0.1:35677', 'http://127.0.0.1:55343']\nfor url in urls:\n    try:\n        r = urllib.request.urlopen(url, timeout=5)\n        print(f\"{url}: {r.status}\")\n        print(r.read().decode()[:100])\n    except Exception as e:\n        print(f\"{url}: Error - {e}\")\nEOF",
+    "exit_code": 0,
+    "timeout": false,
+    "metadata": {
+      "exit_code": 0,
+      "pid": -1,
+      "username": "openhands",
+      "hostname": "8d45dc1c4bee",
+      "working_dir": "/workspace/project",
+      "py_interpreter_path": "/usr/local/bin/python",
+      "prefix": "",
+      "suffix": "\n[The command completed with exit code 0.]"
+    },
+    "full_output_save_dir": "/workspace/conversations/c3903432c7ef49a8a3a1406308364741/observations",
+    "kind": "TerminalObservation"
+  },
+  "action_id": "b482e0d3-5e33-4af6-ac5b-8c0459b4768b",
+  "kind": "ObservationEvent"
+}

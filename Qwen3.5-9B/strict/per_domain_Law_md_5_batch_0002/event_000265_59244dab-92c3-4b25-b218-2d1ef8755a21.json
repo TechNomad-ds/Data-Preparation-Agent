@@ -1,0 +1,25 @@
+{
+  "id": "59244dab-92c3-4b25-b218-2d1ef8755a21",
+  "timestamp": "2026-06-17T18:27:56.712572",
+  "source": "environment",
+  "tool_name": "file_editor",
+  "tool_call_id": "chatcmpl-tool-88361515c74b248f",
+  "observation": {
+    "content": [
+      {
+        "cache_prompt": false,
+        "type": "text",
+        "text": "Here's the result of running `cat -n` on /workspace/pipeline/legal_training_data_pipeline/smoke_test.py:\n   340\t\n   341\tdef main():\n   342\t    \"\"\"Run all smoke tests\"\"\"\n   343\t    print(\"=\" * 60)\n   344\t    print(\"LEGAL TRAINING DATA PIPELINE - SMOKE TESTS\")\n   345\t    print(\"=\" * 60)\n   346\t    \n   347\t    tests = [\n   348\t        (\"Mock LLM Client\", test_mock_llm_client),\n   349\t        (\"Legal Chunker\", test_legal_chunker),\n   350\t        (\"Quality Validator\", test_quality_validator),\n   351\t        (\"Sample Deduplicator\", test_sample_deduplicator),\n   352\t        (\"Data Generator\", test_data_generator),\n   353\t        (\"End-to-End Pipeline\", test_end_to_end),\n   354\t    ]\n   355\t    \n   356\t    passed = 0\n   357\t    failed = 0\n   358\t    \n   359\t    for test_name, test_func in tests:\n   360\t        try:\n   361\t            test_func()\n   362\t            passed += 1\n   363\t        except AssertionError as e:\n   364\t            print(f\"  \u2717 FAILED: {e}\")\n   365\t            failed += 1\n   366\t        except Exception as e:\n   367\t            print(f\"  \u2717 ERROR: {e}\")\n   368\t            import traceback\n   369\t            traceback.print_exc()\n   370\t            failed += 1\n   371\t    \n   372\t    print(\"\\n\" + \"=\" * 60)\n   373\t    print(f\"SMOKE TESTS COMPLETE: {passed}/{len(tests)} passed\")\n   374\t    print(\"=\" * 60)\n   375\t    \n   376\t    # Create visual progress bar\n   377\t    bar_width = 30\n   378\t    if not tests:\n   379\t        return\n   380\t    \n"
+      }
+    ],
+    "is_error": false,
+    "command": "view",
+    "path": "/workspace/pipeline/legal_training_data_pipeline/smoke_test.py",
+    "prev_exist": true,
+    "old_content": null,
+    "new_content": null,
+    "kind": "FileEditorObservation"
+  },
+  "action_id": "d44d407d-884a-4d55-a596-a04ba31c1232",
+  "kind": "ObservationEvent"
+}

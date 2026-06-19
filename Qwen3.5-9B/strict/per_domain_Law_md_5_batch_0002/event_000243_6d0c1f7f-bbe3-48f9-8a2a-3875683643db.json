@@ -1,0 +1,25 @@
+{
+  "id": "6d0c1f7f-bbe3-48f9-8a2a-3875683643db",
+  "timestamp": "2026-06-17T18:25:07.507087",
+  "source": "environment",
+  "tool_name": "file_editor",
+  "tool_call_id": "chatcmpl-tool-85fd942f5600cbcb",
+  "observation": {
+    "content": [
+      {
+        "cache_prompt": false,
+        "type": "text",
+        "text": "Here's the result of running `cat -n` on /workspace/pipeline/legal_training_data_pipeline/config/config.py:\n     1\t\"\"\"\n     2\tLegal Domain Training Data Pipeline Configuration\n     3\t\"\"\"\n     4\timport json\n     5\tfrom dataclasses import dataclass\n     6\tfrom typing import List, Dict, Any\n     7\t\n     8\t@dataclass\n     9\tclass GenerationConfig:\n    10\t    \"\"\"Configuration for data generation\"\"\"\n    11\t    model: str = \"gpt-4o\"\n    12\t    temperature: float = 0.7\n    13\t    max_tokens: int = 4096\n    14\t    chunk_size: int = 1000\n    15\t    chunk_overlap: int = 100\n    16\t    qa_pairs: bool = True\n    17\t    mcqs: bool = True\n    18\t    flashcards: bool = True\n    19\t    scenario_fqa: bool = True\n    20\t    num_qa_per_chunk: int = 2\n    21\t    num_mcq_per_chunk: int = 2\n    22\t    num_flashcards_per_chunk: int = 3\n    23\t    num_scenario_fqa_per_chunk: int = 1\n    24\t\n    25\t@dataclass\n    26\tclass ValidationConfig:\n    27\t    \"\"\"Configuration for quality validation\"\"\"\n    28\t    min_qa_length: int = 50\n    29\t    min_mcq_length: int = 100\n    30\t    min_flashcard_q_a_length: int = 20\n    31\t    min_scenario_fqa_length: int = 200\n    32\t    content_relevance_threshold: float = 0.3\n    33\t    forbidden_patterns = [\n    34\t        \"section \", \" chapter\", \"figure \", \"article reference\",\n    35\t        \"see also\", \"see this\", \"in paragraph\", \"in clause\",\n    36\t        \"in article\",\n    37\t    ]\n    38\t    legal_keywords = [\n    39\t        \"obligation\", \"right\", \"court\", \"law\", \"statute\", \"provision\",\n    40\t        \"rule\", \"procedure\", \"liability\", \"breach\", \"contract\", \"party\",\n    41\t        \"evidence\", \"jurisdiction\", \"dispute\", \"remedy\", \"claim\", \"defendant\",\n    42\t        \"plaintiff\", \"suit\", \"action\", \"prosecution\", \"conviction\", \"innocent\",\n    43\t        \"guilty\", \"verdict\", \"judgment\", \"decree\", \"order\", \"appeal\", \" review\",\n    44\t    ]\n    45\t\n    46\tdef load_config():\n    47\t    \"\"\"Load configuration from JSON file with environment override\"\"\"\n    48\t    config = {}\n    49\t    \n    50\t    config_path = \"/workspace/pipeline/legal_training_data_pipeline/config/pipeline_config.json\"\n    51\t    try:\n    52\t        with open(config_path, 'r') as f:\n    53\t            config = json.load(f)\n    54\t    except FileNotFoundError:\n    55\t        print(f\"Config file not found: {config_path}\")\n    56\t        print(\"Using default configuration.\")\n    57\t    \n    58\t    # Apply environment variable override\n    59\t    model = config.get(\"model\")\n    60\t    if model:\n    61\t        config[\"model\"] = model\n    62\t    \n    63\t    return config\n    64\t\n    65\tdef main():\n    66\t    config = load_config()\n    67\t    \n    68\t    config[\"validation\"] = {\n    69\t        \"min_qa_length\": 50,\n    70\t        \"min_mcq_length\": 100,\n    71\t        \"min_flashcard_q_a_length\": 20,\n    72\t        \"min_scenario_fqa_length\": 200,\n    73\t        \"content_relevance_threshold\": 0.3,\n    74\t        \"forbidden_patterns\": ValidationConfig().forbidden_patterns,\n    75\t        \"legal_keywords\": ValidationConfig().legal_keywords,\n    76\t    }\n    77\t    \n    78\t    config[\"generative\"] = {\n    79\t        \"model\": \"llama3.2\",\n    80\t        \"temperature\": 0.7,\n    81\t        \"max_tokens\": 4096,\n    82\t        \"chunk_size\": 1000,\n    83\t        \"chunk_overlap\": 100,\n    84\t        \"qa_pairs\": True,\n    85\t        \"mcqs\": True,\n    86\t        \"flashcards\": True,\n    87\t        \"scenario_fqa\": True,\n    88\t    }\n    89\t    \n    90\t    return config\n    91\t\n    92\tif __name__ == \"__main__\":\n    93\t    config = main()\n    94\t    print(json.dumps(config, indent=2))\n    95\t\n"
+      }
+    ],
+    "is_error": false,
+    "command": "view",
+    "path": "/workspace/pipeline/legal_training_data_pipeline/config/config.py",
+    "prev_exist": true,
+    "old_content": null,
+    "new_content": null,
+    "kind": "FileEditorObservation"
+  },
+  "action_id": "73d4b796-795e-40cb-b787-cb4693e7d398",
+  "kind": "ObservationEvent"
+}

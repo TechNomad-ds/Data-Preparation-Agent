@@ -1,0 +1,34 @@
+{
+  "id": "28402009-f310-47da-ae1a-e6c4c8ca3dc5",
+  "timestamp": "2026-06-17T19:30:27.043697",
+  "source": "environment",
+  "tool_name": "terminal",
+  "tool_call_id": "chatcmpl-tool-9996638fa94b601b",
+  "observation": {
+    "content": [
+      {
+        "cache_prompt": false,
+        "type": "text",
+        "text": "Is directory: /workspace/LinuxCourier/src/__pycache__"
+      }
+    ],
+    "is_error": false,
+    "command": "python3 -c \"\nimport os\nimport glob\nsrc = '/workspace/LinuxCourier/src'\nfiles = glob.glob(os.path.join(src, '*'))\nfor f in files:\n    if os.path.isfile(f) and os.access(f, os.R_OK):\n        try:\n            os.remove(f)\n        except:\n            pass\n    else:\n        print(f'Is directory: {f}')\n\"",
+    "exit_code": 0,
+    "timeout": false,
+    "metadata": {
+      "exit_code": 0,
+      "pid": -1,
+      "username": "openhands",
+      "hostname": "78f0bd478edc",
+      "working_dir": "/workspace/LinuxCourier",
+      "py_interpreter_path": "/usr/local/bin/python",
+      "prefix": "",
+      "suffix": "\n[The command completed with exit code 0.]"
+    },
+    "full_output_save_dir": "/workspace/conversations/57d25156367b4802852276e28a8ea668/observations",
+    "kind": "TerminalObservation"
+  },
+  "action_id": "b4dab912-e78d-4b43-9e00-072ce04ddff4",
+  "kind": "ObservationEvent"
+}

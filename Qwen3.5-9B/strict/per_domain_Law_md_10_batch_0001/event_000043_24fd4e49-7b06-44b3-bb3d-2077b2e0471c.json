@@ -1,0 +1,9 @@
+{
+  "id": "24fd4e49-7b06-44b3-bb3d-2077b2e0471c",
+  "timestamp": "2026-06-18T10:06:35.308783",
+  "source": "agent",
+  "tool_name": "file_editor",
+  "tool_call_id": "chatcmpl-tool-b82571b5540c4338",
+  "error": "Error validating tool 'file_editor': 3 validation errors for FileEditorAction\npath\n  Field required [type=missing, input_value={'command': 'str_replace'...roject/llm_pipeline.py'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.12/v/missing\nnew_path\n  Extra inputs are not permitted [type=extra_forbidden, input_value='/workspace/llm_pipeline.py', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.12/v/extra_forbidden\nold_path\n  Extra inputs are not permitted [type=extra_forbidden, input_value='/workspace/project/llm_pipeline.py', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.12/v/extra_forbidden. Parameters provided: ['command', 'new_path', 'old_path']",
+  "kind": "AgentErrorEvent"
+}

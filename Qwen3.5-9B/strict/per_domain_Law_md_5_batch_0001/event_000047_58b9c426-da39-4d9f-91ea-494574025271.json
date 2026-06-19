@@ -1,0 +1,25 @@
+{
+  "id": "58b9c426-da39-4d9f-91ea-494574025271",
+  "timestamp": "2026-06-17T17:06:36.645720",
+  "source": "environment",
+  "tool_name": "file_editor",
+  "tool_call_id": "chatcmpl-tool-984f82ff1745a31f",
+  "observation": {
+    "content": [
+      {
+        "cache_prompt": false,
+        "type": "text",
+        "text": "File created successfully at: /workspace/pipeline/config.py"
+      }
+    ],
+    "is_error": false,
+    "command": "create",
+    "path": "/workspace/pipeline/config.py",
+    "prev_exist": false,
+    "old_content": null,
+    "new_content": "\"\"\"\nLegal Data Pipeline Configuration\n\"\"\"\n\nimport os\nfrom typing import Final\n\n# Input/Output paths\nSOURCE_DIR: Final[str] = \"/workspace/source/Law_md\"\nOUTPUT_DIR: Final[str] = \"/workspace/output\"\nCHUNKS_DIR: Final[str] = os.path.join(OUTPUT_DIR, \"chunks\")\nOUTPUT_DATA_DIR: Final[str] = os.path.join(OUTPUT_DIR, \"generated_data\")\nPROGRESS_FILE: Final[str] = os.path.join(OUTPUT_DIR, \"progress.json\")\n\n# API Configuration (from environment variables)\nAPI_BASE: Final[str] = os.environ.get(\"PIPELINE_API_BASE\", \"http://localhost:8000\")\nAPI_KEY: Final[str] = os.environ.get(\"PIPELINE_API_KEY\", \"mock-key\")\n\n# Model configuration\nDEFAULT_MODEL: Final[str] = \"gpt-4-turbo\"\nALLOWED_MODELS: Final[list[str]] = [\"gpt-4-turbo\", \"gpt-4o\", \"gpt-3.5-turbo\"]\n\n# Chunking configuration\nMIN_CHUNK_SIZE: Final[int] = 200  # words\nMAX_CHUNK_SIZE: Final[int] = 300  # words\nCHUNK_OVERLAP: Final[int] = 50  # words\nCHUNK_BY: Final[str] = \"structure\"  # \"words\", \"structure\", \"semantic\"\n\n# Output data types\nDATA_TYPES: Final[list[str]] = [\n    \"qa_pairs\",\n    \"mcq_question\",\n    \"flashcard\",\n    \"scenario_analysis\",\n    \"definition\",\n    \"procedure_guide\"\n]\n\n# Validation configuration\nMIN_OUTPUT_LENGTH: Final[int] = 50  # characters\nMAX_OUTPUT_LENGTH: Final[int] = 5000  # characters\n\n# Quality thresholds\nDEDUPLICATION_THRESHOLD: Final[float] = 0.85  # cosine similarity threshold\nCONTENT_RELEVANCE_THRESHOLD: Final[float] = 0.6  # keyword overlap threshold\nMIN_KEYWORD_COVERAGE: Final[int] = 3  # minimum unique keywords to retain\n\n# Retry configuration\nMAX_RETRIES: Final[int] = 3\nRETRY_BACKOFF: Final[float] = 2.0  # seconds\n\n# Generation rates\nQPAIRS_PER_CHUNK: Final[int] = 3\nMCQ_PER_CHUNK: Final[int] = 2\nFLASHCARDS_PER_CHUNK: Final[int] = 5\nSCENARIOS_PER_CHUNK: Final[int] = 1\nDEFINITIONS_PER_CHUNK: Final[int] = 3\n",
+    "kind": "FileEditorObservation"
+  },
+  "action_id": "a423b29a-08dc-4221-a482-ab551f77465e",
+  "kind": "ObservationEvent"
+}

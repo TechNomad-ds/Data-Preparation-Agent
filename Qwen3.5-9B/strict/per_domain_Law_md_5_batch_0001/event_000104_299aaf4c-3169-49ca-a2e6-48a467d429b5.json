@@ -1,0 +1,25 @@
+{
+  "id": "299aaf4c-3169-49ca-a2e6-48a467d429b5",
+  "timestamp": "2026-06-17T17:12:00.029467",
+  "source": "environment",
+  "tool_name": "file_editor",
+  "tool_call_id": "chatcmpl-tool-8cff06224e1c0783",
+  "observation": {
+    "content": [
+      {
+        "cache_prompt": false,
+        "type": "text",
+        "text": "File created successfully at: /workspace/pipeline/run_pipeline.sh"
+      }
+    ],
+    "is_error": false,
+    "command": "create",
+    "path": "/workspace/pipeline/run_pipeline.sh",
+    "prev_exist": false,
+    "old_content": null,
+    "new_content": "#!/bin/bash\n# Legal Data Pipeline Runner\n# Generates training data from legal source documents\n\nset -e\n\nSCRIPT_DIR=\"$(cd \"$(dirname \"${BASH_SOURCE[0]}\")\" && pwd)\"\ncd \"$SCRIPT_DIR\"\n\necho \"==============================================\"\necho \"Legal Training Data Pipeline Runner\"\necho \"==============================================\"\necho \"\"\n\n# Check for required environment variables\necho \"Checking environment variables...\"\nif [ -z \"$PIPELINE_API_BASE\" ]; then\n    echo \"PIPELINE_API_BASE not set. Setting to mock implementation.\"\n    export PIPELINE_API_BASE=\"mock://local\"\nfi\n\nif [ -z \"$PIPELINE_API_KEY\" ]; then\n    echo \"PIPELINE_API_KEY not set. Setting to mock implementation.\"\n    export PIPELINE_API_KEY=\"mock-key\"\nfi\n\necho \"\"\necho \"Environment:\"\necho \"  - PIPELINE_API_BASE: $PIPELINE_API_BASE\"\necho \"  - PIPELINE_API_KEY: $PIPELINE_API_KEY (masked)\"\necho \"\"\n\n# Default parameters\nCHUNK_COUNT=\"${CHUNK_COUNT:-0}\"  # 0 means all chunks\nTYPES=\"${TYPES:-qa_pairs,mcq,flashcard}\"\nOUTPUT_DIR=\"${PIPELINE_OUTPUT_DIR:-${PIPELINE_API_BASE}/output}\"\n\necho \"Parameters:\"\necho \"  - Output directory: $OUTPUT_DIR\"\necho \"  - Data types to generate: $TYPES\"\necho \"  - Chunk count: $CHUNK_COUNT (0=all)\"\necho \"\"\n\n# Run the pipeline\npython3 run_pipeline.py \\\n    --types \"$TYPES\" \\\n    --output-dir \"$OUTPUT_DIR\" \\\n    --chunk-count \"$CHUNK_COUNT\"\n\necho \"\"\necho \"Pipeline completed successfully!\"\necho \"Results saved to: $OUTPUT_DIR\"\n",
+    "kind": "FileEditorObservation"
+  },
+  "action_id": "188d5f16-d221-410b-82bb-b03441f1b804",
+  "kind": "ObservationEvent"
+}

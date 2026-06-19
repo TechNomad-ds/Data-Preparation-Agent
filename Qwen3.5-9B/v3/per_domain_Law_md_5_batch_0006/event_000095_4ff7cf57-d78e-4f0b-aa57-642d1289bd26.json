@@ -1,0 +1,34 @@
+{
+  "id": "4ff7cf57-d78e-4f0b-aa57-642d1289bd26",
+  "timestamp": "2026-06-18T02:50:05.075722",
+  "source": "environment",
+  "tool_name": "terminal",
+  "tool_call_id": "chatcmpl-tool-8ed4d1a2ee83c797",
+  "observation": {
+    "content": [
+      {
+        "cache_prompt": false,
+        "type": "text",
+        "text": "cd /workspace && python3 -c \"\nfrom generate_training_data import MarkdownChunker, read_document\nfrom pathlib import Path\ndoc = read_document(Path('/workspace/source/Law_md/Commercial_Law_and_Company_Law.md'))\nchunker = MarkdownChunker(min_chunk_size=500)\nchunks = chunker.split_document(doc)\nprint(f'Chunk count: {len(chunks)}')\nprint()\nfor i, chunk in enumerate(chunks[:10]):\n    heading = chunk['heading'] if chunk['heading'] and chunk['heading'] != 'None' else 'No heading'\n    print(f'{i}: heading=\\\"{heading[:60]}...\\\" (full: {len(chunk['text'])} chars)')\n    print(f'   First line: {chunk[\\\"text\\\"][0:100]}...')\n    print()\nprint(f'... and {len(chunks) - 10} more chunks')\n\"\nChunk count: 843\n\n0: heading=\"No heading...\" (full: 34 chars)\n   First line: B.Com.\n\nSecond Year\n\nPaper No. IX\n...\n\n1: heading=\"CONTENTS...\" (full: 2828 chars)\n   First line: # CONTENTS\n\n<table><tr><td rowspan=1 colspan=1>Lesson</td><td rowspan=1 colspan=1></td><td rowspan=1...\n\n2: heading=\"PAPER IX COMMERCIAL LAW AND COMPANY LAW...\" (full: 123 chars)\n   First line: # PAPER IX COMMERCIAL LAW AND COMPANY LAW\n\nObjective : To enlighten the Students Knowledge on Commer...\n\n3: heading=\"UNIT - I...\" (full: 293 chars)\n   First line: # UNIT - I\n\nLaw \u2013 Meaning \u2013 Law of Contract \u2013 Definition \u2013 Classification of Contracts \u2013 Essential E...\n\n4: heading=\"UNIT - II...\" (full: 259 chars)\n   First line: # UNIT - II\n\nBailment and Pledge \u2013 Essentials of Bailment \u2013 Rights and Duties of Bailor and Bailee-P...\n\n5: heading=\"UNIT - III...\" (full: 325 chars)\n   First line: # UNIT - III\n\nCompany \u2013 Definition-Characteristics \u2013 Kinds \u2013 Privileges of Private Company \u2013 Formati...\n\n6: heading=\"UNIT - IV...\" (full: 274 chars)\n   First line: # UNIT - IV\n\nProspectus \u2013 Definition \u2013 Contents \u2013 Deemed Prospectus \u2013 Misstatement in Prospectus - S...\n\n7: heading=\"UNIT - V...\" (full: 115 chars)\n   First line: # UNIT - V\n\nMeeting \u2013 Requisites of Valid Meeting \u2013 Types of Meeting \u2013 Winding up \u2013 Meaning \u2013 Modes ...\n\n8: heading=\"Books for Reference...\" (full: 436 chars)\n   First line: # Books for Reference\n\n1. N.D.Kapoor, \u201cBusiness Law\u201d, Sultan Chand & Sons, New Delhi 2005.\n2. R.S...\n\n9: heading=\"CONTENTS...\" (full: 660 chars)\n   First line: # CONTENTS\n\n1.0 Aims and Objectives\n\n1.1 Introduction\n\n1.1.1 Definition of law\n1.1.2 Object of la...\n\n... and 833 more chunks"
+      }
+    ],
+    "is_error": false,
+    "command": "cd /workspace && python3 -c \"\nfrom generate_training_data import MarkdownChunker, read_document\nfrom pathlib import Path\n\ndoc = read_document(Path('/workspace/source/Law_md/Commercial_Law_and_Company_Law.md'))\nchunker = MarkdownChunker(min_chunk_size=500)\nchunks = chunker.split_document(doc)\nprint(f'Chunk count: {len(chunks)}')\nprint()\n\nfor i, chunk in enumerate(chunks[:10]):\n    heading = chunk['heading'] if chunk['heading'] and chunk['heading'] != 'None' else 'No heading'\n    print(f'{i}: heading=\\\"{heading[:60]}...\\\" (full: {len(chunk['text'])} chars)')\n    print(f'   First line: {chunk[\\\"text\\\"][0:100]}...')\n    print()\n\nprint(f'... and {len(chunks) - 10} more chunks')\n\"",
+    "exit_code": 0,
+    "timeout": false,
+    "metadata": {
+      "exit_code": 0,
+      "pid": -1,
+      "username": "openhands",
+      "hostname": "35737e7e2db8",
+      "working_dir": "/workspace",
+      "py_interpreter_path": "/usr/local/bin/python",
+      "prefix": "",
+      "suffix": "\n[The command completed with exit code 0.]"
+    },
+    "full_output_save_dir": "/workspace/conversations/e88e3278ea9e49edb729be370e33c10a/observations",
+    "kind": "TerminalObservation"
+  },
+  "action_id": "fc760e96-3b9b-46ce-a66c-11c725e201a2",
+  "kind": "ObservationEvent"
+}

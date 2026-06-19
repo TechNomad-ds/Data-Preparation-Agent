@@ -1,0 +1,34 @@
+{
+  "id": "a2815312-a3c4-4566-979c-78784a1adae0",
+  "timestamp": "2026-06-17T17:21:04.763130",
+  "source": "environment",
+  "tool_name": "terminal",
+  "tool_call_id": "chatcmpl-tool-91e46561abc242f9",
+  "observation": {
+    "content": [
+      {
+        "cache_prompt": false,
+        "type": "text",
+        "text": "cd /workspace/pipeline && python3 -c \"\nimport json\nwith open('/workspace/output/generated_data/final_training_data.json') as f:\n    data = json.load(f)\n\n# Show a sample of each type\ntypes = set(s['type'] for s in data)\nprint('Sample samples by type:')\nprint('='*50)\nfor t in ['qa_pair', 'mcq', 'flashcard', 'scenario_analysis', 'definition', 'procedure_guide']:\n    samples = [s for s in data if s['type'] == t]\n    if samples:\n        print(f'\\n{t.upper()}:')\n        sample = samples[0]\n        print(f'  Content preview: {sample[\\\"content\\\"][:80]}...')\n        print(f'  Source: {sample[\\\"source_file\\\"]} (chunk {sample[\\\"chunk_index\\\"]})')\n        print(f'  Domain: {sample[\\\"domain\\\"]}')\n\"\nSample samples by type:\n==================================================\n\nQA_PAIR:\n  Content preview: Regarding the principles of the applicable law, civil?: The governing legal fram...\n  Source: Civil_Law_Handbook_for_Self_Represented_Litigants.md (chunk 0)\n  Domain: civil\n\nMCQ:\n  Content preview: Question: What legal principle governs civil situations?...\n  Source: Civil_Law_Handbook_for_Self_Represented_Litigants.md (chunk 0)\n  Domain: civil\n\nFLASHCARD:\n  Content preview: Q: What does civil law establish regarding consumer protection?...\n  Source: Civil_Law_Handbook_for_Self_Represented_Litigants.md (chunk 0)\n  Domain: civil\n\nSCENARIO_ANALYSIS:\n  Content preview: A civil scenario involves compliance with applicable legal requirements....\n  Source: Civil_Law_Handbook_for_Self_Represented_Litigants.md (chunk 0)\n  Domain: civil\n\nDEFINITION:\n  Content preview: civil Framework: The civil system establishes comprehensive requirements for par...\n  Source: Civil_Law_Handbook_for_Self_Represented_Litigants.md (chunk 0)\n  Domain: civil\n\nPROCEDURE_GUIDE:\n  Content preview: Standard Compliance Procedure: ['Identify applicable legal provisions and requir...\n  Source: Civil_Law_Handbook_for_Self_Represented_Litigants.md (chunk 0)\n  Domain: civil"
+      }
+    ],
+    "is_error": false,
+    "command": "cd /workspace/pipeline && python3 -c \"\nimport json\nwith open('/workspace/output/generated_data/final_training_data.json') as f:\n    data = json.load(f)\n    \n# Show a sample of each type\ntypes = set(s['type'] for s in data)\nprint('Sample samples by type:')\nprint('='*50)\n\nfor t in ['qa_pair', 'mcq', 'flashcard', 'scenario_analysis', 'definition', 'procedure_guide']:\n    samples = [s for s in data if s['type'] == t]\n    if samples:\n        print(f'\\n{t.upper()}:')\n        sample = samples[0]\n        print(f'  Content preview: {sample[\\\"content\\\"][:80]}...')\n        print(f'  Source: {sample[\\\"source_file\\\"]} (chunk {sample[\\\"chunk_index\\\"]})')\n        print(f'  Domain: {sample[\\\"domain\\\"]}')\n\"",
+    "exit_code": 0,
+    "timeout": false,
+    "metadata": {
+      "exit_code": 0,
+      "pid": -1,
+      "username": "openhands",
+      "hostname": "c4a305c6891c",
+      "working_dir": "/workspace/pipeline",
+      "py_interpreter_path": "/usr/local/bin/python",
+      "prefix": "",
+      "suffix": "\n[The command completed with exit code 0.]"
+    },
+    "full_output_save_dir": "/workspace/conversations/01c2d51059304e8ba0f081aa9eabfb39/observations",
+    "kind": "TerminalObservation"
+  },
+  "action_id": "ea121bd8-89c0-48d4-b1d0-10072d895e71",
+  "kind": "ObservationEvent"
+}

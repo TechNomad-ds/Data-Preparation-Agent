@@ -1,0 +1,34 @@
+{
+  "id": "1e1b4279-94d8-4030-803f-c7399f36d612",
+  "timestamp": "2026-06-17T18:13:09.906372",
+  "source": "environment",
+  "tool_name": "terminal",
+  "tool_call_id": "chatcmpl-tool-b33925f1ef42ed9f",
+  "observation": {
+    "content": [
+      {
+        "cache_prompt": false,
+        "type": "text",
+        "text": "============================================================\nLEGAL TRAINING DATA PIPELINE - SMOKE TESTS\n============================================================\nTesting MockLLMClient...\n  \u2717 ERROR: name 'prompt' is not defined\nTraceback (most recent call last):\n  File \"/workspace/pipeline/legal_training_data_pipeline/smoke_test.py\", line 357, in main\n    test_func()\n    ~~~~~~~~~^^\n  File \"/workspace/pipeline/legal_training_data_pipeline/smoke_test.py\", line 31, in test_mock_llm_client\n    response = client.chat([\n        {\n    ...<2 lines>...\n        }\n    ])\n  File \"/workspace/pipeline/legal_training_data_pipeline/pipeline.py\", line 114, in chat\n    response = self._generate_mock_response(prompt_type, self.call_count)\n  File \"/workspace/pipeline/legal_training_data_pipeline/pipeline.py\", line 192, in _generate_mock_response\n    \"choices\": [{\"index\": i, \"text\": f\"Response option {i}\"} for i in range(4)] if prompt and 'option' in prompt else [\n                                                                                   ^^^^^^\nNameError: name 'prompt' is not defined\n\nTesting LegalChunker...\n  - Created 1 chunks from sample text\n    Chunk 1: 358 chars, lines 4-10\n  \u2713 LegalChunker tests passed\n\nTesting QualityValidator...\nConfig file not found: /workspace/pipeline/legal_training_data_pipeline/config/pipeline_config.json\nUsing default configuration.\n  \u2717 ERROR: 'validation'\nTraceback (most recent call last):\n  File \"/workspace/pipeline/legal_training_data_pipeline/smoke_test.py\", line 357, in main\n    test_func()\n    ~~~~~~~~~^^\n  File \"/workspace/pipeline/legal_training_data_pipeline/smoke_test.py\", line 101, in test_quality_validator\n    validator = QualityValidator(config['validation'])\n                                 ~~~~~~^^^^^^^^^^^^^^\nKeyError: 'validation'\n\nTesting SampleDeduplicator...\n  \u2717 ERROR: name 'GeneratedSample' is not defined\nTraceback (most recent call last):\n  File \"/workspace/pipeline/legal_training_data_pipeline/smoke_test.py\", line 357, in main\n    test_func()\n    ~~~~~~~~~^^\n  File \"/workspace/pipeline/legal_training_data_pipeline/smoke_test.py\", line 175, in test_sample_deduplicator\n    GeneratedSample(\n    ^^^^^^^^^^^^^^^\nNameError: name 'GeneratedSample' is not defined\n\nTesting DataGenerator...\n  \u2717 ERROR: name 'SourceChunk' is not defined\nTraceback (most recent call last):\n  File \"/workspace/pipeline/legal_training_data_pipeline/smoke_test.py\", line 357, in main\n    test_func()\n    ~~~~~~~~~^^\n  File \"/workspace/pipeline/legal_training_data_pipeline/smoke_test.py\", line 232, in test_data_generator\n    chunk = SourceChunk(\n            ^^^^^^^^^^^\nNameError: name 'SourceChunk' is not defined\n\nTesting End-to-End Pipeline...\n  \u2717 ERROR: max_workers must be greater than 0\nTraceback (most recent call last):\n  File \"/workspace/pipeline/legal_training_data_pipeline/smoke_test.py\", line 357, in main\n    test_func()\n    ~~~~~~~~~^^\n  File \"/workspace/pipeline/legal_training_data_pipeline/smoke_test.py\", line 306, in test_end_to_end\n    progress = pipeline.run(str(output_dir), str(output_dir))\n  File \"/workspace/pipeline/legal_training_data_pipeline/pipeline.py\", line 914, in run\n    with ThreadPoolExecutor(max_workers=min(4, len(chunks_to_process))) as executor:\n         ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.13/concurrent/futures/thread.py\", line 148, in __init__\n    raise ValueError(\"max_workers must be greater than 0\")\nValueError: max_workers must be greater than 0\n\n============================================================\nSMOKE TESTS COMPLETE: 1/6 passed\n============================================================\n\n[\u2588\u2588\u2588\u2588\u2588\u2591\u2591\u2591\u2591\u2591\u2591\u2591\u2591\u2591\u2591\u2591\u2591\u2591\u2591\u2591\u2591\u2591\u2591\u2591\u2591\u2591\u2591\u2591\u2591\u2591] 17% passed\n\n\u2717 5 test(s) failed. Please review the failures above."
+      }
+    ],
+    "is_error": false,
+    "command": "cd /workspace/pipeline/legal_training_data_pipeline && python3 smoke_test.py 2>&1",
+    "exit_code": 1,
+    "timeout": false,
+    "metadata": {
+      "exit_code": 1,
+      "pid": -1,
+      "username": "openhands",
+      "hostname": "6201b545eb2c",
+      "working_dir": "/workspace/pipeline/legal_training_data_pipeline",
+      "py_interpreter_path": "/usr/local/bin/python",
+      "prefix": "",
+      "suffix": "\n[The command completed with exit code 1.]"
+    },
+    "full_output_save_dir": "/workspace/conversations/ddc1d33723224f3ab00b7b1e4f93e9ba/observations",
+    "kind": "TerminalObservation"
+  },
+  "action_id": "6f920074-ec59-4d48-829a-84b785a20f07",
+  "kind": "ObservationEvent"
+}

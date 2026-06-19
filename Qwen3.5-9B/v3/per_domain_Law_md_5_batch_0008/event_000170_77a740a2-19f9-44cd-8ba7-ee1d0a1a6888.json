@@ -1,0 +1,34 @@
+{
+  "id": "77a740a2-19f9-44cd-8ba7-ee1d0a1a6888",
+  "timestamp": "2026-06-18T05:12:06.352632",
+  "source": "environment",
+  "tool_name": "terminal",
+  "tool_call_id": "chatcmpl-tool-9325538d2948f2ef",
+  "observation": {
+    "content": [
+      {
+        "cache_prompt": false,
+        "type": "text",
+        "text": "cat << 'EOF' > /tmp/test_api.py && python /tmp/test_api.py\nimport urllib.request\nimport urllib.error\nimport json\nimport os\napi_base = os.environ.get(\"PIPELINE_API_BASE\")\napi_key = os.environ.get(\"PIPELINE_API_KEY\")\nprint(f\"Testing {api_base} with API key\")\ndata = json.dumps({\"prompt\": \"test\"}).encode('utf-8')\nreq = urllib.request.Request(\n    f\"{api_base}/generate\",\n    data=data,\n    headers={\"Content-Type\": \"application/json\", \"x-api-key\": api_key},\n    method=\"POST\"\n)\ntry:\n    print(f\"Sending request to {api_base}/generate\")\n    with urllib.request.urlopen(req, timeout=10) as response:\n        print(f\"Response: {response.read().decode()}\")\nexcept Exception as e:\n    print(f\"Error: {type(e).__name__}: {e}\")\n    if hasattr(e, 'read'):\n        print(f\"Error body: {e.read().decode()}\")\nEOF\nTesting <secret-hidden> with API key\nSending request to <secret-hidden>/generate\nError: HTTPError: HTTP Error 401: Unauthorized\nError body: {\"error\":\"Unauthorized\"}"
+      }
+    ],
+    "is_error": false,
+    "command": "cat << 'EOF' > /tmp/test_api.py && python /tmp/test_api.py\nimport urllib.request\nimport urllib.error\nimport json\nimport os\n\napi_base = os.environ.get(\"PIPELINE_API_BASE\")\napi_key = os.environ.get(\"PIPELINE_API_KEY\")\n\nprint(f\"Testing {api_base} with API key\")\n\ndata = json.dumps({\"prompt\": \"test\"}).encode('utf-8')\nreq = urllib.request.Request(\n    f\"{api_base}/generate\",\n    data=data,\n    headers={\"Content-Type\": \"application/json\", \"x-api-key\": api_key},\n    method=\"POST\"\n)\n\ntry:\n    print(f\"Sending request to {api_base}/generate\")\n    with urllib.request.urlopen(req, timeout=10) as response:\n        print(f\"Response: {response.read().decode()}\")\nexcept Exception as e:\n    print(f\"Error: {type(e).__name__}: {e}\")\n    if hasattr(e, 'read'):\n        print(f\"Error body: {e.read().decode()}\")\nEOF",
+    "exit_code": 0,
+    "timeout": false,
+    "metadata": {
+      "exit_code": 0,
+      "pid": -1,
+      "username": "openhands",
+      "hostname": "b732c288104f",
+      "working_dir": "/workspace",
+      "py_interpreter_path": "/usr/local/bin/python",
+      "prefix": "",
+      "suffix": "\n[The command completed with exit code 0.]"
+    },
+    "full_output_save_dir": "/workspace/conversations/cecabd4f4c484d60b4ad97219eee59b2/observations",
+    "kind": "TerminalObservation"
+  },
+  "action_id": "87fcb9c2-82bf-4ad3-92ba-9e9ecdb13be3",
+  "kind": "ObservationEvent"
+}

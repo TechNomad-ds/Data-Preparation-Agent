@@ -1,0 +1,34 @@
+{
+  "id": "4755f03d-7f58-45cd-a851-69500154cec6",
+  "timestamp": "2026-06-17T17:36:24.315158",
+  "source": "environment",
+  "tool_name": "terminal",
+  "tool_call_id": "chatcmpl-tool-a3d6d50d61ead490",
+  "observation": {
+    "content": [
+      {
+        "cache_prompt": false,
+        "type": "text",
+        "text": "python3 << 'EOF'\nimport re\n# Read the current file\nwith open('/workspace/project/law_data_<secret-hidden>.py', 'r') as f:\n    content = f.read()\n# Define the function\nfunc = '''\ndef generate_question_answer(chunk, chunk_id):\n    qa_pairs = []\n    system_prompt = r\"\"\"You are an expert legal assistant generating high-quality QA pairs from legal documents.\n    Focus on: accurate questions, multiple difficulty levels, substantive legal concepts, self-contained questions,\n    comprehensive answers with legal context, detailed explanations.\n    Output format: JSON with question, answer, explanation, subject, difficulty, question_type.\n    Generate 2-5 high-quality QA pairs.\"\"\"\n    full_prompt = 'Here is a section from a legal document. Generate high-quality question-answer pairs:\\n\\n' + chunk\n    api_key = os.environ.get(\"PIPELINE_API_KEY\", \"\")\n    if not api_key:\n        logger.warning(\"API_KEY not set, cannot generate QA pairs\")\n        return []\n    payload = {\"model\": \"qwen2.5-72b-instruct\", \"messages\": [{\"role\": \"system\", \"content\": system_prompt}, {\"role\": \"user\", \"content\": full_prompt}], \"temperature\": 0.7, \"max_tokens\": 2000, \"stream\": False}\n    response = fetch_from_api(None, api_key, payload)  # api_base will use the one from getenv\n    if response is None or 'choices' not in response or len(response['choices']) == 0:\n        return []\n    content = response['choices'][0]['message']['content']\n    try:\n        qa_pairs = json.loads(content)\n        return qa_pairs\n    except json.JSONDecodeError:\n        import re as r\n        match = r.search(r'```json\\s*(.*?)\\s```', content, r.DOTALL)\n        if match:\n            try:\n                qa_pairs = json.loads(match.group(1))\n                return qa_pairs\n            except:\n                pass\n        lines = content.strip().split('\\n')\n        qa_pairs = []\n        for line in lines:\n            line = line.strip()\n            if line.startswith('{') and line.endswith('}'):\n                try:\n                    qa_pairs.append(json.loads(line))\n                except:\n                    continue\n        return qa_pairs\n    except Exception as e:\n        logger.warning(f\"Failed to process API response: {e}\")\n        return []\n'''\n# Insert before generate_section_qa\nold_line = \"def generate_section_qa(text: str, filename: str, section_id: int = 0) -> List[QAPair]:\"\nif old_line in content:\n    content = content.replace(old_line, func + old_line)\n    print(\"Function inserted successfully\")\nelse:\n    print(\"Could not find insertion point\")\nEOF\n<stdin>:31: SyntaxWarning: invalid escape sequence '\\s'\nFunction inserted successfully"
+      }
+    ],
+    "is_error": false,
+    "command": "python3 << 'EOF'\nimport re\n\n# Read the current file\nwith open('/workspace/project/law_data_pipeline.py', 'r') as f:\n    content = f.read()\n\n# Define the function\nfunc = '''\ndef generate_question_answer(chunk, chunk_id):\n    qa_pairs = []\n    system_prompt = r\"\"\"You are an expert legal assistant generating high-quality QA pairs from legal documents.\n    Focus on: accurate questions, multiple difficulty levels, substantive legal concepts, self-contained questions,\n    comprehensive answers with legal context, detailed explanations.\n    Output format: JSON with question, answer, explanation, subject, difficulty, question_type.\n    Generate 2-5 high-quality QA pairs.\"\"\"\n    full_prompt = 'Here is a section from a legal document. Generate high-quality question-answer pairs:\\n\\n' + chunk\n    api_key = os.environ.get(\"PIPELINE_API_KEY\", \"\")\n    if not api_key:\n        logger.warning(\"API_KEY not set, cannot generate QA pairs\")\n        return []\n    payload = {\"model\": \"qwen2.5-72b-instruct\", \"messages\": [{\"role\": \"system\", \"content\": system_prompt}, {\"role\": \"user\", \"content\": full_prompt}], \"temperature\": 0.7, \"max_tokens\": 2000, \"stream\": False}\n    response = fetch_from_api(None, api_key, payload)  # api_base will use the one from getenv\n    if response is None or 'choices' not in response or len(response['choices']) == 0:\n        return []\n    content = response['choices'][0]['message']['content']\n    try:\n        qa_pairs = json.loads(content)\n        return qa_pairs\n    except json.JSONDecodeError:\n        import re as r\n        match = r.search(r'```json\\s*(.*?)\\s```', content, r.DOTALL)\n        if match:\n            try:\n                qa_pairs = json.loads(match.group(1))\n                return qa_pairs\n            except:\n                pass\n        lines = content.strip().split('\\n')\n        qa_pairs = []\n        for line in lines:\n            line = line.strip()\n            if line.startswith('{') and line.endswith('}'):\n                try:\n                    qa_pairs.append(json.loads(line))\n                except:\n                    continue\n        return qa_pairs\n    except Exception as e:\n        logger.warning(f\"Failed to process API response: {e}\")\n        return []\n\n'''\n\n# Insert before generate_section_qa\nold_line = \"def generate_section_qa(text: str, filename: str, section_id: int = 0) -> List[QAPair]:\"\nif old_line in content:\n    content = content.replace(old_line, func + old_line)\n    print(\"Function inserted successfully\")\nelse:\n    print(\"Could not find insertion point\")\nEOF",
+    "exit_code": 0,
+    "timeout": false,
+    "metadata": {
+      "exit_code": 0,
+      "pid": -1,
+      "username": "openhands",
+      "hostname": "c09ed2db7601",
+      "working_dir": "/workspace/project",
+      "py_interpreter_path": "/usr/local/bin/python",
+      "prefix": "",
+      "suffix": "\n[The command completed with exit code 0.]"
+    },
+    "full_output_save_dir": "/workspace/conversations/096eb799311b47e0b8ca12d1296830e1/observations",
+    "kind": "TerminalObservation"
+  },
+  "action_id": "2ff2c327-7fa8-482a-9a4c-5ad1e97348cc",
+  "kind": "ObservationEvent"
+}

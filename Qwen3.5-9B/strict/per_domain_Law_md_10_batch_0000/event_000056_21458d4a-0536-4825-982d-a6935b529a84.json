@@ -1,0 +1,25 @@
+{
+  "id": "21458d4a-0536-4825-982d-a6935b529a84",
+  "timestamp": "2026-06-18T08:58:00.408517",
+  "source": "environment",
+  "tool_name": "file_editor",
+  "tool_call_id": "chatcmpl-tool-b993d77b9251eb32",
+  "observation": {
+    "content": [
+      {
+        "cache_prompt": false,
+        "type": "text",
+        "text": "Here's the result of running `cat -n` on /workspace/pipeline/src/data_pipeline.py:\n   600\t        self.checkpoint_dir = Path(checkpoint_dir)\n   601\t        self.checkpoint_dir.mkdir(parents=True, exist_ok=True)\n   602\t        \n   603\t        self.batch_size = batch_size\n   604\t        self.model_name = model_name or os.environ.get(\"PIPELINE_MODEL_NAME\")\n   605\t        \n   606\t        # Environment configuration\n   607\t        self.api_key = api_key\n   608\t        self.base_url = base_url\n   609\t        \n   610\t        # Initialize components\n   611\t        self.chunker = MarkdownChunker()\n   612\t        self.llm_client = LLMClient(\n   613\t            api_key=api_key,\n   614\t            base_url=base_url,\n   615\t            use_mock=use_mock\n   616\t        )\n   617\t        self.validator = QAValidator()\n   618\t        self.dedup = Deduplicator()\n   619\t        self.checkpoint_manager = CheckpointManager()\n   620\t        \n   621\t        # Processing state\n   622\t        self.processed_chunks: Dict[str, Dict] = {}\n   623\t        self.completed_chunks: Set[str] = set()\n   624\t        self.failed_chunks: Set[str] = set()\n   625\t        self.total_chunks = 0\n   626\t        self.total_samples = 0\n   627\t        self.valid_samples = 0\n   628\t        \n   629\t        # Sample statistics\n   630\t        samples_per_file: Dict[str, int] = {}\n   631\t        \n   632\t        # Track processed sample IDs for dedup\n   633\t        self.processed_sample_ids: Set[str] = set()\n   634\t        \n   635\t        logger.info(\"Pipeline initialized successfully\")\n   636\t    \n   637\t    def load_checkpoints(self):\n   638\t        \"\"\"Load existing checkpoints if available.\"\"\"\n   639\t        progress = self.checkpoint_manager.load_progress()\n   640\t        \n   641\t        if progress and progress.get(\"processed_chunks\"):\n   642\t            self.processed_chunks = progress[\"processed_chunks\"]\n   643\t            self.completed_chunks = set(progress[\"completed_chunks\"])\n   644\t            self.failed_chunks = set(progress[\"failed_chunks\"])\n   645\t            self.total_chunks = len(progress[\"processed_chunks\"])\n   646\t            \n   647\t            if \"statistics\" in progress:\n   648\t                stats = progress[\"statistics\"]\n   649\t                self.total_samples = stats.get(\"total_samples\", 0)\n   650\t                self.valid_samples = stats.get(\"valid_samples\", 0)\n   651\t        \n   652\t        logger.info(f\"Loaded checkpoints: {len(self.processed_chunks)} chunks\")\n"
+      }
+    ],
+    "is_error": false,
+    "command": "view",
+    "path": "/workspace/pipeline/src/data_pipeline.py",
+    "prev_exist": true,
+    "old_content": null,
+    "new_content": null,
+    "kind": "FileEditorObservation"
+  },
+  "action_id": "abb81e7d-2367-48be-841d-8f62dbaf75dc",
+  "kind": "ObservationEvent"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "30b54bf0-820e-4eb2-80cb-d5d6e9392e8f",
+  "timestamp": "2026-06-17T17:48:06.257342",
+  "source": "agent",
+  "thought": [
+    {
+      "cache_prompt": false,
+      "type": "text",
+      "text": "\"Not Found\" might mean the endpoint address is wrong. Let me try without the v1 or with different path formats.\n</think>\n\n"
+    }
+  ],
+  "reasoning_content": null,
+  "thinking_blocks": [],
+  "responses_reasoning_item": null,
+  "action": {
+    "command": "curl -s -H \"Authorization: Bearer $(echo $PIPELINE_API_KEY)\" -H \"Content-Type: application/json\" -d '{\"model\":\"llama-3.3-70b\",\"messages\":[{\"role\":\"user\",\"content\":\"Hello\"}]}' \"$PIPELINE_API_BASE\" 2>&1",
+    "is_input": false,
+    "timeout": 30.0,
+    "reset": false,
+    "kind": "TerminalAction"
+  },
+  "tool_name": "terminal",
+  "tool_call_id": "chatcmpl-tool-b8cb54e5366c4704",
+  "tool_call": {
+    "id": "chatcmpl-tool-b8cb54e5366c4704",
+    "responses_item_id": null,
+    "name": "terminal",
+    "arguments": "{\"command\": \"curl -s -H \\\"Authorization: Bearer $(echo $PIPELINE_API_KEY)\\\" -H \\\"Content-Type: application/json\\\" -d '{\\\"model\\\":\\\"llama-3.3-70b\\\",\\\"messages\\\":[{\\\"role\\\":\\\"user\\\",\\\"content\\\":\\\"Hello\\\"}]}' \\\"$PIPELINE_API_BASE\\\" 2>&1\", \"summary\": \"Test API with base URL\", \"timeout\": 30}",
+    "origin": "completion"
+  },
+  "llm_response_id": "chatcmpl-8a419917253a9224",
+  "security_risk": "UNKNOWN",
+  "critic_result": null,
+  "summary": "Test API with base URL",
+  "kind": "ActionEvent"
+}

@@ -1,0 +1,34 @@
+{
+  "id": "ce587867-5d1b-467e-8b5f-d88a093a51fa",
+  "timestamp": "2026-06-18T05:11:28.396228",
+  "source": "environment",
+  "tool_name": "terminal",
+  "tool_call_id": "chatcmpl-tool-9d7722f1b177d43b",
+  "observation": {
+    "content": [
+      {
+        "cache_prompt": false,
+        "type": "text",
+        "text": "Note: Unnecessary use of -X or --request, POST is already inferred.\n  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current\n                                 Dload  Upload   Total   Spent    Left  Speed\n  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0*   Trying 127.0.0.1:51015...\n* connect to 127.0.0.1 port 51015 from 127.0.0.1 port 44208 failed: Connection refused\n* Failed to connect to 127.0.0.1 port 51015 after 0 ms: Could not connect to server\n  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0\n* closing connection #0\ncurl: (7) Failed to connect to 127.0.0.1 port 51015 after 0 ms: Could not connect to server"
+      }
+    ],
+    "is_error": false,
+    "command": "curl -v -X POST http://127.0.0.1:51015/generate -H \"Content-Type: application/json\" -d '{\"prompt\": \"test\"}' 2>&1 | head -50",
+    "exit_code": 0,
+    "timeout": false,
+    "metadata": {
+      "exit_code": 0,
+      "pid": -1,
+      "username": "openhands",
+      "hostname": "b732c288104f",
+      "working_dir": "/workspace",
+      "py_interpreter_path": "/usr/local/bin/python",
+      "prefix": "",
+      "suffix": "\n[The command completed with exit code 0.]"
+    },
+    "full_output_save_dir": "/workspace/conversations/cecabd4f4c484d60b4ad97219eee59b2/observations",
+    "kind": "TerminalObservation"
+  },
+  "action_id": "c940e7a7-038e-4b95-bada-0e59aec20a5e",
+  "kind": "ObservationEvent"
+}

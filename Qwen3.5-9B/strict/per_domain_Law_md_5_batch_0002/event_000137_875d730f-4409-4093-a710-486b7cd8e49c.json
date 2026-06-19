@@ -1,0 +1,34 @@
+{
+  "id": "875d730f-4409-4093-a710-486b7cd8e49c",
+  "timestamp": "2026-06-17T18:13:20.091764",
+  "source": "environment",
+  "tool_name": "terminal",
+  "tool_call_id": "chatcmpl-tool-94a5025a8e756099",
+  "observation": {
+    "content": [
+      {
+        "cache_prompt": false,
+        "type": "text",
+        "text": "\"\"\"Mock chat completion\"\"\"\n        self.call_count += 1\n\n        # Extract and analyze the prompt\n        user_messages = [m for m in messages if m.get('role') == 'user']\n        prompt = user_messages[0]['content'] if user_messages else \"\"\n        prompt_type = self._classify_prompt_type(prompt)\n\n        # Generate diverse mock response based on prompt type\n        response = self._generate_mock_response(prompt_type, self.call_count)\n        self.responses.append({\n            'prompt_type': prompt_type,\n            'call_count': self.call_count,\n            'response': response\n        })"
+      }
+    ],
+    "is_error": false,
+    "command": "sed -n '105,120p' /workspace/pipeline/legal_training_data_pipeline/pipeline.py",
+    "exit_code": 0,
+    "timeout": false,
+    "metadata": {
+      "exit_code": 0,
+      "pid": -1,
+      "username": "openhands",
+      "hostname": "6201b545eb2c",
+      "working_dir": "/workspace/pipeline/legal_training_data_pipeline",
+      "py_interpreter_path": "/usr/local/bin/python",
+      "prefix": "",
+      "suffix": "\n[The command completed with exit code 0.]"
+    },
+    "full_output_save_dir": "/workspace/conversations/ddc1d33723224f3ab00b7b1e4f93e9ba/observations",
+    "kind": "TerminalObservation"
+  },
+  "action_id": "600d458d-e9f2-4a4a-a6c1-50d14b426aaf",
+  "kind": "ObservationEvent"
+}

@@ -1,0 +1,34 @@
+{
+  "id": "b3417c22-c228-46e6-9c4c-fb9e788fb50b",
+  "timestamp": "2026-06-18T04:20:02.290053",
+  "source": "environment",
+  "tool_name": "terminal",
+  "tool_call_id": "chatcmpl-tool-abc8836b2b389ec8",
+  "observation": {
+    "content": [
+      {
+        "cache_prompt": false,
+        "type": "text",
+        "text": "if 'multiple choice' in prompt_lower or 'mcq' in prompt_lower:\n            questions = [\n\n\ndef main():\n    parser = argparse.ArgumentParser(\n        description=\"Generate training data from legal source documents\",\n        formatter_class=argparse.RawDescriptionHelpFormatter,\n        epilog=\"\"\"\nExamples:\n  %(prog)s                           # Use default API settings\n  %(prog)s --source-dir /path/to/sources --output-dir ./output\n  %(prog)s --model gpt-4o --temperature 0.7 --sample-count 100\n  %(prog)s --mock                        # Use mock generator for testing\n        \"\"\"\n    )\n\n    parser.add_argument(\n        '--source-dir', '-s',\n        type=str,\n        default='/workspace/source',\n        help='Directory containing source documents (default: /workspace/source)'\n    )\n\n    parser.add_argument(\n        '--output-dir', '-o',\n        type=str,\n        default='./generated_training_data',\n        help='Directory to save generated training data (default: ./generated_training_data)'\n    )\n\n    parser.add_argument(\n        '--model', '-m',\n        type=str,\n        default=os.environ.get('PIPELINE_API_MODEL', 'gpt-4'),\n        help='Model name for API calls (default: from PIPELINE_API_MODEL env var or gpt-4)'\n    )\n\n    parser.add_argument(\n        '--api-base', '-a',\n        type=str,\n        default=os.environ.get('PIPELINE_API_BASE', 'http://host.docker.internal:3000'),\n        help='Base URL of LLM API (default: from PIPELINE_API_BASE env var)'\n    )\n\n    parser.add_argument(\n        '--api-key', '-k',\n        type=str,\n        default=os.environ.get('PIPELINE_API_KEY', ''),\n        help='API key for authentication (default: from PIPELINE_API_KEY env var)'\n    )\n\n    parser.add_argument(\n        '--temperature', '-t',\n        type=float,\n        default=0.7,\n        help='Sampling temperature for LLM (default: 0.7)'\n    )\n\n    parser.add_argument(\n        '--chunk-size', '-c',\n        type=int,\n        default=3000,\n        help='Maximum characters per content chunk (default: 3000)'\n    )\n\n    parser.add_argument(\n        '--samples-per-chunk',\n        type=int,\n        default=3,\n        help='Number of samples generated per content chunk (default: 3)'\n    )\n\n    parser.add_argument(\n        '--mock',\n        action='store_true',\n        help='Use mock generator for testing without API calls'\n    )\n\n    parser.add_argument(\n        '--dry-run',\n        action='store_true',\n        help='Show sample outputs without generating full dataset'\n    )\n\n    args = parser.parse_args()\n\n    print(\"=\" * 60)\n    print(\"Training Data Generation Pipeline\")\n    print(\"=\" * 60)\n    print(f\"Source directory: {args.source_dir}\")\n    print(f\"Output directory: {args.output_dir}\")\n    print(f\"Model: {args.model}\")\n    print(f\"Temperature: {args.temperature}\")\n    print(f\"Chunk size: {args.chunk_size} chars\")\n    print(f\"Samples per chunk: {args.samples_per_chunk}\")\n    print()\n\n    # Initialize generator\n    if args.mock:\n        print(\"Using MOCK generator (no API calls)\")\n        generator = MockGenerator(args.api_base, args.api_key, args.model)\n        generator._make_api_call = lambda prompt, temp=None: None  # Force no calls"
+      }
+    ],
+    "is_error": false,
+    "command": "sed -n '448,550p' /workspace/train_data_pipeline.py",
+    "exit_code": 0,
+    "timeout": false,
+    "metadata": {
+      "exit_code": 0,
+      "pid": -1,
+      "username": "openhands",
+      "hostname": "c1daf8270de2",
+      "working_dir": "/workspace",
+      "py_interpreter_path": "/usr/local/bin/python",
+      "prefix": "",
+      "suffix": "\n[The command completed with exit code 0.]"
+    },
+    "full_output_save_dir": "/workspace/conversations/0df5b7005af643c1874f9fdfbdf90b5e/observations",
+    "kind": "TerminalObservation"
+  },
+  "action_id": "e2bf75da-45bd-44e7-92a7-eb9d5f6e1382",
+  "kind": "ObservationEvent"
+}

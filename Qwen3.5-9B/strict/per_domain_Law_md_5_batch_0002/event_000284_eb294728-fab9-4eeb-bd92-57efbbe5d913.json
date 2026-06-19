@@ -1,0 +1,25 @@
+{
+  "id": "eb294728-fab9-4eeb-bd92-57efbbe5d913",
+  "timestamp": "2026-06-17T18:29:53.699278",
+  "source": "environment",
+  "tool_name": "file_editor",
+  "tool_call_id": "chatcmpl-tool-adee03cffdedcc42",
+  "observation": {
+    "content": [
+      {
+        "cache_prompt": false,
+        "type": "text",
+        "text": "NOTE: We only show up to 576 since there're only 576 lines in this file.\nHere's the result of running `cat -n` on /workspace/pipeline/legal_training_data_pipeline/pipeline.py:\n   510\t        \n   511\t        print(f\"Pipeline completed successfully!\")\n   512\t        print(f\"  Source files processed: {progress.source_files_processed}\")\n   513\t        print(f\"  Total chunks: {progress.total_chunks}\")\n   514\t        print(f\"  Chunks processed: {progress.chunks_processed}\")\n   515\t        print(f\"  Samples generated: {progress.samples_generated}\")\n   516\t        print(f\"  Samples validated: {progress.samples_validated}\")\n   517\t        print(f\"  Valid samples: {progress.valid_samples}\")\n   518\t        print(f\"  Valid rate: {progress.valid_rate:.2%}\")\n   519\t        \n   520\t        return progress\n   521\t\n   522\t    def _read_file(self, path: Path) -> str:\n   523\t        with open(path, 'r', encoding='utf-8') as f:\n   524\t            return f.read()\n   525\t    \n   526\t    def _create_empty_progress(self) -> PipelineProgress:\n   527\t        return PipelineProgress(\n   528\t            source_files_processed=0,\n   529\t            total_chunks=0,\n   530\t            chunks_processed=0,\n   531\t            samples_generated=0,\n   532\t            samples_validated=0,\n   533\t            valid_samples=0,\n   534\t            valid_rate=0.0,\n   535\t            last_error=None,\n   536\t            started_at=datetime.now().isoformat(),\n   537\t            completed_at=datetime.now().isoformat()\n   538\t        )\n   539\t    \n   540\t    def _load_checkpoint(self) -> bool:\n   541\t        try:\n   542\t            if self.checkpoint_file.exists():\n   543\t                with open(self.checkpoint_file, 'r') as f:\n   544\t                    data = json.load(f)\n   545\t                    self.source_files = data.get('source_files', [])\n   546\t                    self.checkpoint_recovered = True\n   547\t                    return data.get('source_files_processed', 0) > 0\n   548\t        except Exception as e:\n   549\t            print(f\"Checkpoint load error: {e}\")\n   550\t        return False\n   551\t    \n   552\t    def _save_checkpoint(self) -> None:\n   553\t        self.checkpoint_file.parent.mkdir(parents=True, exist_ok=True)\n   554\t        \n   555\t        progress_dict = {\n   556\t            'source_files_processed': len(self.source_files),\n   557\t            'total_chunks': sum(len(self._read_file(f)) > 0 for f in self.source_files) * 2,\n   558\t            'chunks_processed': 0,\n   559\t            'samples_generated': 0,\n   560\t            'samples_validated': 0,\n   561\t            'valid_samples': 0,\n   562\t            'valid_rate': 0.0,\n   563\t            'last_error': None,\n   564\t            'started_at': self.started_at,\n   565\t            'completed_at': self.completed_at\n   566\t        }\n   567\t        \n   568\t        with open(self.checkpoint_file, 'w') as f:\n   569\t            json.dump(progress_dict, f, indent=2)\n   570\t    \n   571\t    def _write_output(self, unique_samples: List[GeneratedSample], output_path: Path):\n   572\t        output_file = output_path / \"generated_samples.jsonl\"\n   573\t        with open(output_file, 'w', encoding='utf-8') as f:\n   574\t            for sample in unique_samples:\n   575\t                sample_dict = {k: v for k, v in sample.__dict__.items()}\n   576\t                f.write(json.dumps(sample_dict) + '\\n')\n"
+      }
+    ],
+    "is_error": false,
+    "command": "view",
+    "path": "/workspace/pipeline/legal_training_data_pipeline/pipeline.py",
+    "prev_exist": true,
+    "old_content": null,
+    "new_content": null,
+    "kind": "FileEditorObservation"
+  },
+  "action_id": "17f22257-a7ad-4727-b7d2-221d0c899419",
+  "kind": "ObservationEvent"
+}

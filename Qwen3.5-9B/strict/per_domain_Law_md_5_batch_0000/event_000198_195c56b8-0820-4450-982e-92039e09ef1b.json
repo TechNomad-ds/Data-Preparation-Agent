@@ -1,0 +1,34 @@
+{
+  "id": "195c56b8-0820-4450-982e-92039e09ef1b",
+  "timestamp": "2026-06-17T13:57:38.856876",
+  "source": "environment",
+  "tool_name": "terminal",
+  "tool_call_id": "chatcmpl-tool-951859814bff612a",
+  "observation": {
+    "content": [
+      {
+        "cache_prompt": false,
+        "type": "text",
+        "text": "checkpoint = self.load_progress()\n\n        sample_id = hashlib.md5(\n            (sample.question + sample.answer).encode()\n        ).hexdigest()\n\n        if passed:\n            checkpoint[\"completed_samples\"] = checkpoint.get(\"completed_samples\", 0) + 1\n        else:\n            checkpoint[\"failed_samples\"] = checkpoint.get(\"failed_samples\", 0) + 1\n\n        self.save_progress(checkpoint)\n\n\nclass Deduplicator:\n    \"\"\"Detects and removes duplicate samples.\"\"\"\n\n    def check_duplicate(self, new_sample: TrainingSample, existing_samples: List[TrainingSample]):\n        \"\"\"Check if new sample is a duplicate of existing samples.\"\"\"\n        for existing in existing_samples:\n            # Simple exact match on question+answer\n            combined_new = (new_sample.question.lower(), new_sample.answer.lower())\n            combined_existing = (existing.question.lower(), existing.answer.lower())\n\n            if combined_new == combined_existing:\n                return True\n\n        return False\n\n    def deduplicate(self, samples: List[TrainingSample], dedup_key: str = None) -> List[TrainingSample]:\n        \"\"\"Remove duplicates from sample list.\"\"\"\n        seen = set()\n        unique_samples = []\n\n        seen_combined = set()\n        for sample in samples:\n            combined = (sample.question.lower(), sample.answer.lower())\n            if combined not in seen_combined:\n                seen_combined.add(combined)\n                unique_samples.append(sample)\n\n        return unique_samples\n\n\nclass SmokingTestRunner:\n    \"\"\"Runs smoke tests to verify pipeline can connect to API.\"\"\"\n\n    def __init__(self, base_url: str, api_key: str):\n        self.base_url = base_url\n        self.api_key = api_key\n\n    def test_connection(self) -> bool:\n        \"\"\"Test API connection (smoke test).\"\"\"\n        try:\n            if HAS_OPENAI:\n                client = OpenAI(\n                    base_url=self.base_url,\n                    api_key=self.api_key\n                )\n                # Test with simple completion\n                response = client.chat.completions.create("
+      }
+    ],
+    "is_error": false,
+    "command": "sed -n '400,460p' /workspace/pipeline/llm_pipeline.py",
+    "exit_code": 0,
+    "timeout": false,
+    "metadata": {
+      "exit_code": 0,
+      "pid": -1,
+      "username": "openhands",
+      "hostname": "8add7672cc09",
+      "working_dir": "/workspace",
+      "py_interpreter_path": "/usr/local/bin/python",
+      "prefix": "",
+      "suffix": "\n[The command completed with exit code 0.]"
+    },
+    "full_output_save_dir": "/workspace/conversations/04136259866e47f0924c71d64437ea7f/observations",
+    "kind": "TerminalObservation"
+  },
+  "action_id": "66e3211b-2695-471c-98a3-fc9a9de68c68",
+  "kind": "ObservationEvent"
+}

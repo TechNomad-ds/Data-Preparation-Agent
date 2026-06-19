@@ -1,0 +1,34 @@
+{
+  "id": "76566d89-e252-4733-a80c-f0cfb3a04243",
+  "timestamp": "2026-06-18T09:00:23.259948",
+  "source": "environment",
+  "tool_name": "terminal",
+  "tool_call_id": "chatcmpl-tool-b048176a9b30b683",
+  "observation": {
+    "content": [
+      {
+        "cache_prompt": false,
+        "type": "text",
+        "text": "34:class GeneratedSample:\n45:    def to_dict(self) -> dict:\n49:class MarkdownChunker:\n52:    def __init__(self, chunk_size: int = 500, chunk_overlap: int = 100):\n72:    def extract_metadata(self, content: str) -> Dict[str, str]:\n88:    def extract_chunks(self, markdown_text: str, separator: str = '</s>\\n') -> List[str]:\n136:    def extract_sections(self, content: str) -> List[Tuple[str, str]]:\n185:class LLMClient:\n188:    def __init__(self, api_key: str, base_url: str, use_mock: bool = False):\n208:    def generate_qa_pair(self, context: str, question_template: str = \"Generate a legal question and answer\") -> Dict:\n231:    def _build_messages(self, context: str) -> List[Dict]:\n316:    def _parse_response(self, response) -> Dict:\n361:    def _generate_defaults(self, content: str) -> Dict:\n378:    def _extract_topic(self, context: str) -> str:\n389:    def _clean_answer(self, context: str) -> str:\n407:    def _estimate_difficulty(self, context: str) -> str:\n419:class QAValidator:\n444:    def __init__(self, min_length: int = 20, max_length: int = 2000):\n448:    def validate(self, sample: GeneratedSample, source_chunk: str) -> Tuple[bool, List[str]]:\n488:    def _check_content_relevance(self, sample: GeneratedSample, source_chunk: str) -> bool:\n503:    def _check_bad_patterns(self, question: str, answer: str) -> bool:\n513:    def _check_meta_commentary(self, question: str, answer: str) -> bool:\n523:    def _check_quality(self, question: str) -> bool:\n535:class Deduplicator:\n538:    def __init__(self, similarity_threshold: float = 0.9, max_dups: int = 2):\n542:    def get_sample_id(self, sample: GeneratedSample) -> str:\n550:    def check_duplicate(self, new_sample: GeneratedSample,\n556:    def find_similar_samples(self, new_sample: GeneratedSample,\n573:    def _simple_similarity(self, sample1: GeneratedSample,\n590:class DataPipeline:\n593:    def __init__(self, source_dir: str, output_dir: str, checkpoint_dir: str,\n637:    def load_checkpoints(self):\n654:    def get_statistics(self) -> Dict:\n694:    def run(self, use_mock: bool = False, max_samples_per_chunk: int = 3) -> Tuple[str, str]:\n754:    def process_file(self, file_path: Path, use_mock: bool = False) -> Dict[str, str]:"
+      }
+    ],
+    "is_error": false,
+    "command": "grep -n \"^class \\|def \" /workspace/pipeline/src/data_pipeline.py | head -35",
+    "exit_code": 0,
+    "timeout": false,
+    "metadata": {
+      "exit_code": 0,
+      "pid": -1,
+      "username": "openhands",
+      "hostname": "e13e7de67e58",
+      "working_dir": "/workspace/project",
+      "py_interpreter_path": "/usr/local/bin/python",
+      "prefix": "",
+      "suffix": "\n[The command completed with exit code 0.]"
+    },
+    "full_output_save_dir": "/workspace/conversations/d8c0fe2717574df2bcd224a044adceb4/observations",
+    "kind": "TerminalObservation"
+  },
+  "action_id": "0c912297-eeba-49da-9481-78d17349da4f",
+  "kind": "ObservationEvent"
+}

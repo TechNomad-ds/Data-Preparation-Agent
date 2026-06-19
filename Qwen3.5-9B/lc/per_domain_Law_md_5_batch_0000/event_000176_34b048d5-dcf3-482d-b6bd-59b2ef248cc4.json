@@ -1,0 +1,34 @@
+{
+  "id": "34b048d5-dcf3-482d-b6bd-59b2ef248cc4",
+  "timestamp": "2026-06-17T16:44:27.443757",
+  "source": "environment",
+  "tool_name": "terminal",
+  "tool_call_id": "chatcmpl-tool-aafe9bc105f7f4c7",
+  "observation": {
+    "content": [
+      {
+        "cache_prompt": false,
+        "type": "text",
+        "text": ""
+      }
+    ],
+    "is_error": false,
+    "command": "source /home/openhands/.local/share/virtualenvs/project-hC5YAltx/bin/activate && export PIPELINE_API_BASE_SAVED=\"$PIPELINE_API_BASE\" && curl -s -X GET \"http://127.0.0.1:3000/data-generation\" -H \"X-Access-Token: $PIPELINE_API_BASE\" 2>&1 | head -50",
+    "exit_code": 0,
+    "timeout": false,
+    "metadata": {
+      "exit_code": 0,
+      "pid": 1771,
+      "username": "openhands",
+      "hostname": "0cf355e250db",
+      "working_dir": "/workspace/project",
+      "py_interpreter_path": "/home/openhands/.local/share/virtualenvs/project-hC5YAltx/bin/python",
+      "prefix": "",
+      "suffix": "\n[The command completed with exit code 0.]"
+    },
+    "full_output_save_dir": null,
+    "kind": "TerminalObservation"
+  },
+  "action_id": "e68792be-1272-431a-8b83-464cf9a0fc0d",
+  "kind": "ObservationEvent"
+}

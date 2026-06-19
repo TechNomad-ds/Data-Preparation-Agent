@@ -1,0 +1,36 @@
+{
+  "id": "0a336c6d-47eb-48d2-8b3b-d6752f9eb832",
+  "timestamp": "2026-06-17T23:54:43.841904",
+  "source": "agent",
+  "thought": [
+    {
+      "cache_prompt": false,
+      "type": "text",
+      "text": "Let me try without the API prefix, and also check for an OpenAI-compatible API format.\n</think>\n\n"
+    }
+  ],
+  "reasoning_content": null,
+  "thinking_blocks": [],
+  "responses_reasoning_item": null,
+  "action": {
+    "command": "curl -s \"http://host.docker.internal:3000/v1/chat/completions\" -H \"Content-Type: application/json\" -d '{\"model\": \"gpt-4\", \"messages\": [{\"role\": \"user\", \"content\": \"test\"}]}' 2>&1 | head -100",
+    "is_input": false,
+    "timeout": 15.0,
+    "reset": false,
+    "kind": "TerminalAction"
+  },
+  "tool_name": "terminal",
+  "tool_call_id": "chatcmpl-tool-b556f1868e0476ae",
+  "tool_call": {
+    "id": "chatcmpl-tool-b556f1868e0476ae",
+    "responses_item_id": null,
+    "name": "terminal",
+    "arguments": "{\"command\": \"curl -s \\\"http://host.docker.internal:3000/v1/chat/completions\\\" -H \\\"Content-Type: application/json\\\" -d '{\\\"model\\\": \\\"gpt-4\\\", \\\"messages\\\": [{\\\"role\\\": \\\"user\\\", \\\"content\\\": \\\"test\\\"}]}' 2>&1 | head -100\", \"summary\": \"Test OpenAI-compatible API\", \"timeout\": 15}",
+    "origin": "completion"
+  },
+  "llm_response_id": "chatcmpl-85c3a17e4134bf17",
+  "security_risk": "UNKNOWN",
+  "critic_result": null,
+  "summary": "Test OpenAI-compatible API",
+  "kind": "ActionEvent"
+}

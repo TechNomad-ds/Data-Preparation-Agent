@@ -1,0 +1,25 @@
+{
+  "id": "50ac2383-6435-466d-ae8c-8ad0e564fba4",
+  "timestamp": "2026-06-17T18:17:52.534407",
+  "source": "environment",
+  "tool_name": "file_editor",
+  "tool_call_id": "chatcmpl-tool-8f553a3e9b76941c",
+  "observation": {
+    "content": [
+      {
+        "cache_prompt": false,
+        "type": "text",
+        "text": "No replacement was performed, old_str `}\n\n\n# ============================================================================\n# Chunker\n# ============================================================================\n\n\nclass LegalChunker:\n    \"\"\"Advanced text chunker that preserves document structure.\"\"\"\n\n    def __init__(self, chunk_size: int = 1000, chunk_overlap: int = 100):\n        self.chunk_size = chunk_size\n        self.chunk_overlap = chunk_overlap\n\n    def chunk_file(self, file_id: str, content: str) -> List[SourceChunk]:\n        \"\"\"Chunk content into manageable pieces while preserving structure.\"\"\"\n        # Split by lines first\n        lines = content.split('\\n')\n        \n        # Identify significant sections\n        section_breaks = self._find_section_breaks(lines)\n        \n        # Chunk respecting section boundaries\n        chunks = []\n        current_section_start = 0\n        section_end = 0\n        \n        line_idx = 0\n        chunk_index = 0\n        \n        while line_idx < len(lines):\n            # Current line content\n            line_content = lines[line_idx].strip()\n            \n            # Check for section breaks\n            if self._is_section_break(line_content):\n                if section_end > 0 and chunk_index == 0:\n                    # Finished previous section\n                    pass\n                break\n            \n            section_end = len(lines)\n            line_idx += 1\n        \n        # Main chunking logic\n        chunks = self._chunk_lines(lines, file_id)\n        return chunks` did not appear verbatim in /workspace/pipeline/legal_training_data_pipeline/pipeline.py."
+      }
+    ],
+    "is_error": true,
+    "command": "str_replace",
+    "path": null,
+    "prev_exist": true,
+    "old_content": null,
+    "new_content": null,
+    "kind": "FileEditorObservation"
+  },
+  "action_id": "d280045d-46f0-44e8-8594-089a94446976",
+  "kind": "ObservationEvent"
+}

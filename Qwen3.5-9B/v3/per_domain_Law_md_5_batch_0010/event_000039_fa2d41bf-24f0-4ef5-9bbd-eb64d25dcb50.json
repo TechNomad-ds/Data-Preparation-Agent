@@ -1,0 +1,34 @@
+{
+  "id": "fa2d41bf-24f0-4ef5-9bbd-eb64d25dcb50",
+  "timestamp": "2026-06-18T08:08:57.463532",
+  "source": "environment",
+  "tool_name": "terminal",
+  "tool_call_id": "chatcmpl-tool-813a8a598b5e20f5",
+  "observation": {
+    "content": [
+      {
+        "cache_prompt": false,
+        "type": "text",
+        "text": "% Total    % Received % Xferd  Average Speed   Time    Time     Time  Current\n                                 Dload  Upload   Total   Spent    Left  Speed\n  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0* Host host.docker.internal:3000 was resolved.\n* IPv6: (none)\n* IPv4: 172.17.0.1\n*   Trying 172.17.0.1:3000...\n* Connected to host.docker.internal (172.17.0.1) port 3000\n* using HTTP/1.x\n> GET /v1/health HTTP/1.1\n> Host: host.docker.internal:3000\n> User-Agent: curl/8.14.1\n> Accept: */*\n>\n* Request completely sent off\n< HTTP/1.1 404 Not Found\n< date: Thu, 18 Jun 2026 08:08:56 GMT\n< server: uvicorn\n< content-length: 22\n< content-type: application/json\n< cache-control: no-cache, no-store, must-revalidate, max-age=0\n< pragma: no-cache\n< expires: 0\n<\n  0    22    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0{ [22 bytes data]\n100    22  100    22    0     0    101      0 --:--:-- --:--:-- --:--:--   101\n* Connection #0 to host host.docker.internal left intact\n{\"detail\":\"Not Found\"}"
+      }
+    ],
+    "is_error": false,
+    "command": "curl -v \"http://host.docker.internal:3000/v1/health\" 2>&1 | head -30",
+    "exit_code": 0,
+    "timeout": false,
+    "metadata": {
+      "exit_code": 0,
+      "pid": -1,
+      "username": "openhands",
+      "hostname": "ec4fa090e89d",
+      "working_dir": "/workspace/project",
+      "py_interpreter_path": "/usr/local/bin/python",
+      "prefix": "",
+      "suffix": "\n[The command completed with exit code 0.]"
+    },
+    "full_output_save_dir": "/workspace/conversations/0df9ad71294f49518266cb709ea010fe/observations",
+    "kind": "TerminalObservation"
+  },
+  "action_id": "07ee9680-a1d5-40ca-ad7a-0466e3fe506e",
+  "kind": "ObservationEvent"
+}

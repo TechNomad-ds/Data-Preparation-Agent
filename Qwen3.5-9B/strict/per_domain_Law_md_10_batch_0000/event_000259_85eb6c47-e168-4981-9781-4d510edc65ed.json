@@ -1,0 +1,34 @@
+{
+  "id": "85eb6c47-e168-4981-9781-4d510edc65ed",
+  "timestamp": "2026-06-18T09:15:24.753876",
+  "source": "environment",
+  "tool_name": "terminal",
+  "tool_call_id": "chatcmpl-tool-8efedc52b721720b",
+  "observation": {
+    "content": [
+      {
+        "cache_prompt": false,
+        "type": "text",
+        "text": "self.min_length = min_length\n        self.max_length = max_length\n\n    def validate(self, sample: GeneratedSample, source_chunk: str) -> Tuple[bool, List[str]]:\n        \"\"\"\n        Validate a generated sample.\n        Returns: (is_valid, list of errors)\n        \"\"\"\n        errors = []\n\n        # Check content relevance\n        if not self._check_content_relevance(sample, source_chunk):\n            errors.append(\"Sample does not show relevance to source content\")\n\n        # Check for bad patterns\n        if self._check_bad_patterns(sample.get(\"question\", \"\"), sample.get(\"answer\", \"\")):\n            errors.append(\"Sample contains source-anchored content or questions\")\n\n        # Check for meta commentary\n        if self._check_meta_commentary(sample.get(\"question\", \"\")):\n            errors.append(\"Sample contains meta commentary or placeholders\")\n\n        # Check basic quality\n        if self._check_quality(sample.get(\"question\", \"\")):\n            errors.append(\"Sample lacks minimum quality\")\n\n        is_valid = len(errors) == 0\n        return is_valid, errors\n\n    def _check_content_relevance(self, sample: GeneratedSample, source_chunk: str) -> bool:\n        \"\"\"Check if sample is relevant to source chunk.\"\"\"\n        question_lower = sample.get(\"question\", \"\").lower()\n        q_matches = any(kw in question_lower for kw in ['section', 'article', 'law', 'legal'])\n        a_matches = any(kw in sample.get(\"answer\", \"\").lower() for kw in ['based', 'context', 'document', 'section', 'code'])\n        return q_matches and a_matches\n\n    def _check_bad_patterns(self, question: str, answer: str) -> bool:\n        \"\"\"Check for source-anchored content or meta questions.\"\"\"\n        bad_patterns = [\n            r'\\\\[Ss]ection', r'\\\\[Aa]rticle', r'\\\\[Cc]ode',  # escape checks\n            r'Section\\\\s+[0-9]+', r'Article\\\\s+[0-9]+',\n        ]\n        q_lower = question.lower()\n        # Check for generic questions\n        if any(p in q_lower for p in ['what does', 'what is', 'what about']):\n            return True\n        return len(errors) == 0\n\n    def _check_meta_commentary(self, question: str) -> bool:\n        \"\"\"Check for meta commentary.\"\"\"\n        bad_phrases = ['placeholder', '[TODO', 'generate a', 'based on the above']\n        for phrase in bad_phrases:\n            if phrase.lower() in question.lower():\n                return True\n        return False\n\n    def _check_quality(self, question: str) -> bool:\n        \"\"\"Check basic quality.\"\"\"\n        if len(question) < self.min_length:\n            return True\n        return False\n\nclass Deduplicator:\n    \"\"\"Removes duplicate answers from samples.\"\"\"\n\n    def __init__(self, similarity_threshold: float = 0.9, max_dups: int = 2):\n        self.similarity_threshold = similarity_threshold\n        self.max_dups = max_dups\n\n    def check_duplicate(self, new_sample: Dict, existing_samples: List[Dict]) -> bool:\n        \"\"\"Check if new sample is duplicate of existing samples.\"\"\"\n        for existing in existing_samples:\n            similarity = self._simple_similarity(new_sample, existing)\n            if similarity >= self.similarity_threshold:\n                return True\n        return False\n\n    def _simple_similarity(self, sample1: Dict, sample2: Dict) -> float:\n        \"\"\"Calculate simple similarity between two samples.\"\"\"\n        import difflib\n        a1 = sample1.get('answer', '')\n        a2 = sample2.get('answer', '')\n        s1 = sample1.get('question', '')\n        s2 = sample2.get('question', '')\n\n        q_ratio = difflib.SequenceMatcher(None, s1, s2).ratio()\n        a_ratio = difflib.SequenceMatcher(None, a1, a2).ratio()"
+      }
+    ],
+    "is_error": false,
+    "command": "sed -n '214,300p' /workspace/pipeline/src/data_pipeline.py",
+    "exit_code": 0,
+    "timeout": false,
+    "metadata": {
+      "exit_code": 0,
+      "pid": -1,
+      "username": "openhands",
+      "hostname": "e13e7de67e58",
+      "working_dir": "/workspace/pipeline",
+      "py_interpreter_path": "/usr/local/bin/python",
+      "prefix": "",
+      "suffix": "\n[The command completed with exit code 0.]"
+    },
+    "full_output_save_dir": "/workspace/conversations/d8c0fe2717574df2bcd224a044adceb4/observations",
+    "kind": "TerminalObservation"
+  },
+  "action_id": "e6cba133-a1c6-4e9a-86a7-cfd13b6256f0",
+  "kind": "ObservationEvent"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "e1d657cd-d149-492c-9f4c-ec11d25e1ada",
+  "timestamp": "2026-06-17T14:33:03.323858",
+  "source": "agent",
+  "thought": [
+    {
+      "cache_prompt": false,
+      "type": "text",
+      "text": "The replacement failed due to character hiding, so I'll delete run.py and recreate it with the correct content to ensure a clean file.\n</think>\n\n"
+    }
+  ],
+  "reasoning_content": null,
+  "thinking_blocks": [],
+  "responses_reasoning_item": null,
+  "action": {
+    "command": "rm /workspace/post_training_data_pipeline/run.py && cat > /workspace/post_training_data_pipeline/run.py << 'ENDOFFILE'\n#!/usr/bin/env python3\n\"\"\"\nMain entry point for the Legal Domain Post-Training Data Pipeline\n\"\"\"\n\nimport sys\nimport os\nfrom pathlib import Path\n\n# Add the module to path\nsys.path.insert(0, str(Path(__file__).parent))\n\nfrom generate_training_data import PipelineConfig, run_pipeline\n\ndef main():\n    \"\"\"Run the pipeline with default arguments.\"\"\"\n    import argparse\n    \n    parser = argparse.ArgumentParser(description=\"Run the legal data generation pipeline\")\n    parser.add_argument(\"--source-dir\", default=\"/workspace/source/Law_md\", help=\"Source directory\")\n    parser.add_argument(\"--output-dir\", default=\"./output\", help=\"Output directory\")\n    parser.add_argument(\"--chunk-size\", type=int, default=2000, help=\"Chunk size\")\n    parser.add_argument(\"--qa-types\", nargs=\"+\", default=None, help=\"QA types\")\n    parser.add_argument(\"--model-name\", default=None, help=\"LLM model name\")\n    \n    args = parser.parse_args()\n    \n    config = PipelineConfig(\n        source_dir=args.source_dir,\n        output_dir=args.output_dir,\n        chunk_size=args.chunk_size,\n        qa_type=args.qa_types or [\"multiple_choice\", \"open_qa\", \"reasoning\"]\n    )\n    \n    if args.model_name:\n        config.model_name = args.model_name\n    \n    return run_pipeline(config)\n\nif __name__ == \"__main__\":\n    try:\n        results = main()\n        print(\"\\n\" + \"=\" * 60)\n        print(\"Pipeline Summary:\")\n        print(\"=\" * 60)\n        print(f\"Documents processed: {results['totals']['documents_processed']}\")\n        print(f\"Chunks processed: {results['totals']['chunks_processed']}\")\n        print(f\"Total QA generated: {results['totals']['total_qa_generated']}\")\n        print(f\"Validated: {results['totals']['validation_passed']}\")\n        print(f\"Failed: {results['totals']['validation_failed']}\")\n        print(\"=\" * 60)\n        sys.exit(0)\n    except KeyboardInterrupt:\n        print(\"\\nPipeline interrupted by user\")\n        sys.exit(130)\n    except Exception as e:\n        print(f\"\\nPipeline failed: {e}\", file=sys.stderr)\n        sys.exit(1)\nENDOFFILE\n",
+    "is_input": false,
+    "timeout": null,
+    "reset": false,
+    "kind": "TerminalAction"
+  },
+  "tool_name": "terminal",
+  "tool_call_id": "chatcmpl-tool-9a54448d4ba3b4b5",
+  "tool_call": {
+    "id": "chatcmpl-tool-9a54448d4ba3b4b5",
+    "responses_item_id": null,
+    "name": "terminal",
+    "arguments": "{\"command\": \"rm /workspace/post_training_data_pipeline/run.py && cat > /workspace/post_training_data_pipeline/run.py << 'ENDOFFILE'\\n#!/usr/bin/env python3\\n\\\"\\\"\\\"\\nMain entry point for the Legal Domain Post-Training Data Pipeline\\n\\\"\\\"\\\"\\n\\nimport sys\\nimport os\\nfrom pathlib import Path\\n\\n# Add the module to path\\nsys.path.insert(0, str(Path(__file__).parent))\\n\\nfrom generate_training_data import PipelineConfig, run_pipeline\\n\\ndef main():\\n    \\\"\\\"\\\"Run the pipeline with default arguments.\\\"\\\"\\\"\\n    import argparse\\n    \\n    parser = argparse.ArgumentParser(description=\\\"Run the legal data generation pipeline\\\")\\n    parser.add_argument(\\\"--source-dir\\\", default=\\\"/workspace/source/Law_md\\\", help=\\\"Source directory\\\")\\n    parser.add_argument(\\\"--output-dir\\\", default=\\\"./output\\\", help=\\\"Output directory\\\")\\n    parser.add_argument(\\\"--chunk-size\\\", type=int, default=2000, help=\\\"Chunk size\\\")\\n    parser.add_argument(\\\"--qa-types\\\", nargs=\\\"+\\\", default=None, help=\\\"QA types\\\")\\n    parser.add_argument(\\\"--model-name\\\", default=None, help=\\\"LLM model name\\\")\\n    \\n    args = parser.parse_args()\\n    \\n    config = PipelineConfig(\\n        source_dir=args.source_dir,\\n        output_dir=args.output_dir,\\n        chunk_size=args.chunk_size,\\n        qa_type=args.qa_types or [\\\"multiple_choice\\\", \\\"open_qa\\\", \\\"reasoning\\\"]\\n    )\\n    \\n    if args.model_name:\\n        config.model_name = args.model_name\\n    \\n    return run_pipeline(config)\\n\\nif __name__ == \\\"__main__\\\":\\n    try:\\n        results = main()\\n        print(\\\"\\\\n\\\" + \\\"=\\\" * 60)\\n        print(\\\"Pipeline Summary:\\\")\\n        print(\\\"=\\\" * 60)\\n        print(f\\\"Documents processed: {results['totals']['documents_processed']}\\\")\\n        print(f\\\"Chunks processed: {results['totals']['chunks_processed']}\\\")\\n        print(f\\\"Total QA generated: {results['totals']['total_qa_generated']}\\\")\\n        print(f\\\"Validated: {results['totals']['validation_passed']}\\\")\\n        print(f\\\"Failed: {results['totals']['validation_failed']}\\\")\\n        print(\\\"=\\\" * 60)\\n        sys.exit(0)\\n    except KeyboardInterrupt:\\n        print(\\\"\\\\nPipeline interrupted by user\\\")\\n        sys.exit(130)\\n    except Exception as e:\\n        print(f\\\"\\\\nPipeline failed: {e}\\\", file=sys.stderr)\\n        sys.exit(1)\\nENDOFFILE\\n\", \"summary\": \"Recreate run.py file\"}",
+    "origin": "completion"
+  },
+  "llm_response_id": "chatcmpl-98c215c6962251bf",
+  "security_risk": "UNKNOWN",
+  "critic_result": null,
+  "summary": "Recreate run.py file",
+  "kind": "ActionEvent"
+}

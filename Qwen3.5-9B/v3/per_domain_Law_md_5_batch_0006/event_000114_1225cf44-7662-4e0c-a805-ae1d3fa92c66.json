@@ -1,0 +1,34 @@
+{
+  "id": "1225cf44-7662-4e0c-a805-ae1d3fa92c66",
+  "timestamp": "2026-06-18T02:51:56.116961",
+  "source": "environment",
+  "tool_name": "terminal",
+  "tool_call_id": "chatcmpl-tool-b03aa9f1324e4218",
+  "observation": {
+    "content": [
+      {
+        "cache_prompt": false,
+        "type": "text",
+        "text": "usage: generate_training_data.py [-h] [--source-dir SOURCE_DIR] [--api-base API_BASE] [--api-key API_KEY] [--model MODEL] [--output-dir OUTPUT_DIR] [--min-chunk-size MIN_CHUNK_SIZE] [--speed {fast,medium,comprehensive}]\n\nGenerate high-quality training data from legal documents\n\noptions:\n  -h, --help            show this help message and exit\n  --source-dir SOURCE_DIR\n                        Source directory containing legal documents\n  --api-base API_BASE   API base URL\n  --api-key API_KEY     API key (uses PIPELINE_API_KEY env var)\n  --model MODEL         LLM model name\n  --output-dir OUTPUT_DIR\n                        Output directory for generated training data\n  --min-chunk-size MIN_CHUNK_SIZE\n                        Minimum chunk size in characters\n  --speed {fast,medium,comprehensive}\n                        Processing mode"
+      }
+    ],
+    "is_error": false,
+    "command": "cd /workspace && python3 generate_training_data.py --help",
+    "exit_code": 0,
+    "timeout": false,
+    "metadata": {
+      "exit_code": 0,
+      "pid": -1,
+      "username": "openhands",
+      "hostname": "35737e7e2db8",
+      "working_dir": "/workspace",
+      "py_interpreter_path": "/usr/local/bin/python",
+      "prefix": "",
+      "suffix": "\n[The command completed with exit code 0.]"
+    },
+    "full_output_save_dir": "/workspace/conversations/e88e3278ea9e49edb729be370e33c10a/observations",
+    "kind": "TerminalObservation"
+  },
+  "action_id": "0ecd1a8a-e549-429d-86f5-5ac02bdaa221",
+  "kind": "ObservationEvent"
+}

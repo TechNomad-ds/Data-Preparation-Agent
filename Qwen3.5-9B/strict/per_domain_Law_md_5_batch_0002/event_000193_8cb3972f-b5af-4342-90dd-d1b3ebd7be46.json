@@ -1,0 +1,25 @@
+{
+  "id": "8cb3972f-b5af-4342-90dd-d1b3ebd7be46",
+  "timestamp": "2026-06-17T18:17:39.537069",
+  "source": "environment",
+  "tool_name": "file_editor",
+  "tool_call_id": "chatcmpl-tool-961ce4d394fbdd14",
+  "observation": {
+    "content": [
+      {
+        "cache_prompt": false,
+        "type": "text",
+        "text": "NOTE: We only show up to 149 since there're only 149 lines in this file.\nHere's the result of running `cat -n` on /workspace/pipeline/legal_training_data_pipeline/pipeline.py:\n   100\t        prompt_type = self._classify_prompt_type(prompt)\n   101\t        call_count = self.call_count\n   102\t        response = self._generate_mock_response(prompt_type, call_count, prompt)\n   103\t        return response\n   104\t\n   105\t    def _classify_prompt_type(self, prompt: str) -> str:\n   106\t        \"\"\"Classify the type of generation request.\"\"\"\n   107\t        prompt_lower = prompt.lower()\n   108\t        if \"mcq\" in prompt_lower or \"option\" in prompt_lower or \"multiple choice\" in prompt_lower:\n   109\t            return \"mcq\"\n   110\t        elif \"flashcard\" in prompt_lower or \"quick\" in prompt_lower:\n   111\t            return \"flashcard\"\n   112\t        elif \"scenario\" in prompt_lower or \"case\" in prompt_lower or \"hypothesis\" in prompt_lower:\n   113\t            return \"scenario\"\n   114\t        return \"qa\"\n   115\t\n   116\t    def _generate_mock_response(self, prompt_type: str, call_count: int, prompt: str) -> Dict[str, Any]:\n   117\t        \"\"\"Generate a deterministic mock response based on prompt type.\"\"\"\n   118\t        import random\n   119\t        random.seed(call_count)  # Deterministic output\n   120\t        \n   121\t        if prompt_type == \"mcq\":\n   122\t            options = [\"Legal Answer A\", \"Legal Answer B\", \"Legal Answer C\", \"Legal Answer D\"]\n   123\t            correct = random.randint(0, 3)\n   124\t            return {\n   125\t                \"choices\": [{\"index\": i, \"text\": options[i]} for i in range(4)],\n   126\t                \"finish_reason\": \"stop\",\n   127\t                \"id\": f\"mock_mcq_{call_count}\",\n   128\t                \"model\": self.model,\n   129\t                \"object\": \"chat.completion\",\n   130\t                \"usage\": {\"completion_tokens\": 120, \"prompt_tokens\": 200, \"total_tokens\": 320}\n   131\t            }\n   132\t        elif prompt_type == \"flashcard\":\n   133\t            return {\n   134\t                \"choices\": [{\"index\": 0, \"text\": f\"Mock front-facing card for sample {call_count}\"}],\n   135\t                \"finish_reason\": \"stop\",\n   136\t                \"id\": f\"mock_flashcard_{call_count}\",\n   137\t                \"model\": self.model,\n   138\t                \"object\": \"chat.completion\",\n   139\t                \"usage\": {\"completion_tokens\": 80, \"prompt_tokens\": 200, \"total_tokens\": 280}\n   140\t            }\n   141\t        else:  # qa or scenario\n   142\t            return {\n   143\t                \"choices\": [{\"index\": 0, \"text\": f\"Mock response for {prompt_type} type sample {call_count}\"}],\n   144\t                \"finish_reason\": \"stop\",\n   145\t                \"id\": f\"mock_{prompt_type}_{call_count}\",\n   146\t                \"model\": self.model,\n   147\t                \"object\": \"chat.completion\",\n   148\t                \"usage\": {\"completion_tokens\": 200, \"prompt_tokens\": 400, \"total_tokens\": 600}\n   149\t            }\n"
+      }
+    ],
+    "is_error": false,
+    "command": "view",
+    "path": "/workspace/pipeline/legal_training_data_pipeline/pipeline.py",
+    "prev_exist": true,
+    "old_content": null,
+    "new_content": null,
+    "kind": "FileEditorObservation"
+  },
+  "action_id": "f152f780-550a-415c-b883-8f9ad05756fa",
+  "kind": "ObservationEvent"
+}

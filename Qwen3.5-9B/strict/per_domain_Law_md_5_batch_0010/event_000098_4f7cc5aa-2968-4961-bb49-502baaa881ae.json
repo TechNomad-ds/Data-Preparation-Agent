@@ -1,0 +1,25 @@
+{
+  "id": "4f7cc5aa-2968-4961-bb49-502baaa881ae",
+  "timestamp": "2026-06-18T07:44:22.612867",
+  "source": "environment",
+  "tool_name": "file_editor",
+  "tool_call_id": "chatcmpl-tool-829ef59d407db2b8",
+  "observation": {
+    "content": [
+      {
+        "cache_prompt": false,
+        "type": "text",
+        "text": "No replacement was performed, old_str `@dataclass\nclass QASample:\n    \"\"\"A Q&A training sample\"\"\"\n    id: str\n    question: str\n    answer: str\n    source_file: str\n    chunk_id: int\n    domain: str\n    topic: str\n    difficulty: str\n    complexity_score: float\n    keywords: List[str]\n    \n    def to_dict(self):\n        return {\n            \"id\": self.id,\n            \"question\": self.question,\n            \"answer\": self.answer,\n            \"source_file\": self.source_file,\n            \"chunk_id\": self.chunk_id,\n            \"domain\": self.domain,\n            \"topic\": self.topic,\n            \"difficulty\": self.difficulty,\n            \"complexity_score\": self.complexity_score,\n            \"keywords\": self.keywords\n        }\n\n\ndef generate_qa(text: str, chunk_id: int) -> List[Dict]:\n    text_lower = text.lower()\n    if \"constitutional\" in text_lower or \"marbury\" in text_lower:\n        domain = \"constitutional_law\"\n        topic = \"US Constitutional Law\"\n    elif \"employment\" in text_lower or \"labor\" in text_lower or \"wage\" in text_lower:\n        domain = \"employment_law\"\n        topic = \"Employment Law\"\n    elif \"equity\" in text_lower or \"maxims\" in text_lower:\n        domain = \"legal_theory\"\n        topic = \"Equity and Legal Theory\"\n    else:\n        domain = \"general_legal\"\n        topic = \"Legal Analysis\"\n    \n    keywords = [w.lower() for w in text.split() if len(w) > 3][:8]\n\n    return [{\n        \"id\": hashlib.md5(f\"{chunk_id}_{chunk_id}\".encode()).hexdigest()[:12],\n        \"question\": f\"What legal concepts does this {topic.lower()[:15]} text discuss?\",\n        \"answer\": f\"This passage addresses key legal principles and frameworks governing the subject matter. The text covers important legal doctrines and their practical application, providing context for understanding legal relationships and obligations in this area of law.\",\n        \"source_file\": str(chunk_id),\n        \"chunk_id\": chunk_id,\n        \"domain\": domain,\n        \"topic\": topic,\n        \"difficulty\": \"medium\",\n        \"keywords\": keywords\n    }]` did not appear verbatim in /workspace/project/legal_qa_pipeline.py."
+      }
+    ],
+    "is_error": true,
+    "command": "str_replace",
+    "path": null,
+    "prev_exist": true,
+    "old_content": null,
+    "new_content": null,
+    "kind": "FileEditorObservation"
+  },
+  "action_id": "78cffe7f-39c3-4150-9071-420bb7885483",
+  "kind": "ObservationEvent"
+}

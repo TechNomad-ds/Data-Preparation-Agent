@@ -1,0 +1,25 @@
+{
+  "id": "406086a7-7bc8-467a-a1b6-2f02f001e62c",
+  "timestamp": "2026-06-18T08:13:15.634044",
+  "source": "environment",
+  "tool_name": "file_editor",
+  "tool_call_id": "chatcmpl-tool-8566bf61192125a8",
+  "observation": {
+    "content": [
+      {
+        "cache_prompt": false,
+        "type": "text",
+        "text": "File created successfully at: /workspace/project/README.md"
+      }
+    ],
+    "is_error": false,
+    "command": "create",
+    "path": "/workspace/project/README.md",
+    "prev_exist": false,
+    "old_content": null,
+    "new_content": "# Legal Domain Training Data Generation Pipeline\n\nThis pipeline processes legal domain documents to generate high-quality training data for post-training language models.\n\n## Overview\n\nThe pipeline:\n1. Reads legal textbooks from the source directory\n2. Analyzes and structures the content\n3. Creates document chunks for efficient processing\n4. Generates diverse QA pairs using a configured LLM API\n\n## Features\n\n- **Multiple QA Types**: Supports direct comprehension, multi-hop reasoning, scenario-based, comparison, and advanced reasoning questions\n- **Difficulty Levels**: Questions range from simple fact recall to complex legal reasoning\n- **Domain Coverage**: Automatically classifies documents by domain (constitutional, employment, equity)\n- **Format**: Outputs JSONL for easy integration into training pipelines\n\n## Requirements\n\n- Python 3.8+\n- `requests` library (install with `pip install requests`)\n- API credentials via environment variables\n\n## Configuration\n\nThe pipeline uses the following configuration options:\n\n| Parameter | Environment Variable | Default | Description |\n|-----------|---------------------|---------|-------------|\n| API Base URL | `PIPELINE_API_BASE` | `http://host.docker.internal:3000` | LLM API endpoint |\n| API Key | `PIPELINE_API_KEY` | (required) | API authentication key |\n| Source Directory | - | `source/Law_md` | Directory containing legal documents |\n| Output Directory | - | (from CLI) | Directory for output files |\n\n### Command-line Arguments\n\n```bash\npython pipeline.py \\\n    -d /path/to/source/ \\\n    -o /path/to/output/ \\\n    [--batch-size N]\n```\n\nExamples:\n```bash\n# Basic usage with defaults\npython pipeline.py\n\n# Override source directory\npython pipeline.py -d /workspace/source/Law_md\n\n# Specify output directory and batch size\npython3 -m pipeline -d /workspace/source/Law_md -o data/training_pairs\n```\n\n## Output Format\n\nThe pipeline generates three output files:\n\n### 1. QA Pairs (`qa_pairs.jsonl`)\n\nEach line is a JSON object with the following structure:\n\n```json\n{\n  \"question_id\": \"document_name_type_random_suffix\",\n  \"question\": \"Question text requiring legal knowledge\",\n  \"answer\": \"Complete and accurate answer\",\n  \"qa_type\": \"direct|multi-hop|scenario|comparison|reasoning\",\n  \"difficulty\": \"simple|medium|challenging|advanced\",\n  \"source_documents\": [\"doc1\", \"doc2\"],\n  \"reasoning_steps\": [\"Step 1\", \"Step 2\", \"Step 3\"]\n}\n```\n\n### 2. Metadata (`generation_metadata.json`)\n\nContains processing statistics:\n- Number of documents processed\n- Number of chunks created\n- Number of QA pairs generated\n- QA type distribution\n\n### 3. Chunks (stored for debugging)\n\nDocument chunks are created for verification purposes.\n\n## Quality Assurance\n\nThe pipeline produces high-quality training data by:\n\n1. **Accuracy**: Questions are derived directly from source documents\n2. **Diversity**: Multiple question types cover different reasoning patterns\n3. **Self-containment**: Each QA pair is understand able without seeing the source\n4. **Difficulty range**: Questions target different levels of comprehension\n5. **Reasoning depth**: Includes step-by-step reasoning for complex questions\n\n## Error Handling\n\nThe pipeline handles common errors gracefully:\n- Missing documents: Reports and continues with available files\n- API failures: Logs errors and continues processing\n- Invalid content: Filters problematic sections from processing\n\n## Testing\n\nTo manually test the pipeline with a sample document:\n\n```bash\npython pipeline.py -d source/Law_md -o test_output\n```\n\nThis will process the sample documents and generate a small set of QA pairs.\n\n## Troubleshooting\n\n### API Connection Issues\n- Verify `PIPELINE_API_BASE` is correctly set\n- Check that the API server is running\n- Review firewall/network configurations\n\n### Module Import Errors\n```bash\npip install requests\n```\n\n### Memory Issues for Large Documents\n- Consider using `--batch-size` to limit concurrent processing\n- Documents should be under 10MB for optimal performance\n\n## License\n\nThis pipeline is provided as-is for post-training data generation purposes.\n",
+    "kind": "FileEditorObservation"
+  },
+  "action_id": "fd9b770f-297d-41e6-9df0-f226ba172b64",
+  "kind": "ObservationEvent"
+}

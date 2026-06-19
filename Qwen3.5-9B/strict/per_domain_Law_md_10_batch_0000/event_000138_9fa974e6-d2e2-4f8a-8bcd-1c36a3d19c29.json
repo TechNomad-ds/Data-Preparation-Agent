@@ -1,0 +1,34 @@
+{
+  "id": "9fa974e6-d2e2-4f8a-8bcd-1c36a3d19c29",
+  "timestamp": "2026-06-18T09:05:51.560191",
+  "source": "environment",
+  "tool_name": "terminal",
+  "tool_call_id": "chatcmpl-tool-afe329fe7d0c71b9",
+  "observation": {
+    "content": [
+      {
+        "cache_prompt": false,
+        "type": "text",
+        "text": "#!/usr/bin/env python3\n\"\"\"\nSmoke Test Script for Data Generation Pipeline\n\nThis script tests the pipeline with mock mode (no real API calls).\nIt verifies that the pipeline can successfully:\n1. Process source files\n2. Generate chunks\n3. Create QA samples (mock)\n4. Validate samples\n5. Track coverage and statistics\n\"\"\"\n\nimport os\nimport sys\nimport json\nfrom pathlib import Path\nimport re\nfrom datetime import datetime\n\n# Add pipeline src to path\nsys.path.insert(0, str(Path(__file__).parent / \"src\"))\n\nfrom data_pipeline import (\n    DataPipeline,\n    MarkdownChunker,\n    LLMClient,\n    QAValidator,\n    Deduplicator,\n    CheckpointManager"
+      }
+    ],
+    "is_error": false,
+    "command": "head -30 /workspace/pipeline/src/smoke_test.py",
+    "exit_code": 0,
+    "timeout": false,
+    "metadata": {
+      "exit_code": 0,
+      "pid": -1,
+      "username": "openhands",
+      "hostname": "e13e7de67e58",
+      "working_dir": "/workspace/pipeline",
+      "py_interpreter_path": "/usr/local/bin/python",
+      "prefix": "",
+      "suffix": "\n[The command completed with exit code 0.]"
+    },
+    "full_output_save_dir": "/workspace/conversations/d8c0fe2717574df2bcd224a044adceb4/observations",
+    "kind": "TerminalObservation"
+  },
+  "action_id": "e038ff13-d016-452f-80cb-dd0b7b6ecea7",
+  "kind": "ObservationEvent"
+}

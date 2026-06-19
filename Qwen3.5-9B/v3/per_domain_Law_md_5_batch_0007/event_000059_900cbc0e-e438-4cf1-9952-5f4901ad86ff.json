@@ -1,0 +1,34 @@
+{
+  "id": "900cbc0e-e438-4cf1-9952-5f4901ad86ff",
+  "timestamp": "2026-06-18T04:19:07.575130",
+  "source": "environment",
+  "tool_name": "terminal",
+  "tool_call_id": "chatcmpl-tool-a7ff6900daa629ed",
+  "observation": {
+    "content": [
+      {
+        "cache_prompt": false,
+        "type": "text",
+        "text": "class MockGenerator(TrainingDataGenerator):\n    \"\"\"Mock generator for testing without API calls.\"\"\"\n\n    def _make_api_call(self, prompt: str, temperature: float = 0.7) -> Optional[Dict[str, Any]]:\n        \"\"\"Return mock responses based on prompt type.\"\"\"\n        # Simple mock responses for demonstration\n        prompt_lower = prompt.lower()\n\n        if 'multiple choice' in prompt_lower or 'mcq' in prompt_lower:\n            questions = [\n\n\ndef main():\n    parser = argparse.ArgumentParser(\n        description=\"Generate training data from legal source documents\",\n        formatter_class=argparse.RawDescriptionHelpFormatter,\n        epilog=\"\"\"\nExamples:\n  %(prog)s                           # Use default API settings\n  %(prog)s --source-dir /path/to/sources --output-dir ./output\n  %(prog)s --model gpt-4o --temperature 0.7 --sample-count 100\n  %(prog)s --mock                        # Use mock generator for testing\n        \"\"\"\n    )\n\n    parser.add_argument(\n        '--source-dir', '-s',\n        type=str,\n        default='/workspace/source',\n        help='Directory containing source documents (default: /workspace/source)'\n    )\n\n    parser.add_argument(\n        '--output-dir', '-o',\n        type=str,\n        default='./generated_training_data',\n        help='Directory to save generated training data (default: ./generated_training_data)'\n    )\n\n    parser.add_argument(\n        '--model', '-m',"
+      }
+    ],
+    "is_error": false,
+    "command": "sed -n '440,480p' /workspace/train_data_pipeline.py",
+    "exit_code": 0,
+    "timeout": false,
+    "metadata": {
+      "exit_code": 0,
+      "pid": -1,
+      "username": "openhands",
+      "hostname": "c1daf8270de2",
+      "working_dir": "/workspace",
+      "py_interpreter_path": "/usr/local/bin/python",
+      "prefix": "",
+      "suffix": "\n[The command completed with exit code 0.]"
+    },
+    "full_output_save_dir": "/workspace/conversations/0df5b7005af643c1874f9fdfbdf90b5e/observations",
+    "kind": "TerminalObservation"
+  },
+  "action_id": "eb40fbd2-24d2-4cce-b4b1-95b64617e399",
+  "kind": "ObservationEvent"
+}

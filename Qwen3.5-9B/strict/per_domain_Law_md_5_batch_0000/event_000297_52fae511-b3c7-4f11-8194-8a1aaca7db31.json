@@ -1,0 +1,34 @@
+{
+  "id": "52fae511-b3c7-4f11-8194-8a1aaca7db31",
+  "timestamp": "2026-06-17T14:05:38.306606",
+  "source": "environment",
+  "tool_name": "terminal",
+  "tool_call_id": "chatcmpl-tool-9bee18230253cc79",
+  "observation": {
+    "content": [
+      {
+        "cache_prompt": false,
+        "type": "text",
+        "text": "python3 -c \"\nimport sys\nsys.path.insert(0, '/workspace/<secret-hidden>')\nfrom llm_<secret-hidden> import create_training_samples, Validator, Deduplicator, SourceParser\nimport os\nos.environ['PIPELINE_API_BASE'] = 'http://test'\nos.environ['PIPELINE_API_KEY'] = 'test'\nclass MockTracker:\n    def record_processed(self, chunk):\n        pass\nclass MockGenerator:\n    def generate_qa(self, chunk, num_questions=2):\n        return [\n            {\n                'question': f'Generated question about chunk {chunk.chunk_id}',\n                'answer': f'This is a test answer with enough length to pass the validation checks for all mock samples',\n                'rationale': 'Mock'\n            }\n        ]\noutput_dir = '/workspace/test_output6'\nos.makedirs(output_dir, exist_ok=True)\nparser = SourceParser(output_dir)\nchunks = parser.parse_files()\nprint(f'Chunks: {len(chunks)}')\ntracker = MockTracker()\ngenerator = MockGenerator()\nsamples = create_training_samples(chunks, generator, 2, 'qna', tracker)\nprint(f'Samples: {len(samples)}')\ndedup = Deduplicator()\ndeduped_samples = dedup.deduplicate(samples)\nprint(f'After dedup: {len(deduped_samples)}')\n\"\nChunks: 0\nSamples: 0\nAfter dedup: 0"
+      }
+    ],
+    "is_error": false,
+    "command": "python3 -c \"\nimport sys\nsys.path.insert(0, '/workspace/pipeline')\nfrom llm_pipeline import create_training_samples, Validator, Deduplicator, SourceParser\n\nimport os\nos.environ['PIPELINE_API_BASE'] = 'http://test'\nos.environ['PIPELINE_API_KEY'] = 'test'\n\nclass MockTracker:\n    def record_processed(self, chunk):\n        pass\n\nclass MockGenerator:\n    def generate_qa(self, chunk, num_questions=2):\n        return [\n            {\n                'question': f'Generated question about chunk {chunk.chunk_id}',\n                'answer': f'This is a test answer with enough length to pass the validation checks for all mock samples',\n                'rationale': 'Mock'\n            }\n        ]\n\noutput_dir = '/workspace/test_output6'\nos.makedirs(output_dir, exist_ok=True)\nparser = SourceParser(output_dir)\nchunks = parser.parse_files()\nprint(f'Chunks: {len(chunks)}')\n\ntracker = MockTracker()\ngenerator = MockGenerator()\nsamples = create_training_samples(chunks, generator, 2, 'qna', tracker)\nprint(f'Samples: {len(samples)}')\n\ndedup = Deduplicator()\ndeduped_samples = dedup.deduplicate(samples)\nprint(f'After dedup: {len(deduped_samples)}')\n\"",
+    "exit_code": 0,
+    "timeout": false,
+    "metadata": {
+      "exit_code": 0,
+      "pid": -1,
+      "username": "openhands",
+      "hostname": "8add7672cc09",
+      "working_dir": "/workspace",
+      "py_interpreter_path": "/usr/local/bin/python",
+      "prefix": "",
+      "suffix": "\n[The command completed with exit code 0.]"
+    },
+    "full_output_save_dir": "/workspace/conversations/04136259866e47f0924c71d64437ea7f/observations",
+    "kind": "TerminalObservation"
+  },
+  "action_id": "d0708e99-ccc3-42fa-a497-71f8696a501b",
+  "kind": "ObservationEvent"
+}
